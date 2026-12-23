@@ -1,0 +1,182 @@
+# crop-stress-england
+
+**Are the fields here browner than they should be for the time of year, and what does that say about the harvest?**
+
+This tool compares every 5 km square of English arable land with the same dates in every other year since 2000, using free satellite
+pictures. It also forecasts the wheat and oilseed rape harvest for each region, weeks before harvest, and tells you how often such
+forecasts have been right.
+
+- A **drought officer** at a council, water company or the Environment Agency asks which counties' fields are worst off, and whether this
+  has happened before.
+- A **farm adviser or farming body** asks how a district compares with 2020, 2022 or 2025.
+- A **community or food group** types in a postcode.
+
+[Open the demo map](https://air-and-flood-consultants.github.io/crop-stress-england/) · [Method](docs/METHOD.md) ·
+[Data and licences](DATA-LICENCES.md)
+
+## What we found
+
+- **June 2026 was one of the brownest on record.** Between 10 and 25 June, 69% of England's arable land was in its brownest tenth of
+  years. Averaged over all years it is about 10%. Part of the 69% is probably crops ripening early: between 25 May and 9 June it was 33%.
+- **A brown map is not a drought map.** Of the six brownest early summers since 2000, five came after a wet winter, which can stop farmers
+  sowing, and three after a dry spring. The years 2020 and 2026 had both. Across all 27 years the link with winter rain rests on a few
+  extreme years: the correlation is -0.48, but only -0.26 when the years are simply ranked, which could be chance.
+- **A dry spring is a weak warning of a poor harvest.** Rain from March to June tells poor wheat harvests from the rest no better than a coin toss. For
+  oilseed rape it points the wrong way: rape did better than usual after dry springs. A dry March alone did better for wheat, but it is one
+  of several spells we tried, so treat it as a clue to test.
+- **Greenness, rain and warmth together do better.** We tested on 17 harvests, from 2010 to 2026. Each forecast saw only earlier harvests,
+  and only the pictures and weather in hand on that date.
+
+| Typical error, tonnes per hectare | Wheat, 1 June | Wheat, 1 July | Rape, 1 May | Rape, 1 July |
+|---|---|---|---|---|
+| Average of the last five years | 0.64 | 0.64 | 0.43 | 0.43 |
+| Average of all earlier years | 0.62 | 0.62 | 0.41 | 0.41 |
+| Greenness alone | 0.58 | 0.53 | 0.38 | 0.33 |
+| **Greenness, rain and warmth, with boosted trees (used here)** | **0.53** | **0.51** | **0.32** | **0.29** |
+
+- **It is a modest gain, and it was partly our luck.** We picked the method after seeing this table. When the method is picked each year
+  from earlier years alone, the gain gets smaller. On 1 July it drops from 18% to 16% for wheat and from 28% to 13% for rape. On 1 June it
+  is 11% for wheat, and on 1 May only 1% for rape. Only wheat on 1 July and rape on
+  1 June are then clearly more than chance.
+- **It is not better everywhere.** The tool gives the record for the region you ask about, next to the record for all England.
+- **Where it does not work, the tool says no.** For barley the forecast was no better than an average. For wheat on 1 May the gain
+  disappeared when we changed the settings of the method. The tool refuses both.
+- **2026 was a mixed result.** On 1 July it called the good rape harvest (forecast 10% above usual, actual 16% above). It missed the poor
+  wheat harvest (forecast 1% above usual, actual 6% below).
+
+## Use it
+
+Not a programmer? The [demo map](https://air-and-flood-consultants.github.io/crop-stress-england/) needs nothing installed. The rest is for
+whoever looks after your data. You need [Python](https://www.python.org/downloads/) 3.10 or later and
+[Git](https://git-scm.com/downloads). Type the commands into a terminal (Terminal on a Mac, PowerShell on Windows).
+
+First make a private space for the tool, so it cannot disturb anything else, and step into it. On a Mac or Linux:
+
+```bash
+python3 -m venv crops && source crops/bin/activate
+```
+
+On Windows:
+
+```powershell
+py -m venv crops
+Set-ExecutionPolicy -Scope Process RemoteSigned
+crops\Scripts\activate
+```
+
+Each time you open a new terminal, step into it again: `source crops/bin/activate` on a Mac or Linux, or the last two lines above on Windows.
+
+Then install it:
+
+```bash
+python -m pip install git+https://github.com/air-and-flood-consultants/crop-stress-england
+```
+
+**How are the fields here?** Give a postcode, a county, a region, or latitude and longitude:
+
+```bash
+crop-stress fields IP14 4BA
+```
+```bash
+crop-stress fields Lincolnshire --date 2020-05-20
+```
+
+**Which counties are brownest?**
+
+```bash
+crop-stress brownest --date 2026-06-15 --top 10
+```
+
+**What does it say about the harvest?** Choose wheat or oilseed rape, and what was known by 1 June or 1 July. Oilseed rape also has 1 May:
+
+```bash
+crop-stress harvest East of England --crop wheat --known-by "1 July"
+```
+
+Add `--json` to any of them for the full answer.
+
+**From an AI assistant.** The tool also runs as an MCP server, so an assistant can answer the same three questions:
+
+```bash
+python -m pip install "crop-stress-england[mcp] @ git+https://github.com/air-and-flood-consultants/crop-stress-england"
+```
+```json
+{"mcpServers": {"crop-stress": {"command": "/full/path/to/crops/bin/crop-stress-mcp"}}}
+```
+
+Put the real path in. `which crop-stress-mcp` prints it on a Mac or Linux, and `where.exe crop-stress-mcp` on
+Windows, where each `\` has to be written as `\\`.
+
+## What is new here
+
+Satellite yield forecasts are not new. University College London and the National Centre for Earth Observation
+[forecast the UK's 2026 wheat yield](https://www.ucl.ac.uk/social-historical-sciences/news/2026/dec/ucl-satellite-forecast-predicts-uk-wheat-yields-within-1-final-figures)
+in August, to within 1%. For the UK as a whole, late in the season, theirs is the better forecast. The UK Centre for Ecology and Hydrology
+published [drought indices from satellites](https://www.data.gov.uk/dataset/gridded-drought-indices-based-on-remote-sensing-data-for-europe-2000-2015)
+for Europe, for 2000 to 2015. On GitHub, [crop-stress-ews](https://github.com/parimalgavali/crop-stress-ews) warns about single wheat fields
+in part of Germany.
+
+We did not find an open tool that does these three things for England:
+
+1. compares each district's fields with the same dates in every other year, by postcode, up to 2026;
+2. forecasts by region from May or June, with every past forecast published next to what happened;
+3. checks the idea that a dry spring means a poor harvest against 17 real harvests.
+
+If you know of one, please open an issue and we will link to it.
+
+## Limits
+
+- **It sees greenness, not the cause.** Drought, waterlogging, late sowing, disease and a switch to spring crops all look alike.
+- **It does not know which crop is in which field.** A square mixes everything grown on its arable land.
+- **From the middle of June, brown also means ripe.** An early season looks like stress. The June 2026 figure is partly that.
+- **It covers England only.** Squares on the border mix in Welsh or Scottish fields, and the tool says so.
+- **Squares are 5 km wide.** It says nothing about one farm. Squares with less than about 215 hectares of arable land are left out, and so is
+  grassland.
+- **Seventeen harvests are few.** The eight regions share the same weather, so 136 regional harvests are not 136 separate tests.
+- **The ranges are a little too narrow.** The "likely range" should hold the harvest 8 times in 10. In the test it held 7 in 10 for wheat and
+  nearly 8 in 10 for rape.
+- **The satellites are old.** NASA's Terra and Aqua are near the end of their lives. A move to their successors will need checking.
+- **Arable land is as mapped in 2021.** Fields that changed use before or since are missed.
+- It is updated when we rebuild it, not every day. It is not financial advice.
+
+## Rebuild it
+
+`data/` holds the small tables the tool needs. To rebuild them, download Code-Point Open as described in
+[DATA-LICENCES.md](DATA-LICENCES.md), then run these in order. The `green` step reads several GB over the network and keeps a few MB. To add
+the newest pictures only, put `--years 2027` at the end of that command. On a Mac, XGBoost may first need `brew install libomp`.
+
+```bash
+git clone https://github.com/air-and-flood-consultants/crop-stress-england
+```
+```bash
+cd crop-stress-england
+```
+```bash
+python -m pip install -e ".[build,mcp,test]"
+```
+```bash
+python scripts/fetch_greenness.py mask --out <folder>/crops
+```
+```bash
+python scripts/fetch_greenness.py green --out <folder>/crops
+```
+```bash
+python scripts/fetch_other.py --out <folder>/crops
+```
+```bash
+python scripts/build_data.py --raw <folder>
+```
+```bash
+python scripts/evaluate.py
+```
+```bash
+python scripts/make_map.py
+```
+```bash
+pytest
+```
+
+## Licence
+
+Code: Apache 2.0. Data: see [DATA-LICENCES.md](DATA-LICENCES.md). Built by
+[Air & Flood Consultants](https://www.airandfloodconsultants.co.uk).

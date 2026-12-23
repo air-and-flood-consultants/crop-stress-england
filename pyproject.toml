@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crop-stress-england"
+version = "0.1.0"
+description = "How green England's arable fields are against every other year since 2000, and what that says about the harvest"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Air & Flood Consultants" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyproj>=3.6"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+build = ["requests>=2.31", "rasterio", "scikit-learn>=1.3", "xgboost>=2.0"]
+test = ["pytest"]
+
+[project.scripts]
+crop-stress = "crop_stress.cli:main"
+crop-stress-mcp = "crop_stress.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crop_stress"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/about.json" = "crop_stress/data/about.json"
+"data/greenness.npz" = "crop_stress/data/greenness.npz"
+"data/greenness_by_area.csv.gz" = "crop_stress/data/greenness_by_area.csv.gz"
+"data/outlook.csv.gz" = "crop_stress/data/outlook.csv.gz"
+"data/postcodes.npz" = "crop_stress/data/postcodes.npz"
+"data/skill.csv" = "crop_stress/data/skill.csv"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,6 @@
+crop,known_by,typical_error,average_error,years_better,years
+wheat,1 June,0.532,0.623,11,17
+wheat,1 July,0.512,0.623,13,17
+oilseed rape,1 May,0.322,0.406,13,17
+oilseed rape,1 June,0.323,0.406,12,17
+oilseed rape,1 July,0.294,0.406,14,17

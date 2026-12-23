@@ -1,0 +1,240 @@
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from crop_stress import cli, tables, tool
+from crop_stress.model import CROPS, FORECAST, KNOWN_BY, PARTS, REGIONS, Line, blocks, forecast, rank
+
+ROOT = Path(__file__).resolve().parents[1]
+METRICS = json.loads((ROOT / "results/metrics.json").read_text())
+SHARE = pd.read_csv(ROOT / "data/brown_share.csv", index_col="year")
+
+
+# the tables
+
+
+def test_no_square_holds_more_farmland_than_its_own_size():
+    assert tables.squares()["arable"].max() * 5.3665 <= 2500 * 1.05
+
+
+def test_the_tables_cover_every_year_and_region():
+    s = tables.squares()
+    assert list(s["years"]) == list(range(METRICS["years"][0], METRICS["years"][1] + 1)) and METRICS["years"][0] == 2000 and np.isfinite(s["ndvi"][3:-1]).mean() > 0.9
+    assert {n for level, n in tables.areas() if level == "region"} >= set(REGIONS)
+
+
+def test_values_are_possible():
+    v = tables.squares()["ndvi"]
+    assert np.nanmin(v) > 0 and np.nanmax(v) < 1
+
+
+# the model
+
+
+def test_rank_counts_the_greener_years():
+    r = rank(np.array([[0.9], [0.5], [0.7], [np.nan]]))
+    assert r[0, 0] == 0 and r[1, 0] == 1 and r[2, 0] == 0.5 and np.isnan(r[3, 0])
+
+
+def _toy(years=20, seed=0):
+    rng = np.random.default_rng(seed)
+    x = rng.normal(size=(8, years, 2))
+    return x, 8 + 0.6 * x[..., 0] + rng.normal(0, 0.1, (8, years)), np.arange(2000, 2000 + years)
+
+
+def test_a_forecast_never_uses_later_harvests():
+    x, t, years = _toy()
+    a, n = forecast(lambda use: x, t, years, 2012)
+    t2 = t.copy()
+    t2[:, years >= 2012] = 99
+    b, n2 = forecast(lambda use: x, t2, years, 2012)
+    assert np.allclose(a, b) and np.allclose(n, n2)
+
+
+def test_a_forecast_finds_a_real_link_and_ignores_noise():
+    x, t, years = _toy()
+    p, normal = forecast(lambda use: x, t, years, 2019, Line)
+    assert np.abs(p - t[:, -1]).mean() < 0.5 * np.abs(normal - t[:, -1]).mean()
+
+
+def test_pictures_after_the_date_are_never_used():
+    days = np.arange(49, 210, 8)
+    green = np.random.default_rng(1).uniform(0.3, 0.8, (8, 27, len(days)))
+    use = np.arange(27) < 20
+    for when, (n, _) in KNOWN_BY.items():
+        last = list(PARTS.values())[n - 1][1]
+        changed = green.copy()
+        changed[:, :, days > last] = 0
+        assert np.allclose(blocks(green, days, when, use), blocks(changed, days, when, use))
+        # a 16-day picture that starts on this day must be over before the date of the forecast
+        month = {"April": 91, "May": 121, "June": 152, "July": 182}[when.split()[1]]
+        assert last + 15 < month
+
+
+# the tool
+
+
+def test_a_postcode_a_county_and_coordinates_agree():
+    a = tool.fields("IP14 4BA", "2026-06-15")
+    assert a["county"] == "Suffolk" and a["region"] == "East of England"
+    e, n = (int(v) for v in re.findall(r"\d{5,}", a["place"]))
+    assert tool.fields(f"{e} {n}", "2026-06-15")["greenness"] == a["greenness"]
+    assert tool.fields("52.2 0.12")["county"] == "Cambridgeshire"
+    assert tool.fields("suffolk")["place"] == "Suffolk"
+
+
+def test_the_picture_covers_the_date_asked_for():
+    assert tool.fields("Lincolnshire", "2020-05-20")["pictures"].endswith("May 2020")
+    assert tool.fields("Lincolnshire", "2020-05-20")["browner_than_years"] >= 20
+
+
+@pytest.mark.parametrize("where", ["Yorkshire", "Yorkshire and the Humber", "yorkshire & the humber"])
+def test_ways_to_write_a_region(where):
+    assert tool.fields(where)["place"] == "Yorkshire and The Humber"
+
+
+@pytest.mark.parametrize("where, date", [("", None), ("Atlantis", None), ("G1 1AA", None), ("SW1A 1AA", None), ("0.12 52.2", None), ("48.85 2.35", None), ("Suffolk", "2026-12-01"), ("Suffolk", "1999-05-01"), ("Suffolk", "soon"), ("nan nan", None)])
+def test_what_it_cannot_answer_it_refuses_in_words(where, date):
+    with pytest.raises(tool.NotFound):
+        tool.fields(where, date)
+
+
+def test_brownest_is_sorted_and_matches_the_map():
+    r = tool.brownest(top=20)
+    v = [c["arable_in_brownest_tenth_pct"] for c in r["first"]]
+    assert v == sorted(v, reverse=True) and len(v) == 20
+    assert r["england_arable_in_brownest_tenth_pct"] in [round(100 * v) for v in METRICS["latest_year_brown_share"].values()]
+    assert tool.brownest("2026-06-15")["england_arable_in_brownest_tenth_pct"] == round(100 * SHARE.loc[2026, str(tool.LAST_GREEN)])
+
+
+def test_ripening_is_mentioned_from_mid_june_only():
+    assert tool.RIPE in tool.fields("Kent", "2026-06-24")["note"] and tool.RIPE not in tool.fields("Kent", "2026-05-01")["note"]
+
+
+def test_harvest_gives_a_range_and_how_good_it_is():
+    r = tool.harvest("Suffolk", "wheat")
+    lo, hi = r["likely_range_t_per_ha"]
+    assert r["region"] == "East of England" and lo < r["forecast_t_per_ha"] < hi and r["actual_t_per_ha"] == 6.9
+    k = r["how_good_is_this"]
+    assert k["all_england"]["typical_error_t_per_ha"] < k["all_england"]["error_of_just_using_the_average"]
+
+
+def test_a_region_gets_its_own_record():
+    d = tables.outlook()
+    seen = set()
+    for crop, dates in FORECAST.items():
+        for when in dates:
+            for region in REGIONS:
+                k = tool.harvest(region, crop, when, METRICS["latest_harvest_year"])["how_good_is_this"]
+                g = d[(d.crop == crop) & (d.region == region) & (d.known_by == when)].dropna(subset=["actual"])
+                ours, usual = (g.forecast - g.actual).abs(), (g.normal - g.actual).abs()
+                assert k["typical_error_t_per_ha"] == round(ours.mean(), 2) and k["years_it_beat_the_average"] == f"{(ours < usual).sum()} of {len(g)}"
+                assert k["in_this_region"].startswith("better") == (ours.mean() < 0.95 * usual.mean())
+                seen.add(k["in_this_region"].split()[0])
+    assert len(seen) > 1  # it does not say better everywhere
+
+
+def test_places_outside_england_are_told_so():
+    for where in ("52.66 -3.147", "53.05 -2.99", "55.6 -2.43"):  # Welshpool, Wrexham, Kelso
+        r = tool.fields(where)
+        assert "outside England" in r.get("moved", "") or "Wales or Scotland" in r.get("border", "")
+        h = tool.harvest(where, "wheat")
+        assert {k: v for k, v in h.items() if k in ("moved", "border")} == {k: v for k, v in r.items() if k in ("moved", "border")}
+    assert "Wales or Scotland" in tool.fields("55.65 -2.25")["border"]  # Coldstream
+    assert "border" not in tool.fields("52.2 0.12")
+
+
+@pytest.mark.parametrize("said, name", [("Herefordshire", "Herefordshire, County of"), ("Hull", "Kingston upon Hull, City of"), ("Bristol", None), ("Humber", "Yorkshire and The Humber")])
+def test_everyday_names(said, name):
+    if name:
+        assert tool.fields(said)["place"] == name
+    else:
+        with pytest.raises(tool.NotFound, match="too little arable land"):
+            tool.fields(said)
+
+
+@pytest.mark.parametrize("args", [("Suffolk", "spring barley"), ("Suffolk", "winter barley"), ("Suffolk", "maize"), ("Suffolk", "wheat", "1 April"), ("Suffolk", "wheat", "1 May"), ("Suffolk", "wheat", "1 July", 1998), ("London", "wheat")])
+def test_no_forecast_where_the_test_showed_no_skill(args):
+    with pytest.raises(tool.NotFound):
+        tool.harvest(*args)
+
+
+def test_every_answer_is_valid_json(capsys):
+    for args in (["fields", "Kent"], ["fields", "IP14", "4BA"], ["brownest"], ["harvest", "Kent", "--crop", "oilseed rape"]):
+        assert cli.main([*args, "--json"]) == 0
+        json.loads(capsys.readouterr().out, parse_constant=lambda c: pytest.fail(c))
+        assert cli.main(args) == 0 and not re.search(r"\bnan\b", capsys.readouterr().out)
+    assert cli.main(["fields", "Atlantis"]) == 2
+
+
+def test_mcp_server_answers():
+    pytest.importorskip("mcp")
+    from crop_stress import mcp_server
+
+    assert mcp_server.field_greenness("Kent")["place"] == "Kent"
+    with pytest.raises(Exception, match="barley"):
+        mcp_server.harvest_forecast("Kent", "spring barley")
+
+
+# the words match the results
+
+
+def _pct(v):
+    return f"{100 * v:.0f}%"
+
+
+def test_readme_numbers_come_from_the_results():
+    text = " ".join((ROOT / "README.md").read_text().split())
+    rain, crops, last = METRICS["early_summer_greenness_and_rain"], METRICS["crops"], METRICS["latest_harvest"]
+    assert f"{_pct(SHARE.loc[2026, '161'])} of England's arable land was in its brownest tenth" in text
+    assert f"the correlation is {rain['winter_before']['correlation']}, but only {rain['winter_before']['ranked']} when the years are simply ranked" in text
+    words = ("none", "one", "two", "three", "four", "five", "six")
+    six = rain["six_brownest"]
+    said = f"{words[six['after_wet_winter']]} came after a wet winter, which can stop"
+    assert said in text and said in tool.NOTE and f"{words[six['after_dry_spring']]} after a dry spring" in text and f"{words[six['after_dry_spring']]} after a dry spring" in tool.NOTE and six["both"] == 2
+    assert f"between 25 May and 9 June it was {_pct(SHARE.loc[2026, '145'])}" in text
+    for label, name in (("Average of the last five years", "average_of_last_five"), ("Average of all earlier years", "average"), ("Greenness alone", "greenness"), ("Greenness, rain and warmth, with boosted trees (used here)", "boosted_trees")):
+        cells = [f"{crops[c][w][name]['typical_error']:.2f}" for c, w in (("wheat", "1 June"), ("wheat", "1 July"), ("oilseed rape", "1 May"), ("oilseed rape", "1 July"))]
+        row = f"| {label} | " + " | ".join(cells) + " |"
+        assert row in text.replace("**", ""), row
+    w, r = crops["wheat"]["1 July"], crops["oilseed rape"]["1 July"]
+    assert f"On 1 June it is {_pct(crops['wheat']['1 June']['picked_on_earlier_years']['gain'])} for wheat, and on 1 May only {_pct(crops['oilseed rape']['1 May']['picked_on_earlier_years']['gain'])} for rape" in text
+    assert f"drops from {_pct(w['boosted_trees']['gain'])} to {_pct(w['picked_on_earlier_years']['gain'])} for wheat and from {_pct(r['boosted_trees']['gain'])} to {_pct(r['picked_on_earlier_years']['gain'])} for rape" in text
+    assert f"(forecast {last['oilseed rape']['forecast_1_July_pct'] - 100:.0f}% above usual, actual {last['oilseed rape']['actual_pct_of_usual'] - 100:.0f}% above)" in text
+    assert f"(forecast {last['wheat']['forecast_1_July_pct'] - 100:.0f}% above usual, actual {100 - last['wheat']['actual_pct_of_usual']:.0f}% below)" in text
+
+
+def test_method_numbers_come_from_the_results():
+    text = " ".join((ROOT / "docs/METHOD.md").read_text().split())
+    for crop, label in (("wheat", "Wheat"), ("oilseed rape", "Oilseed rape")):
+        for name in ("boosted_trees", "picked_on_earlier_years"):
+            cells = []
+            for when in ("1 May", "1 June", "1 July"):
+                k = METRICS["crops"][crop][when][name]
+                lo, hi = (f"{100 * v + 0:.0f}%".replace("-0%", "0%") for v in k["gain_90pct"])
+                cells.append(f"{_pct(k['gain'])} ({lo} to {hi})")
+            assert f"| {label}: gain, and 90% range | {' | '.join(cells)} |" in text, cells
+        k, dry = METRICS["crops"][crop]["1 July"], METRICS["crops"][crop]["dry_spell_alarm"]
+        assert f"| {label} | {k['boosted_trees']['tells_poor_from_rest']:.2f} | {dry['March to June']:.2f} | {dry['March to May']:.2f} | {dry['March']:.2f} |" in text
+    for name in METRICS["crops"]["wheat"]["1 May"]["other_tree_methods"]:
+        cells = [f"{100 * METRICS['crops'][c][w]['other_tree_methods'][name]:.0f}%" for c in ("wheat", "oilseed rape") for w in ("1 May", "1 June", "1 July")]
+        assert f"| {name} | {' | '.join(cells)} |" in text, cells
+    assert f"{METRICS['squares']:,} squares" in text
+
+
+def test_what_is_refused_is_refused_for_a_reason():
+    for crop in CROPS:
+        for when in ("1 May", "1 June", "1 July"):
+            row = METRICS["crops"][crop][when]
+            sound = row["boosted_trees"]["gain_90pct"][0] > 0 and min(row.get("other_tree_methods", {"none": 0}).values()) > 0
+            assert sound == (when in FORECAST.get(crop, ())), (crop, when)
+
+
+def test_public_text_is_plain():
+    for f in ("README.md", "docs/METHOD.md", "DATA-LICENCES.md", "docs/index.html"):
+        t = (ROOT / f).read_text()
+        assert "\u2014" not in t and "\u2013" not in t and "/Users/" not in t

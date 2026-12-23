@@ -1,0 +1,1740 @@
+{
+ "years": [
+  2000,
+  2026
+ ],
+ "tested_years": 17,
+ "regions": 8,
+ "used": "boosted_trees",
+ "latest_harvest_year": 2026,
+ "latest_harvest": {
+  "wheat": {
+   "actual_pct_of_usual": 93.7,
+   "forecast_1_June_pct": 97.6,
+   "forecast_1_July_pct": 100.8
+  },
+  "oilseed rape": {
+   "actual_pct_of_usual": 115.9,
+   "forecast_1_May_pct": 106.3,
+   "forecast_1_June_pct": 107.9,
+   "forecast_1_July_pct": 109.5
+  }
+ },
+ "crops": {
+  "wheat": {
+   "1 April": {
+    "harvests": 136,
+    "poor": 24,
+    "average": {
+     "typical_error": 0.623
+    },
+    "rain": {
+     "typical_error": 0.624,
+     "gain": -0.001,
+     "years_better": 12,
+     "gain_90pct": [
+      -0.055,
+      0.05
+     ],
+     "tells_poor_from_rest": 0.59
+    },
+    "greenness": {
+     "typical_error": 0.62,
+     "gain": 0.006,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.035,
+      0.041
+     ],
+     "tells_poor_from_rest": 0.59
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.638,
+     "gain": -0.023,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.101,
+      0.041
+     ],
+     "tells_poor_from_rest": 0.52
+    },
+    "boosted_trees": {
+     "typical_error": 0.62,
+     "gain": 0.006,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.094,
+      0.092
+     ],
+     "tells_poor_from_rest": 0.55
+    },
+    "average_of_last_five": {
+     "typical_error": 0.643,
+     "gain": -0.032,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.146,
+      0.078
+     ],
+     "tells_poor_from_rest": 0.6
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.639,
+     "gain": -0.025,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.09,
+      0.037
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.045,
+     "2004": -0.025,
+     "2005": -0.025,
+     "2006": -0.025,
+     "2007": -0.023,
+     "2008": -0.05
+    },
+    "in_80pct_range": 0.7,
+    "chance_of_poor": [
+     {
+      "said": 0.1,
+      "happened": 0.17,
+      "harvests": 75
+     },
+     {
+      "said": 0.21,
+      "happened": 0.16,
+      "harvests": 50
+     },
+     {
+      "said": 0.41,
+      "happened": 0.27,
+      "harvests": 11
+     }
+    ]
+   },
+   "1 May": {
+    "harvests": 136,
+    "poor": 24,
+    "average": {
+     "typical_error": 0.623
+    },
+    "rain": {
+     "typical_error": 0.649,
+     "gain": -0.041,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.11,
+      0.026
+     ],
+     "tells_poor_from_rest": 0.33
+    },
+    "greenness": {
+     "typical_error": 0.595,
+     "gain": 0.045,
+     "years_better": 12,
+     "gain_90pct": [
+      -0.012,
+      0.103
+     ],
+     "tells_poor_from_rest": 0.61
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.656,
+     "gain": -0.053,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.165,
+      0.036
+     ],
+     "tells_poor_from_rest": 0.35
+    },
+    "boosted_trees": {
+     "typical_error": 0.544,
+     "gain": 0.127,
+     "years_better": 11,
+     "gain_90pct": [
+      0.017,
+      0.233
+     ],
+     "tells_poor_from_rest": 0.68
+    },
+    "average_of_last_five": {
+     "typical_error": 0.643,
+     "gain": -0.032,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.146,
+      0.078
+     ],
+     "tells_poor_from_rest": 0.6
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.583,
+     "gain": 0.065,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.061,
+      0.191
+     ],
+     "tells_poor_from_rest": 0.59
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.101,
+     "2004": 0.092,
+     "2005": 0.065,
+     "2006": 0.101,
+     "2007": 0.079,
+     "2008": 0.065
+    },
+    "other_tree_methods": {
+     "XGBoost as it comes": -0.046,
+     "scikit-learn gradient boosting as it comes": 0.021,
+     "random forest": 0.098
+    },
+    "in_80pct_range": 0.69,
+    "chance_of_poor": [
+     {
+      "said": 0.1,
+      "happened": 0.16,
+      "harvests": 74
+     },
+     {
+      "said": 0.22,
+      "happened": 0.15,
+      "harvests": 52
+     },
+     {
+      "said": 0.42,
+      "happened": 0.4,
+      "harvests": 10
+     }
+    ]
+   },
+   "1 June": {
+    "harvests": 136,
+    "poor": 24,
+    "average": {
+     "typical_error": 0.623
+    },
+    "rain": {
+     "typical_error": 0.646,
+     "gain": -0.037,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.102,
+      0.029
+     ],
+     "tells_poor_from_rest": 0.32
+    },
+    "greenness": {
+     "typical_error": 0.583,
+     "gain": 0.064,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.02,
+      0.142
+     ],
+     "tells_poor_from_rest": 0.59
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.637,
+     "gain": -0.022,
+     "years_better": 12,
+     "gain_90pct": [
+      -0.118,
+      0.054
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "boosted_trees": {
+     "typical_error": 0.532,
+     "gain": 0.147,
+     "years_better": 11,
+     "gain_90pct": [
+      0.04,
+      0.252
+     ],
+     "tells_poor_from_rest": 0.73
+    },
+    "average_of_last_five": {
+     "typical_error": 0.643,
+     "gain": -0.032,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.146,
+      0.078
+     ],
+     "tells_poor_from_rest": 0.6
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.554,
+     "gain": 0.111,
+     "years_better": 10,
+     "gain_90pct": [
+      -0.019,
+      0.238
+     ],
+     "tells_poor_from_rest": 0.64
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.095,
+     "2004": 0.145,
+     "2005": 0.111,
+     "2006": 0.119,
+     "2007": 0.119,
+     "2008": 0.147
+    },
+    "other_tree_methods": {
+     "XGBoost as it comes": 0.096,
+     "scikit-learn gradient boosting as it comes": 0.079,
+     "random forest": 0.093
+    },
+    "in_80pct_range": 0.68,
+    "chance_of_poor": [
+     {
+      "said": 0.09,
+      "happened": 0.11,
+      "harvests": 83
+     },
+     {
+      "said": 0.24,
+      "happened": 0.29,
+      "harvests": 41
+     },
+     {
+      "said": 0.42,
+      "happened": 0.25,
+      "harvests": 12
+     }
+    ]
+   },
+   "1 July": {
+    "harvests": 136,
+    "poor": 24,
+    "average": {
+     "typical_error": 0.623
+    },
+    "rain": {
+     "typical_error": 0.65,
+     "gain": -0.042,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.1,
+      0.016
+     ],
+     "tells_poor_from_rest": 0.36
+    },
+    "greenness": {
+     "typical_error": 0.527,
+     "gain": 0.155,
+     "years_better": 13,
+     "gain_90pct": [
+      0.064,
+      0.248
+     ],
+     "tells_poor_from_rest": 0.75
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.582,
+     "gain": 0.067,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.033,
+      0.163
+     ],
+     "tells_poor_from_rest": 0.55
+    },
+    "boosted_trees": {
+     "typical_error": 0.512,
+     "gain": 0.178,
+     "years_better": 13,
+     "gain_90pct": [
+      0.098,
+      0.254
+     ],
+     "tells_poor_from_rest": 0.79
+    },
+    "average_of_last_five": {
+     "typical_error": 0.643,
+     "gain": -0.032,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.146,
+      0.078
+     ],
+     "tells_poor_from_rest": 0.6
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.527,
+     "gain": 0.155,
+     "years_better": 12,
+     "gain_90pct": [
+      0.058,
+      0.253
+     ],
+     "tells_poor_from_rest": 0.74
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.126,
+     "2004": 0.145,
+     "2005": 0.155,
+     "2006": 0.155,
+     "2007": 0.155,
+     "2008": 0.178
+    },
+    "other_tree_methods": {
+     "XGBoost as it comes": 0.161,
+     "scikit-learn gradient boosting as it comes": 0.075,
+     "random forest": 0.172
+    },
+    "in_80pct_range": 0.7,
+    "chance_of_poor": [
+     {
+      "said": 0.09,
+      "happened": 0.11,
+      "harvests": 75
+     },
+     {
+      "said": 0.21,
+      "happened": 0.21,
+      "harvests": 47
+     },
+     {
+      "said": 0.47,
+      "happened": 0.43,
+      "harvests": 14
+     }
+    ]
+   },
+   "dry_spell_alarm": {
+    "March": 0.76,
+    "March to May": 0.58,
+    "March to June": 0.52
+   }
+  },
+  "winter barley": {
+   "1 April": {
+    "harvests": 136,
+    "poor": 14,
+    "average": {
+     "typical_error": 0.591
+    },
+    "rain": {
+     "typical_error": 0.594,
+     "gain": -0.006,
+     "years_better": 10,
+     "gain_90pct": [
+      -0.098,
+      0.074
+     ],
+     "tells_poor_from_rest": 0.75
+    },
+    "greenness": {
+     "typical_error": 0.581,
+     "gain": 0.018,
+     "years_better": 12,
+     "gain_90pct": [
+      0.002,
+      0.041
+     ],
+     "tells_poor_from_rest": 0.68
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.608,
+     "gain": -0.028,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.115,
+      0.047
+     ],
+     "tells_poor_from_rest": 0.65
+    },
+    "boosted_trees": {
+     "typical_error": 0.62,
+     "gain": -0.049,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.172,
+      0.06
+     ],
+     "tells_poor_from_rest": 0.62
+    },
+    "average_of_last_five": {
+     "typical_error": 0.548,
+     "gain": 0.072,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.117,
+      0.226
+     ],
+     "tells_poor_from_rest": 0.4
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.594,
+     "gain": -0.006,
+     "years_better": 10,
+     "gain_90pct": [
+      -0.098,
+      0.074
+     ],
+     "tells_poor_from_rest": 0.75
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.025,
+     "2004": -0.006,
+     "2005": -0.006,
+     "2006": -0.006,
+     "2007": -0.022,
+     "2008": -0.081
+    },
+    "in_80pct_range": 0.63,
+    "chance_of_poor": [
+     {
+      "said": 0.06,
+      "happened": 0.08,
+      "harvests": 119
+     },
+     {
+      "said": 0.19,
+      "happened": 0.24,
+      "harvests": 17
+     }
+    ]
+   },
+   "1 May": {
+    "harvests": 136,
+    "poor": 14,
+    "average": {
+     "typical_error": 0.591
+    },
+    "rain": {
+     "typical_error": 0.605,
+     "gain": -0.024,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.072,
+      0.013
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "greenness": {
+     "typical_error": 0.584,
+     "gain": 0.011,
+     "years_better": 12,
+     "gain_90pct": [
+      -0.022,
+      0.041
+     ],
+     "tells_poor_from_rest": 0.72
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.602,
+     "gain": -0.018,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.071,
+      0.024
+     ],
+     "tells_poor_from_rest": 0.63
+    },
+    "boosted_trees": {
+     "typical_error": 0.59,
+     "gain": 0.001,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.107,
+      0.088
+     ],
+     "tells_poor_from_rest": 0.68
+    },
+    "average_of_last_five": {
+     "typical_error": 0.548,
+     "gain": 0.072,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.117,
+      0.226
+     ],
+     "tells_poor_from_rest": 0.4
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.625,
+     "gain": -0.057,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.126,
+      -0.0
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.024,
+     "2004": -0.054,
+     "2005": -0.057,
+     "2006": -0.057,
+     "2007": -0.056,
+     "2008": -0.053
+    },
+    "in_80pct_range": 0.65,
+    "chance_of_poor": [
+     {
+      "said": 0.04,
+      "happened": 0.09,
+      "harvests": 124
+     },
+     {
+      "said": 0.2,
+      "happened": 0.25,
+      "harvests": 12
+     }
+    ]
+   },
+   "1 June": {
+    "harvests": 136,
+    "poor": 14,
+    "average": {
+     "typical_error": 0.591
+    },
+    "rain": {
+     "typical_error": 0.613,
+     "gain": -0.037,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.089,
+      0.0
+     ],
+     "tells_poor_from_rest": 0.59
+    },
+    "greenness": {
+     "typical_error": 0.603,
+     "gain": -0.019,
+     "years_better": 12,
+     "gain_90pct": [
+      -0.142,
+      0.062
+     ],
+     "tells_poor_from_rest": 0.78
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.6,
+     "gain": -0.015,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.058,
+      0.019
+     ],
+     "tells_poor_from_rest": 0.63
+    },
+    "boosted_trees": {
+     "typical_error": 0.597,
+     "gain": -0.011,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.132,
+      0.094
+     ],
+     "tells_poor_from_rest": 0.67
+    },
+    "average_of_last_five": {
+     "typical_error": 0.548,
+     "gain": 0.072,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.117,
+      0.226
+     ],
+     "tells_poor_from_rest": 0.4
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.623,
+     "gain": -0.053,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.173,
+      0.049
+     ],
+     "tells_poor_from_rest": 0.52
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.059,
+     "2004": -0.063,
+     "2005": -0.053,
+     "2006": -0.053,
+     "2007": -0.061,
+     "2008": -0.083
+    },
+    "in_80pct_range": 0.6,
+    "chance_of_poor": [
+     {
+      "said": 0.04,
+      "happened": 0.06,
+      "harvests": 117
+     },
+     {
+      "said": 0.21,
+      "happened": 0.37,
+      "harvests": 19
+     }
+    ]
+   },
+   "1 July": {
+    "harvests": 136,
+    "poor": 14,
+    "average": {
+     "typical_error": 0.591
+    },
+    "rain": {
+     "typical_error": 0.607,
+     "gain": -0.027,
+     "years_better": 10,
+     "gain_90pct": [
+      -0.08,
+      0.012
+     ],
+     "tells_poor_from_rest": 0.57
+    },
+    "greenness": {
+     "typical_error": 0.599,
+     "gain": -0.013,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.141,
+      0.074
+     ],
+     "tells_poor_from_rest": 0.8
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.59,
+     "gain": 0.001,
+     "years_better": 12,
+     "gain_90pct": [
+      -0.056,
+      0.053
+     ],
+     "tells_poor_from_rest": 0.69
+    },
+    "boosted_trees": {
+     "typical_error": 0.588,
+     "gain": 0.004,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.081,
+      0.076
+     ],
+     "tells_poor_from_rest": 0.69
+    },
+    "average_of_last_five": {
+     "typical_error": 0.548,
+     "gain": 0.072,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.117,
+      0.226
+     ],
+     "tells_poor_from_rest": 0.4
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.611,
+     "gain": -0.034,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.089,
+      0.009
+     ],
+     "tells_poor_from_rest": 0.54
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.027,
+     "2004": -0.034,
+     "2005": -0.034,
+     "2006": -0.034,
+     "2007": -0.035,
+     "2008": -0.098
+    },
+    "in_80pct_range": 0.61,
+    "chance_of_poor": [
+     {
+      "said": 0.03,
+      "happened": 0.07,
+      "harvests": 116
+     },
+     {
+      "said": 0.2,
+      "happened": 0.3,
+      "harvests": 20
+     }
+    ]
+   },
+   "dry_spell_alarm": {
+    "March": 0.62,
+    "March to May": 0.69,
+    "March to June": 0.63
+   }
+  },
+  "spring barley": {
+   "1 April": {
+    "harvests": 136,
+    "poor": 21,
+    "average": {
+     "typical_error": 0.515
+    },
+    "rain": {
+     "typical_error": 0.518,
+     "gain": -0.006,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.042,
+      0.023
+     ],
+     "tells_poor_from_rest": 0.39
+    },
+    "greenness": {
+     "typical_error": 0.516,
+     "gain": -0.001,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.003,
+      0.0
+     ],
+     "tells_poor_from_rest": 0.28
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.526,
+     "gain": -0.022,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.086,
+      0.022
+     ],
+     "tells_poor_from_rest": 0.31
+    },
+    "boosted_trees": {
+     "typical_error": 0.581,
+     "gain": -0.128,
+     "years_better": 5,
+     "gain_90pct": [
+      -0.213,
+      -0.047
+     ],
+     "tells_poor_from_rest": 0.46
+    },
+    "average_of_last_five": {
+     "typical_error": 0.545,
+     "gain": -0.057,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.19,
+      0.05
+     ],
+     "tells_poor_from_rest": 0.65
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.532,
+     "gain": -0.032,
+     "years_better": 0,
+     "gain_90pct": [
+      -0.095,
+      0.0
+     ],
+     "tells_poor_from_rest": 0.45
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.031,
+     "2004": -0.001,
+     "2005": -0.032,
+     "2006": -0.032,
+     "2007": -0.032,
+     "2008": -0.022
+    },
+    "in_80pct_range": 0.62,
+    "chance_of_poor": [
+     {
+      "said": 0.06,
+      "happened": 0.15,
+      "harvests": 96
+     },
+     {
+      "said": 0.22,
+      "happened": 0.21,
+      "harvests": 29
+     },
+     {
+      "said": 0.41,
+      "happened": 0.09,
+      "harvests": 11
+     }
+    ]
+   },
+   "1 May": {
+    "harvests": 136,
+    "poor": 21,
+    "average": {
+     "typical_error": 0.515
+    },
+    "rain": {
+     "typical_error": 0.517,
+     "gain": -0.003,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.054,
+      0.046
+     ],
+     "tells_poor_from_rest": 0.48
+    },
+    "greenness": {
+     "typical_error": 0.522,
+     "gain": -0.013,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.039,
+      -0.0
+     ],
+     "tells_poor_from_rest": 0.28
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.541,
+     "gain": -0.051,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.116,
+      -0.001
+     ],
+     "tells_poor_from_rest": 0.38
+    },
+    "boosted_trees": {
+     "typical_error": 0.574,
+     "gain": -0.115,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.213,
+      -0.015
+     ],
+     "tells_poor_from_rest": 0.41
+    },
+    "average_of_last_five": {
+     "typical_error": 0.545,
+     "gain": -0.057,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.19,
+      0.05
+     ],
+     "tells_poor_from_rest": 0.65
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.538,
+     "gain": -0.044,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.123,
+      0.022
+     ],
+     "tells_poor_from_rest": 0.47
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.05,
+     "2004": -0.021,
+     "2005": -0.044,
+     "2006": -0.074,
+     "2007": -0.035,
+     "2008": -0.015
+    },
+    "in_80pct_range": 0.63,
+    "chance_of_poor": [
+     {
+      "said": 0.07,
+      "happened": 0.19,
+      "harvests": 81
+     },
+     {
+      "said": 0.24,
+      "happened": 0.11,
+      "harvests": 47
+     },
+     {
+      "said": 0.42,
+      "happened": 0.12,
+      "harvests": 8
+     }
+    ]
+   },
+   "1 June": {
+    "harvests": 136,
+    "poor": 21,
+    "average": {
+     "typical_error": 0.515
+    },
+    "rain": {
+     "typical_error": 0.531,
+     "gain": -0.031,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.085,
+      0.016
+     ],
+     "tells_poor_from_rest": 0.43
+    },
+    "greenness": {
+     "typical_error": 0.536,
+     "gain": -0.041,
+     "years_better": 5,
+     "gain_90pct": [
+      -0.101,
+      -0.001
+     ],
+     "tells_poor_from_rest": 0.3
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.537,
+     "gain": -0.042,
+     "years_better": 10,
+     "gain_90pct": [
+      -0.11,
+      0.007
+     ],
+     "tells_poor_from_rest": 0.36
+    },
+    "boosted_trees": {
+     "typical_error": 0.574,
+     "gain": -0.115,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.237,
+      -0.014
+     ],
+     "tells_poor_from_rest": 0.46
+    },
+    "average_of_last_five": {
+     "typical_error": 0.545,
+     "gain": -0.057,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.19,
+      0.05
+     ],
+     "tells_poor_from_rest": 0.65
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.547,
+     "gain": -0.062,
+     "years_better": 3,
+     "gain_90pct": [
+      -0.132,
+      -0.001
+     ],
+     "tells_poor_from_rest": 0.48
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.031,
+     "2004": -0.033,
+     "2005": -0.062,
+     "2006": -0.035,
+     "2007": -0.056,
+     "2008": -0.056
+    },
+    "in_80pct_range": 0.61,
+    "chance_of_poor": [
+     {
+      "said": 0.05,
+      "happened": 0.17,
+      "harvests": 72
+     },
+     {
+      "said": 0.24,
+      "happened": 0.15,
+      "harvests": 52
+     },
+     {
+      "said": 0.42,
+      "happened": 0.08,
+      "harvests": 12
+     }
+    ]
+   },
+   "1 July": {
+    "harvests": 136,
+    "poor": 21,
+    "average": {
+     "typical_error": 0.515
+    },
+    "rain": {
+     "typical_error": 0.53,
+     "gain": -0.03,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.07,
+      0.007
+     ],
+     "tells_poor_from_rest": 0.45
+    },
+    "greenness": {
+     "typical_error": 0.537,
+     "gain": -0.042,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.11,
+      0.004
+     ],
+     "tells_poor_from_rest": 0.44
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.542,
+     "gain": -0.052,
+     "years_better": 10,
+     "gain_90pct": [
+      -0.13,
+      -0.001
+     ],
+     "tells_poor_from_rest": 0.52
+    },
+    "boosted_trees": {
+     "typical_error": 0.569,
+     "gain": -0.104,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.278,
+      0.036
+     ],
+     "tells_poor_from_rest": 0.58
+    },
+    "average_of_last_five": {
+     "typical_error": 0.545,
+     "gain": -0.057,
+     "years_better": 7,
+     "gain_90pct": [
+      -0.19,
+      0.05
+     ],
+     "tells_poor_from_rest": 0.65
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.554,
+     "gain": -0.076,
+     "years_better": 4,
+     "gain_90pct": [
+      -0.176,
+      -0.001
+     ],
+     "tells_poor_from_rest": 0.46
+    },
+    "picked_from_other_start_years": {
+     "2003": -0.076,
+     "2004": -0.025,
+     "2005": -0.076,
+     "2006": -0.061,
+     "2007": -0.05,
+     "2008": -0.082
+    },
+    "in_80pct_range": 0.62,
+    "chance_of_poor": [
+     {
+      "said": 0.05,
+      "happened": 0.09,
+      "harvests": 70
+     },
+     {
+      "said": 0.21,
+      "happened": 0.25,
+      "harvests": 48
+     },
+     {
+      "said": 0.44,
+      "happened": 0.17,
+      "harvests": 18
+     }
+    ]
+   },
+   "dry_spell_alarm": {
+    "March": 0.56,
+    "March to May": 0.56,
+    "March to June": 0.56
+   }
+  },
+  "oilseed rape": {
+   "1 April": {
+    "harvests": 136,
+    "poor": 36,
+    "average": {
+     "typical_error": 0.406
+    },
+    "rain": {
+     "typical_error": 0.386,
+     "gain": 0.051,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.027,
+      0.13
+     ],
+     "tells_poor_from_rest": 0.76
+    },
+    "greenness": {
+     "typical_error": 0.4,
+     "gain": 0.015,
+     "years_better": 9,
+     "gain_90pct": [
+      -0.025,
+      0.06
+     ],
+     "tells_poor_from_rest": 0.62
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.376,
+     "gain": 0.074,
+     "years_better": 13,
+     "gain_90pct": [
+      0.01,
+      0.133
+     ],
+     "tells_poor_from_rest": 0.8
+    },
+    "boosted_trees": {
+     "typical_error": 0.388,
+     "gain": 0.043,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.087,
+      0.156
+     ],
+     "tells_poor_from_rest": 0.73
+    },
+    "average_of_last_five": {
+     "typical_error": 0.43,
+     "gain": -0.058,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.161,
+      0.038
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.398,
+     "gain": 0.019,
+     "years_better": 5,
+     "gain_90pct": [
+      -0.06,
+      0.102
+     ],
+     "tells_poor_from_rest": 0.52
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.016,
+     "2004": 0.019,
+     "2005": 0.019,
+     "2006": 0.022,
+     "2007": 0.031,
+     "2008": 0.031
+    },
+    "in_80pct_range": 0.69,
+    "chance_of_poor": [
+     {
+      "said": 0.08,
+      "happened": 0.15,
+      "harvests": 81
+     },
+     {
+      "said": 0.22,
+      "happened": 0.43,
+      "harvests": 51
+     },
+     {
+      "said": 0.43,
+      "happened": 0.5,
+      "harvests": 4
+     }
+    ]
+   },
+   "1 May": {
+    "harvests": 136,
+    "poor": 36,
+    "average": {
+     "typical_error": 0.406
+    },
+    "rain": {
+     "typical_error": 0.334,
+     "gain": 0.177,
+     "years_better": 11,
+     "gain_90pct": [
+      0.034,
+      0.306
+     ],
+     "tells_poor_from_rest": 0.75
+    },
+    "greenness": {
+     "typical_error": 0.376,
+     "gain": 0.073,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.032,
+      0.165
+     ],
+     "tells_poor_from_rest": 0.69
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.32,
+     "gain": 0.212,
+     "years_better": 11,
+     "gain_90pct": [
+      0.083,
+      0.315
+     ],
+     "tells_poor_from_rest": 0.8
+    },
+    "boosted_trees": {
+     "typical_error": 0.322,
+     "gain": 0.206,
+     "years_better": 13,
+     "gain_90pct": [
+      0.116,
+      0.285
+     ],
+     "tells_poor_from_rest": 0.85
+    },
+    "average_of_last_five": {
+     "typical_error": 0.43,
+     "gain": -0.058,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.161,
+      0.038
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.402,
+     "gain": 0.01,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.126,
+      0.132
+     ],
+     "tells_poor_from_rest": 0.59
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.177,
+     "2004": 0.053,
+     "2005": 0.01,
+     "2006": 0.01,
+     "2007": 0.02,
+     "2008": 0.179
+    },
+    "other_tree_methods": {
+     "XGBoost as it comes": 0.187,
+     "scikit-learn gradient boosting as it comes": 0.184,
+     "random forest": 0.17
+    },
+    "in_80pct_range": 0.77,
+    "chance_of_poor": [
+     {
+      "said": 0.08,
+      "happened": 0.07,
+      "harvests": 69
+     },
+     {
+      "said": 0.22,
+      "happened": 0.42,
+      "harvests": 53
+     },
+     {
+      "said": 0.45,
+      "happened": 0.64,
+      "harvests": 14
+     }
+    ]
+   },
+   "1 June": {
+    "harvests": 136,
+    "poor": 36,
+    "average": {
+     "typical_error": 0.406
+    },
+    "rain": {
+     "typical_error": 0.372,
+     "gain": 0.084,
+     "years_better": 11,
+     "gain_90pct": [
+      -0.054,
+      0.211
+     ],
+     "tells_poor_from_rest": 0.69
+    },
+    "greenness": {
+     "typical_error": 0.35,
+     "gain": 0.138,
+     "years_better": 10,
+     "gain_90pct": [
+      0.039,
+      0.236
+     ],
+     "tells_poor_from_rest": 0.77
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.336,
+     "gain": 0.172,
+     "years_better": 13,
+     "gain_90pct": [
+      0.073,
+      0.254
+     ],
+     "tells_poor_from_rest": 0.82
+    },
+    "boosted_trees": {
+     "typical_error": 0.323,
+     "gain": 0.203,
+     "years_better": 12,
+     "gain_90pct": [
+      0.116,
+      0.284
+     ],
+     "tells_poor_from_rest": 0.87
+    },
+    "average_of_last_five": {
+     "typical_error": 0.43,
+     "gain": -0.058,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.161,
+      0.038
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.35,
+     "gain": 0.137,
+     "years_better": 8,
+     "gain_90pct": [
+      0.038,
+      0.235
+     ],
+     "tells_poor_from_rest": 0.74
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.154,
+     "2004": 0.1,
+     "2005": 0.137,
+     "2006": 0.079,
+     "2007": 0.078,
+     "2008": 0.108
+    },
+    "other_tree_methods": {
+     "XGBoost as it comes": 0.202,
+     "scikit-learn gradient boosting as it comes": 0.158,
+     "random forest": 0.191
+    },
+    "in_80pct_range": 0.76,
+    "chance_of_poor": [
+     {
+      "said": 0.06,
+      "happened": 0.1,
+      "harvests": 90
+     },
+     {
+      "said": 0.24,
+      "happened": 0.45,
+      "harvests": 33
+     },
+     {
+      "said": 0.48,
+      "happened": 0.92,
+      "harvests": 13
+     }
+    ]
+   },
+   "1 July": {
+    "harvests": 136,
+    "poor": 36,
+    "average": {
+     "typical_error": 0.406
+    },
+    "rain": {
+     "typical_error": 0.366,
+     "gain": 0.098,
+     "years_better": 13,
+     "gain_90pct": [
+      -0.015,
+      0.203
+     ],
+     "tells_poor_from_rest": 0.77
+    },
+    "greenness": {
+     "typical_error": 0.334,
+     "gain": 0.179,
+     "years_better": 11,
+     "gain_90pct": [
+      0.033,
+      0.305
+     ],
+     "tells_poor_from_rest": 0.81
+    },
+    "greenness_and_weather": {
+     "typical_error": 0.291,
+     "gain": 0.284,
+     "years_better": 14,
+     "gain_90pct": [
+      0.19,
+      0.367
+     ],
+     "tells_poor_from_rest": 0.86
+    },
+    "boosted_trees": {
+     "typical_error": 0.294,
+     "gain": 0.277,
+     "years_better": 14,
+     "gain_90pct": [
+      0.189,
+      0.356
+     ],
+     "tells_poor_from_rest": 0.9
+    },
+    "average_of_last_five": {
+     "typical_error": 0.43,
+     "gain": -0.058,
+     "years_better": 6,
+     "gain_90pct": [
+      -0.161,
+      0.038
+     ],
+     "tells_poor_from_rest": 0.53
+    },
+    "picked_on_earlier_years": {
+     "typical_error": 0.353,
+     "gain": 0.13,
+     "years_better": 8,
+     "gain_90pct": [
+      -0.001,
+      0.258
+     ],
+     "tells_poor_from_rest": 0.73
+    },
+    "picked_from_other_start_years": {
+     "2003": 0.145,
+     "2004": 0.13,
+     "2005": 0.13,
+     "2006": 0.179,
+     "2007": 0.179,
+     "2008": 0.211
+    },
+    "other_tree_methods": {
+     "XGBoost as it comes": 0.239,
+     "scikit-learn gradient boosting as it comes": 0.28,
+     "random forest": 0.233
+    },
+    "in_80pct_range": 0.78,
+    "chance_of_poor": [
+     {
+      "said": 0.05,
+      "happened": 0.07,
+      "harvests": 95
+     },
+     {
+      "said": 0.22,
+      "happened": 0.58,
+      "harvests": 24
+     },
+     {
+      "said": 0.49,
+      "happened": 0.88,
+      "harvests": 17
+     }
+    ]
+   },
+   "dry_spell_alarm": {
+    "March": 0.32,
+    "March to May": 0.35,
+    "March to June": 0.32
+   }
+  }
+ },
+ "brownest_early_summers": [
+  {
+   "year": 2020,
+   "greenness": -9.5,
+   "winter_rain_pct": 132.5,
+   "spring_rain_pct": 50.4,
+   "wheat_pct": 87.9,
+   "winter_barley_pct": 89.2,
+   "spring_barley_pct": 100.8,
+   "oilseed_rape_pct": 79.4
+  },
+  {
+   "year": 2013,
+   "greenness": -6.1,
+   "winter_rain_pct": 111.0,
+   "spring_rain_pct": 99.8,
+   "wheat_pct": 92.0,
+   "winter_barley_pct": 97.0,
+   "spring_barley_pct": 105.4,
+   "oilseed_rape_pct": 83.5
+  },
+  {
+   "year": 2001,
+   "greenness": -5.9,
+   "winter_rain_pct": 137.6,
+   "spring_rain_pct": 127.3,
+   "wheat_pct": 89.5,
+   "winter_barley_pct": 84.8,
+   "spring_barley_pct": 90.6,
+   "oilseed_rape_pct": 82.5
+  },
+  {
+   "year": 2025,
+   "greenness": -4.3,
+   "winter_rain_pct": 88.9,
+   "spring_rain_pct": 43.4,
+   "wheat_pct": 93.0,
+   "winter_barley_pct": 100.0,
+   "spring_barley_pct": 94.1,
+   "oilseed_rape_pct": 110.4
+  },
+  {
+   "year": 2024,
+   "greenness": -4.3,
+   "winter_rain_pct": 143.8,
+   "spring_rain_pct": 154.1,
+   "wheat_pct": 91.9,
+   "winter_barley_pct": 93.0,
+   "spring_barley_pct": 97.5,
+   "oilseed_rape_pct": 77.6
+  },
+  {
+   "year": 2026,
+   "greenness": -2.2,
+   "winter_rain_pct": 126.6,
+   "spring_rain_pct": 66.6,
+   "wheat_pct": 93.9,
+   "winter_barley_pct": 100.3,
+   "spring_barley_pct": 84.8,
+   "oilseed_rape_pct": 115.2
+  }
+ ],
+ "driest_springs": [
+  {
+   "year": 2025,
+   "greenness": -4.3,
+   "winter_rain_pct": 88.9,
+   "spring_rain_pct": 43.4,
+   "wheat_pct": 93.0,
+   "winter_barley_pct": 100.0,
+   "spring_barley_pct": 94.1,
+   "oilseed_rape_pct": 110.4
+  },
+  {
+   "year": 2011,
+   "greenness": 1.3,
+   "winter_rain_pct": 81.8,
+   "spring_rain_pct": 46.2,
+   "wheat_pct": 102.2,
+   "winter_barley_pct": 94.6,
+   "spring_barley_pct": 99.5,
+   "oilseed_rape_pct": 117.6
+  },
+  {
+   "year": 2020,
+   "greenness": -9.5,
+   "winter_rain_pct": 132.5,
+   "spring_rain_pct": 50.4,
+   "wheat_pct": 87.9,
+   "winter_barley_pct": 89.2,
+   "spring_barley_pct": 100.8,
+   "oilseed_rape_pct": 79.4
+  },
+  {
+   "year": 2026,
+   "greenness": -2.2,
+   "winter_rain_pct": 126.6,
+   "spring_rain_pct": 66.6,
+   "wheat_pct": 93.9,
+   "winter_barley_pct": 100.3,
+   "spring_barley_pct": 84.8,
+   "oilseed_rape_pct": 115.2
+  },
+  {
+   "year": 2010,
+   "greenness": 1.3,
+   "winter_rain_pct": 107.9,
+   "spring_rain_pct": 67.2,
+   "wheat_pct": 98.8,
+   "winter_barley_pct": 97.2,
+   "spring_barley_pct": 94.0,
+   "oilseed_rape_pct": 103.3
+  },
+  {
+   "year": 2022,
+   "greenness": 1.3,
+   "winter_rain_pct": 89.4,
+   "spring_rain_pct": 70.2,
+   "wheat_pct": 110.3,
+   "winter_barley_pct": 113.3,
+   "spring_barley_pct": 111.0,
+   "oilseed_rape_pct": 110.1
+  }
+ ],
+ "early_summer_greenness_and_rain": {
+  "winter_before": {
+   "correlation": -0.48,
+   "chance_by_luck": 0.01,
+   "ranked": -0.26,
+   "ranked_chance_by_luck": 0.19
+  },
+  "spring": {
+   "correlation": 0.1,
+   "chance_by_luck": 0.626,
+   "ranked": -0.09,
+   "ranked_chance_by_luck": 0.65
+  },
+  "years": 27,
+  "winters_over_105pct": 11,
+  "springs_under_80pct": 7,
+  "six_brownest": {
+   "after_wet_winter": 5,
+   "after_dry_spring": 3,
+   "both": 2
+  }
+ },
+ "springs_under_80pct_rain": {
+  "years": [
+   2009,
+   2010,
+   2011,
+   2020,
+   2022,
+   2025,
+   2026
+  ],
+  "wheat": {
+   "yield_pct": 97.9,
+   "other_years": 100.7
+  },
+  "oilseed rape": {
+   "yield_pct": 105.2,
+   "other_years": 98.2
+  }
+ },
+ "squares": 3197,
+ "latest_year_brown_share": {
+  "49": 0.0,
+  "57": 0.0,
+  "65": 0.0,
+  "73": 0.0,
+  "81": 0.0,
+  "89": 0.0,
+  "97": 0.0,
+  "105": 0.0,
+  "113": 0.01,
+  "121": 0.04,
+  "129": 0.05,
+  "137": 0.11,
+  "145": 0.33,
+  "153": 0.48,
+  "161": 0.69,
+  "169": 0.76,
+  "177": 0.85,
+  "185": 0.94,
+  "193": 0.82,
+  "201": 0.88,
+  "209": 0.77
+ }
+}
