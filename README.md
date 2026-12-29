@@ -49,16 +49,22 @@ forecasts have been right.
 The tool reads two old NASA satellites. Terra
 [stopped on 1 December 2026](https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/). Aqua goes on alone, so there will be a new
 picture every 16 days, not every 8. NASA's plan was for Aqua to
-[stop in September 2027](https://ladsweb.modaps.eosdis.nasa.gov/learn/modis-to-viirs-transition/). That would cover next spring and summer, and not 2028.
+[stop in September 2027](https://science.nasa.gov/science-research/earth-science/terra-the-end-of-an-era/). That would cover next spring and summer, and not 2028.
+Such dates can move: the same page had Terra stopping in February 2027.
 
-We left Terra out of the past years to see what you lose:
+We left Terra out of past years to see what you lose:
 
 - **How the fields look: on half of the days, nothing changes.** On the other half, the answer comes from a picture eight days older. The words
-  for a county then change in 50% of cases, for example from "about usual" to "browner than usual", and by two steps or more in 10%.
+  for a county then change in 50% of cases, for example from "about usual" to "browner than usual", and by two steps or more in 10%. For a
+  single 5 km square, which is what a postcode gives you, it is 54% and 12.5%.
   In June 2026, 69% of England's arable land was in its brownest tenth on Terra's picture of 10 to 25 June. Aqua's picture of 2 to 17 June
   gave 48%.
-- **The harvest forecasts hold up.** With Aqua alone in the forecast year, and both satellites in the years before, the typical errors stay within
-  0.01 tonnes per hectare of those in the table above. All the forecasts stay in the tool.
+- **The harvest forecasts are as good on average across England, but single ones move.** Here we left Terra out of the year being forecast only,
+  and kept it in the years before. The typical errors stay within 0.01 tonnes per hectare of those in the table above, so all the forecasts stay
+  in the tool. But a single wheat forecast moves by about 0.09 tonnes per hectare, and one in ten by more than 0.22 to 0.24. The largest move was 0.59.
+  In 8% to 11% of cases a wheat forecast goes from above the average to below it, or the other way. Oilseed rape moves by about 0.03.
+- **By region the difference is larger.** The typical error changes by more than 0.01 in 15 of 40 cases (a region, a crop and a date), up or down, and by 0.034 at
+  most. For wheat in the South West on 1 July it goes from 0.56 to 0.59, against 0.62 for the average, so there the forecast is no longer clearly better. The tool gives the record of your region both ways.
 - **More gaps.** On an average day 92% of the arable land has a clear picture from Aqua, against 99% from the two together.
 
 Every answer about the fields now names its satellite, and so does the map. Where Terra took the picture, the tool also says what the answer would have been without it.
@@ -66,8 +72,8 @@ Every answer about the fields now names its satellite, and so does the map. Wher
 **Can another satellite take over? Not yet.** We tested Europe's Sentinel-3 against the NASA pictures of 2024 to 2026, with pass marks written down first.
 It failed both. Its greenness layer as published was out by 104% to 146% of the usual year to year spread, depending on how we joined it, where the mark was under 25%. The makers of that
 layer [changed how it is worked out](https://www.mdpi.com/2072-4292/16/20/3822) over the years. Worked out our own way from its red and near
-infrared pictures, the gap fell to 58%. We tried that only after seeing the first result, and it still fails. The mark was a hard one: NASA's own two satellites
-are 41% apart by the same measure. But the harvest forecasts got worse too. So nothing has been switched. If Aqua stops and no successor passes, the comparison
+infrared pictures, the gap fell to 58%. We tried that only after seeing the first result, and it still fails. For scale, even Aqua, guessed from Terra's pictures
+eight days before and after, is off by 41%. Part of that is the eight days, while Sentinel-3 was compared on the same dates. The harvest forecasts got worse too. So nothing has been switched. If Aqua stops and no successor passes, the comparison
 with past years ends there.
 
 ## Use it
@@ -204,6 +210,9 @@ python scripts/aqua_alone.py harvest
 ```
 ```bash
 python scripts/aqua_alone.py why
+```
+```bash
+python scripts/aqua_alone.py regions
 ```
 ```bash
 python scripts/after_modis.py test

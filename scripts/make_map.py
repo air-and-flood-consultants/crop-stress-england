@@ -48,13 +48,16 @@ def one_satellite():
         for crop, dates in r["harvest"].items() for when, h in dates.items()
     ]
     near = s3["readings"][s3["closest"][0]]["joins"][s3["closest"][1]]
+    moves = r["harvest"]["wheat"]["1 July"]["as_2027"]
     assert not s3["switch"]  # the words below say that no successor passed
+    assert [(v["region"], v["crop"], v["known_by"], v["as_2027"]) for v in r["regions"]["verdict_changes"]] == [("South West", "wheat", "1 July", "no better than")]  # and which region changes
     return (
         "<h2>From 2027: one satellite, fewer pictures</h2>"
         "<p class=\"lede\">NASA's Terra satellite stopped on 1 December 2026. Aqua goes on alone, and NASA's plan was for it to stop in September 2027. We left Terra out of the years 2003 to 2026 to see what changes. "
         f"On half of the days, nothing. On the other half the answer comes from a picture eight days older, and the words for a county change in {f['words_change_pct']:.0f}% of cases, by two steps or more in {f['words_change_by_two_or_more_pct']:.0f}%. "
         f"In June 2026 the share of land in its brownest tenth was {june['153']:.0f}% on Aqua's picture of 2 to 17 June and {june['161']:.0f}% on Terra's of 10 to 25 June.</p>"
-        "<p class=\"lede\">The harvest forecasts hold up when only the newest year has fewer pictures. Typical error in tonnes per hectare, 2010 to 2026:</p>"
+        f"<p class=\"lede\">The harvest forecasts are as good on average across England when only the newest year has fewer pictures. But single ones move: for wheat on 1 July by {moves['forecast_moves_t_per_ha']:.2f} tonnes per hectare on average and by up to {moves['single_forecasts']['most']:.2f}. "
+        f"By region the typical error changes by up to {r['regions']['error_moves_most']:.2f}, and in the South West the wheat forecast on 1 July is then no longer clearly better than the average. Typical error in tonnes per hectare, all eight regions together, 2010 to 2026:</p>"
         + table(["Forecast", "Both satellites", "As 2027 will be", "Smaller error than the average, as 2027 will be"], rows)
         + f"<p class=\"lede\" style=\"margin-top:14px\">We also tried Europe's Sentinel-3 as a successor. It did not pass: at best its typical gap to the NASA pictures was {near['england_share']:.0%} of the usual year to year spread, and the mark was under {s3['readings']['all']['pass_mark']:.0%}. "
         "So nothing has been switched. When Aqua stops, new pictures cannot yet be compared with the past ones.</p>"

@@ -98,7 +98,8 @@ def join(m, s, region, learn, how):
 
 
 def nasa_against_nasa(m, spread, days, learn, held):
-    """The yardstick: the same score for Aqua read from the Terra pictures on either side, joined with one offset per county and date."""
+    """For scale only: the score for Aqua guessed from the Terra pictures eight days before and after, with one offset per county and date. The eight
+    days are part of it, and Sentinel-3 is compared on the same dates, so the two scores are not the same measure."""
     mid = [j for j, d in enumerate(days) if not is_terra(d) and d - 8 in days and d + 8 in days]
     guess = np.stack([(m[:, :, j - 1] + m[:, :, j + 1]) / 2 for j in mid], axis=-1)
     e = guess - m[:, :, mid]

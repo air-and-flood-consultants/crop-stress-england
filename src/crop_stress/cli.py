@@ -74,9 +74,15 @@ def main(argv=None) -> int:
         print(f"Chance of a poor harvest: {r['chance_of_poor_harvest_pct']}%. Poor means {r['poor_means']}.")
         if r["actual_t_per_ha"] is not None:
             print(f"What happened: {r['actual_t_per_ha']}.")
+        if "without_terra" in r:
+            print(f"Without Terra's pictures of {r['harvest']} the forecast would have been {r['without_terra']['forecast_t_per_ha']}.")
         e = k["all_england"]
-        print(f"How good is this here: {k['in_this_region']}. Typical error {k['typical_error_t_per_ha']} against {k['error_of_just_using_the_average']}, closer in {k['years_it_beat_the_average']} years.")
-        print(f"Across all England: typical error {e['typical_error_t_per_ha']} against {e['error_of_just_using_the_average']}, closer in {e['years_it_beat_the_average']} years.")
+        record = lambda k: f"typical error {k['typical_error_t_per_ha']:.2f} against {k['error_of_just_using_the_average']:.2f}, closer in {k['years_it_beat_the_average']} years"  # noqa: E731
+        print(f"How good is this here: {k['in_this_region']}. {record(k)[0].upper()}{record(k)[1:]}.")
+        for key, said in (("from_2027_with_aqua_alone", "Here with Aqua alone, as from 2027"), ("until_2026_with_both_satellites", "Here with both satellites, as until 2026")):
+            if key in r:
+                print(f"{said}: {r[key]['in_this_region']}, {record(r[key])}.")
+        print(f"Across all England: {record(e)}.")
     print(r["fewer_pictures"])
     print(r["note"])
     return 0

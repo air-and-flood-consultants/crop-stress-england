@@ -29,6 +29,7 @@ packages = ["src/crop_stress"]
 "data/greenness.npz" = "crop_stress/data/greenness.npz"
 "data/greenness_by_area.csv.gz" = "crop_stress/data/greenness_by_area.csv.gz"
 "data/outlook.csv.gz" = "crop_stress/data/outlook.csv.gz"
+"data/outlook_aqua.csv.gz" = "crop_stress/data/outlook_aqua.csv.gz"
 "data/postcodes.npz" = "crop_stress/data/postcodes.npz"
 "data/skill.csv" = "crop_stress/data/skill.csv"
 

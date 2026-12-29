@@ -167,6 +167,9 @@ half the answer now comes from a picture eight days older. Over 11,168 answers f
 | Arable land in its brownest tenth moves by, on average | 7.8 points |
 | For all England that share moves by, on average (at most) | 5.9 points (58.5) |
 
+The rules named counties. Counted the same way for other sizes of place, the words change in 54.3% of 667,850 answers for single 5 km squares, by two steps or more in 12.5%, and
+in 47.4% of 2,078 answers for regions, by two steps or more in 8.5%. The tool quotes the figure for the kind of place asked about.
+
 It moves both ways, so there is no lean towards brown or green (-0.3 points). It is mostly the eight days, not the satellite: Aqua's next picture, eight days
 on, is just as far from Terra's (16.3 points), and from one Aqua picture to the next the figure moves by 19.0 points. In June 2026 the share for England
 was 48% on Aqua's picture of 2 to 17 June, 69% on Terra's of 10 to 25 June and 76% on Aqua's of 18 June to 3 July.
@@ -184,15 +187,31 @@ On an average day, 98.8% of the arable land had a clear picture from either sate
 | Aqua alone in every year | 0.56 | 0.55 | 0.36 | 0.37 | 0.36 |
 | Gain on the average, and 90% range | 10% (-3% to 22%) | 13% (1% to 22%) | 12% (2% to 21%) | 8% (-3% to 19%) | 11% (0% to 22%) |
 
-With the history kept, losing Terra in the forecast year changes the error by 0.004 tonnes per hectare at most. Single forecasts do move, by 0.09 tonnes per
-hectare on average for wheat and 0.03 for rape. All five forecasts still meet the rule, also with the three other tree methods (gains
+With the history kept, losing Terra in the forecast year changes the error across all eight regions by 0.004 tonnes per hectare at most. All five forecasts still meet the rule, also with the three other tree methods (gains
 of 6% to 28%), so all five stay in the tool.
+
+*Single forecasts move.* The average hides this. How far each of the 136 forecasts moves when Terra is left out of its year, in tonnes per hectare:
+
+| | Wheat, 1 June | Wheat, 1 July | Rape, 1 May | Rape, 1 June | Rape, 1 July |
+|---|---|---|---|---|---|
+| On average | 0.09 | 0.09 | 0.03 | 0.03 | 0.03 |
+| One in ten moves by more than | 0.24 | 0.22 | 0.06 | 0.07 | 0.08 |
+| Largest move | 0.53 | 0.59 | 0.19 | 0.17 | 0.14 |
+| Goes from above the average to below, or the other way | 11% | 8% | 7% | 3% | 5% |
+
+For wheat the whole gain on the average of earlier years is about 0.1, so a move of that size matters. On average the moved forecasts are no further from the truth.
+
+*Region by region.* There are 40 cases: eight regions and five forecasts. The typical error changes by more than 0.01 in 15 of them, up or down, and by 0.034 at most. With
+five other random seeds as well, it does so in 83 of 240, by 0.041 at most. The tool calls a forecast "better than" the average when its error is at least 5% smaller. That
+holds in 37 of the 40 cases with both satellites and in 36 with Aqua alone. The one that changes is wheat in the South West on 1 July: 0.560 with both and
+0.594 with Aqua alone, against 0.620, and closer than the average in 11 and 9 of 17 years. It is a near thing: in 4 of the 40 cases with both satellites, and 3 with Aqua
+alone, the word depends on the random seed. The tool gives both records for the region asked about.
 
 Throwing Terra out of the past as well would cost much more, and two forecasts for 1 June would then fail the rule. That is mainly because the harvests of 2000 to
 2002, before Aqua, teach nothing. We checked this after seeing the result: with both satellites kept but those three years left out, the
 errors are 0.59, 0.55, 0.36, 0.36 and 0.34. So the tool keeps Terra's past pictures.
 
-**Is Aqua itself still steady?** It has had no fuel to hold its orbit since [December 2021](https://science.nasa.gov/mission/aqua/), so it passes later in the day each
+**Is Aqua itself still steady?** It is short of fuel and made its last move to hold its orbit in [December 2021](https://science.nasa.gov/mission/aqua/), so it passes later in the day each
 year. Against the Terra pictures on either side, Aqua's greenness for whole regions was off by -0.015 to 0.008 a year up to 2021, and by -0.005 to 0.017
 from 2022 to 2026, with no steady slide. The usual year to year spread is 0.056. Terra drifted in those years too, so this cannot rule out a slip that
 both share.
@@ -223,8 +242,9 @@ added the other two readings. The pass marks and the held-back years stayed the 
 so they have their own map of arable pixels. For whole regions the county offsets are the same as the
 single one, so their harvest figures are too.
 
-**The mark was hard.** By the same measure NASA's two satellites do not pass either: Aqua's greenness guessed from the Terra pictures on either side, with one offset
-for each county and date, is off by 41%. Part of that is the eight days between them. A fairer mark for a next test would be set from that figure. Sentinel-3 fails on the
+**A figure for scale.** Aqua's greenness guessed from the Terra pictures eight days before and after, with one offset
+for each county and date, is off by 41%. This is not the same measure: it mixes eight days of growth and weather with any difference between the satellites, while Sentinel-3 was compared on
+the same dates. NASA's two satellites never have a picture of the same 16 days in this table, so we cannot say how close they would come. Sentinel-3 fails on the
 harvest as well: from its own layers with one offset, the error for wheat was 0.80, against 0.59 with MODIS, and for rape 0.35 against 0.31. With other random
 seeds those ranges are 0.72 to 0.78 against 0.52 to 0.57, and 0.32 to 0.35 against 0.31 to 0.34, so the loss is clear for wheat and small for rape. The fitted join gains nothing over the
 single offset on those layers.

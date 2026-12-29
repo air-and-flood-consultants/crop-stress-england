@@ -25,10 +25,11 @@ STOPPED = (
     "Fewer pictures from 2027: NASA's Terra satellite stopped on 1 December 2026. Its partner Aqua goes on alone, with a new picture every 16 days, not every 8. "
     "NASA's plan was for Aqua to stop in September 2027."
 )
-FEWER = STOPPED + (
-    " We left Terra out of 2003 to 2026 to see what that does. On half of the days nothing changes, because Aqua's picture was the newest anyway. On the other half the "
-    "answer comes from a picture eight days older, and the words for a county change in 50% of cases, by two steps or more in 10%."
-)
+FEWER = {
+    level: STOPPED + " We left Terra out of 2003 to 2026 to see what that does. On half of the days nothing changes, because Aqua's picture was the newest anyway. On the other half the "
+    f"answer comes from a picture eight days older, and the words for {one} change in {some} of cases, by two steps or more in {two}."
+    for level, one, some, two in (("square", "a 5 km square", "54%", "12.5%"), ("county", "a county", "50%", "10%"), ("region", "a region", "47%", "8.5%"))
+}
 ALSO = {"herefordshire": "Herefordshire, County of", "bristol": "Bristol, City of", "hull": "Kingston upon Hull, City of", "kingston upon hull": "Kingston upon Hull, City of", "durham": "County Durham",
         "humber": "Yorkshire and The Humber", "bournemouth": "Bournemouth, Christchurch and Poole", "poole": "Bournemouth, Christchurch and Poole", "eastern england": "East of England", "southend": "Southend-on-Sea", "telford": "Telford and Wrekin"}
 FURTHEST = 15_000  # how far from a place we look for farmland, in metres
@@ -69,6 +70,12 @@ def _reading(v, i, j):
         return None
     n = int((others > now).sum())
     return {"greenness": round(float(now), 2), "usual": round(float(np.median(others)), 2), "browner_than_years": n, "of_other_years": len(others), "reading": _words(n, len(others))}
+
+
+def _verdict(ours, usual):
+    """Whether the forecast was better than the average of earlier years: only if its typical error is at least 5% smaller."""
+    ours, usual = np.mean(ours), np.mean(usual)
+    return "better than" if ours < 0.95 * usual else "no better than" if ours < 1.05 * usual else "worse than"
 
 
 def _satellite(year, day):
@@ -190,7 +197,7 @@ def fields(where, date=None) -> dict:
     out |= {"pictures": _window(year, days[j]), "satellite": _satellite(year, days[j]), **r}
     if is_terra(days[j]) and (alone := _without_terra(v, year, i, j, days)):
         out["without_terra"] = alone
-    out["fewer_pictures"] = FEWER
+    out["fewer_pictures"] = FEWER[level]
     if level != "square":
         b = rank(s["ndvi"][:, j][:, inside])[i]
         k = np.isfinite(b)
@@ -237,10 +244,30 @@ def brownest(date=None, top=10) -> dict:
         "england_arable_in_brownest_tenth_pct": int(round(100 * land[ok & (b >= 0.9)].sum() / land[ok].sum())),
         "average_of_all_years_pct": 10,
         **extra,
-        "fewer_pictures": FEWER,
+        "fewer_pictures": FEWER["county"],
         "first": rows[: int(top)],
         "note": NOTE + (f" {RIPE}" if s["days"][j] >= RIPENING else ""),
     }
+
+
+def _forecasts(crop, known_by):
+    """Every published forecast of a crop on a date, with the one Aqua alone would have given in ``alone``. After 2026 they are the same."""
+    d, a = tables.outlook(), tables.outlook_aqua()
+    keys = ["crop", "region", "year", "known_by"]
+    d = d[(d.crop == crop) & (d.known_by == known_by)].merge(a.rename(columns={"forecast": "alone"}), on=keys, how="left")
+    d["alone"] = d.alone.where(d.year <= TERRA_LAST_YEAR, d.forecast)
+    return d
+
+
+def _record(every, region, column):
+    """How far out past forecasts were in a region and across England: with both satellites (``forecast``, to 2026) or with Aqua alone in the forecast year (``alone``)."""
+    d = every[np.isfinite(every.actual) & np.isfinite(every[column])]
+    if column == "forecast":
+        d = d[d.year <= TERRA_LAST_YEAR]
+    d = d.assign(ours=(d[column] - d.actual).abs(), usual=(d.normal - d.actual).abs())
+    here, by_year = d[d.region == region], d.groupby("year")[["ours", "usual"]].mean()
+    out = lambda k, n: {"typical_error_t_per_ha": round(float(k.ours.mean()), 2), "error_of_just_using_the_average": round(float(k.usual.mean()), 2), "years_it_beat_the_average": f"{int((n.ours < n.usual).sum())} of {len(n)}"}  # noqa: E731
+    return {"in_this_region": f"{_verdict(here.ours, here.usual)} just using the average of earlier years", **out(here, here), "all_england": out(d, by_year)}
 
 
 def harvest(region, crop, known_by="1 July", year=None) -> dict:
@@ -264,28 +291,28 @@ def harvest(region, crop, known_by="1 July", year=None) -> dict:
         name = a["regions"][int(np.bincount(s["region"][inside]).argmax())]
     if name not in REGIONS:
         raise NotFound(f"There is no harvest forecast for {name}. Official yields cover {', '.join(REGIONS)}.")
-    d = tables.outlook()
-    d = d[(d.crop == c) & (d.region == name) & (d.known_by == when)].set_index("year")
+    every = _forecasts(c, when)
+    d = every[every.region == name].set_index("year")
     y = int(d.index.max()) if year is None else int(year)
     if y not in d.index:
         raise NotFound(f"Forecasts cover {d.index.min()} to {d.index.max()}.")
-    r, k = d.loc[y], tables.skill().loc[(c, when)]
-    past = d[np.isfinite(d.actual)]
-    ours, usual = (past.forecast - past.actual).abs(), (past.normal - past.actual).abs()
-    better = "better than" if ours.mean() < 0.95 * usual.mean() else "no better than" if ours.mean() < 1.05 * usual.mean() else "worse than"
+    r = d.loc[y]
+    # the record that belongs to a forecast is the one made with the same satellites
+    made_with, other = ("forecast", "alone") if y <= TERRA_LAST_YEAR else ("alone", "forecast")
+    move = (every.alone - every.forecast).abs()[every.year <= TERRA_LAST_YEAR].dropna()
+    fewer = (
+        f"{STOPPED} Across all England the typical error stays within 0.01 tonnes per hectare with Aqua alone in the forecast year, but it differs more by region, so this answer gives the record of {name} both ways. "
+        f"Single forecasts of {c} on {when} move by {move.mean():.2f} tonnes per hectare on average without Terra, and by {move.max():.2f} at most."
+    )
     out = {
         "region": name, **caveats, "crop": c, "harvest": y, "known_by": f"{when} {y}",
         "forecast_t_per_ha": round(float(r.forecast), 1), "likely_range_t_per_ha": [round(float(r.low), 1), round(float(r.high), 1)],
         "average_of_earlier_years_t_per_ha": round(float(r.normal), 1), "forecast_against_average_pct": int(round(100 * (r.forecast / r.normal - 1))),
         "chance_of_poor_harvest_pct": int(round(100 * r.chance_poor)), "poor_means": f"at least {POOR:.0%} below the average of earlier years",
         "actual_t_per_ha": round(float(r.actual), 1) if np.isfinite(r.actual) else None,
-        "how_good_is_this": {
-            "in_this_region": f"{better} just using the average of earlier years",
-            "typical_error_t_per_ha": round(float(ours.mean()), 2), "error_of_just_using_the_average": round(float(usual.mean()), 2),
-            "years_it_beat_the_average": f"{int((ours < usual).sum())} of {len(past)}",
-            "all_england": {"typical_error_t_per_ha": round(float(k.typical_error), 2), "error_of_just_using_the_average": round(float(k.average_error), 2), "years_it_beat_the_average": f"{int(k.years_better)} of {int(k.years)}"},
-        },
-        "fewer_pictures": STOPPED + " On the harvests of 2010 to 2026, forecasts with Aqua alone in the forecast year had the same typical error to within 0.01 tonnes per hectare.",
-        "note": HARVEST,
+        "how_good_is_this": _record(every, name, made_with),
+        "from_2027_with_aqua_alone" if other == "alone" else "until_2026_with_both_satellites": _record(every, name, other),
     }
-    return out
+    if y <= TERRA_LAST_YEAR and np.isfinite(r.alone):
+        out["without_terra"] = {"forecast_t_per_ha": round(float(r.alone), 1), "forecast_against_average_pct": int(round(100 * (r.alone / r.normal - 1)))}
+    return out | {"fewer_pictures": fewer, "note": HARVEST}
