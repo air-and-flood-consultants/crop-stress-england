@@ -119,7 +119,41 @@ it was too calm: when it said about 49%, 88% were poor.
 **On 1 April** the boosted trees were not reliably better than the average for any crop, so the tool starts later. A simple line on greenness, rain and warmth
 was 7% better for oilseed rape (1% to 13%).
 
-## 4. What we would do next
+## 4. After the two NASA satellites
+
+### The rules, written before any result was seen
+
+**Test 1, Aqua alone.** Terra's pictures start on days 49, 65, 81 and so on of the year, and Aqua's on days 57, 73, 89 and so on. So Terra can be
+taken out of the published table by date.
+
+- *Browner than usual.* For every county, every year from 2003 to 2026 and every Terra date, we compare the tool's answer now (the Terra
+  picture) with its answer without Terra (the Aqua picture that started eight days before, compared with Aqua's own years). We publish how far
+  "browner than" and "arable land in its brownest tenth" move, and how often the words change.
+- *Harvest.* The same test as in section 3, for wheat and oilseed rape, 2010 to 2026, done two ways. First as 2027 will be: earlier years keep both
+  satellites and the forecast year has Aqua alone. Then with Aqua alone in every year, so that 2000 to 2002 teach nothing. The settings stay
+  as they are. A forecast stays in the tool only if it still meets the rule it met before: the 90% range of the gain is above zero, and
+  so is the gain with each of the three other tree methods. This must hold as 2027 will be.
+
+**Test 2, Sentinel-3 as the successor.** Pictures: the European SYN V10 greenness, 1 km, one for every ten days, Sentinel-3A and 3B averaged. A 1 km
+pixel counts when at least 70% of it is cropland. For each MODIS date the Sentinel-3 pictures are averaged by the number of days they share
+with its 16 days. The joins learn from 2019 to 2023 only. The years 2024 to 2026 are held back. Three joins:
+
+1. *One offset* for each region and date. This is the rival.
+2. *County offsets*: one for each county and date.
+3. *Fitted join*: county offsets, and one slope for each region that stretches or shrinks the departure from the average.
+
+A join passes only if both of these hold:
+
+- *Greenness.* In every one of the eight regions, the average gap between joined Sentinel-3 and MODIS in 2024 to 2026, over the region's counties and all
+  dates, is under a quarter of the usual year to year spread. The spread is the standard deviation of MODIS over 2003 to 2023 for the same
+  county and date, averaged. Only counties with at least 5,000 hectares of mapped arable land count, as in the tool's ranking.
+- *Harvest.* With joined Sentinel-3 in place of MODIS for the forecast year, the typical error of the 1 July forecasts for 2024 to 2026 is
+  no higher than with MODIS, to the nearest 0.01 tonnes per hectare, for wheat and for oilseed rape.
+
+If the fitted join does not beat the single offset on the greenness gap for England, the single offset is the one that counts. If none
+passes, nothing is switched. Three years is a thin test either way.
+
+## 5. What we would do next
 
 - Know the crop in each field, from the Crop Map of England, so that spring crops do not look like stress.
 - Move to the newer VIIRS satellites and check that the numbers line up.
