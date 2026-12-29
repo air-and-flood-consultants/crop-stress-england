@@ -21,13 +21,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from crop_stress import tables  # noqa: E402
-from crop_stress.model import FORECAST, REGIONS, forecast  # noqa: E402
+from crop_stress.model import FORECAST, REGIONS, forecast, is_terra  # noqa: E402
 from aqua_alone import FIRST_AQUA, LEAST_HECTARES, SEEDS, compare, remember, term # noqa: E402
 from evaluate import Trees, load, methods  # noqa: E402
 
 LEARN, HELD = range(2019, 2024), range(2024, 2027)
 PASS = 0.25  # the gap must be under this share of the usual year to year spread, in every region
 TABLE, OUT = ROOT / "data/sentinel3_by_area.csv.gz", ROOT / "results/sentinel3.json"
+READINGS = {
+    "all": "the greenness layer as published",
+    "clear": "the greenness layer, only pixels its own flags call clear",
+    "bands": "greenness worked out from the red and near infrared layers, only clear pixels",
+}
+"""The first is what the rules named. The other two were added after its result was seen."""
 JOINS = {"one_offset": "one offset per region and date", "county_offsets": "one offset per county and date", "fitted": "county offsets and a slope per region"}
 
 
@@ -37,27 +43,31 @@ def table(raw):
     rows = []
     for f in sorted((raw / "crops/sentinel3").glob("*.npz")):
         z = np.load(f)
-        total, count = z["total"][:, s["square"]], z["count"][:, s["square"]]
+        total, count = ({r: z[f"{what}_{r}"][:, s["square"]] for r in READINGS} for what in ("total", "count"))
         for level, i, name in places:
             k = s[level] == i
             if not k.any():
                 continue
-            t, n = total[:, k].sum(axis=1), count[:, k].sum(axis=1)
-            rows += [(level, name, int(f.stem), z["satellite"][j], int(z["first"][j]), int(z["last"][j]), round(float(t[j] / n[j]), 4), int(n[j])) for j in range(len(t)) if n[j]]
-    d = pd.DataFrame(rows, columns=["level", "name", "year", "satellite", "first", "last", "ndvi", "pixels"])
-    d = d[d.pixels >= d.groupby(["level", "name"]).pixels.transform("max") / 3]  # as for MODIS, at least a third of the arable pixels were clear
-    d.drop(columns="pixels").to_csv(TABLE, index=False, compression={"method": "gzip", "mtime": 0})
+            t, n = ({r: v[r][:, k].sum(axis=1) for r in READINGS} for v in (total, count))
+            for j in range(len(z["first"])):
+                rows.append((level, name, int(f.stem), z["satellite"][j], int(z["first"][j]), int(z["last"][j]), *(t[r][j] / max(n[r][j], 1) for r in READINGS), *(int(n[r][j]) for r in READINGS)))
+    d = pd.DataFrame(rows, columns=["level", "name", "year", "satellite", "first", "last", *READINGS, *(f"n_{r}" for r in READINGS)])
+    arable = d.groupby(["level", "name"]).n_all.transform("max")
+    for r in READINGS:  # as for MODIS, at least a third of the arable pixels must count
+        d[r] = d[r].where((d[f"n_{r}"] >= arable / 3) & (d[f"n_{r}"] > 0)).round(4)
+    d = d.drop(columns=[f"n_{r}" for r in READINGS]).dropna(subset=list(READINGS), how="all")
+    d.to_csv(TABLE, index=False, compression={"method": "gzip", "mtime": 0})
     print(len(d), "rows", TABLE.stat().st_size // 1000, "KB")
 
 
-def on_modis_dates(days, years):
+def on_modis_dates(days, years, reading):
     """Sentinel-3 greenness for each MODIS date: the pictures averaged by the days they share with its 16 days. At least 8 must be covered."""
     out = {}
-    for (level, name), g in pd.read_csv(TABLE).groupby(["level", "name"]):
+    for (level, name), g in pd.read_csv(TABLE).dropna(subset=[reading]).groupby(["level", "name"]):
         v = np.full((len(years), len(days)), np.nan)
         for i, y in enumerate(years):
             h = g[g.year == y]
-            first, last, ndvi = h["first"].to_numpy(), h["last"].to_numpy(), h["ndvi"].to_numpy()
+            first, last, ndvi = h["first"].to_numpy(), h["last"].to_numpy(), h[reading].to_numpy()
             for j, d in enumerate(days):
                 w = np.clip(np.minimum(last, d + 15) - np.maximum(first, d) + 1, 0, None)
                 if w.any() and len({q for a, b in zip(first[w > 0], last[w > 0]) for q in range(max(a, d), min(b, d + 15) + 1)}) >= 8:
@@ -87,19 +97,42 @@ def join(m, s, region, learn, how):
     return out, slopes
 
 
-def test():
+def nasa_against_nasa(m, spread, days, learn, held):
+    """The yardstick: the same score for Aqua read from the Terra pictures on either side, joined with one offset per county and date."""
+    mid = [j for j, d in enumerate(days) if not is_terra(d) and d - 8 in days and d + 8 in days]
+    guess = np.stack([(m[:, :, j - 1] + m[:, :, j + 1]) / 2 for j in mid], axis=-1)
+    e = guess - m[:, :, mid]
+    e = e - np.nanmean(e[:, learn], axis=1, keepdims=True)
+    return round(float(np.nanmean(np.abs(e[:, held])) / np.nanmean(spread[:, mid])), 2)
+
+
+def main():
+    out = {k: test(k) for k in READINGS}
+    best = min(((r, j) for r in out for j in JOINS), key=lambda k: out[k[0]]["joins"][k[1]]["england_share"])
+    result = {"readings": out, "closest": best, "switch": any(o["switch"] for o in out.values())}
+    OUT.write_text(json.dumps(result, indent=1) + "\n")
+    for k, o in out.items():
+        print("==", READINGS[k], "| before joining", o["sentinel3_minus_modis_before_joining"], "| correlation", o["correlation_of_departures"], "| compared", o["compared"], "| NASA against NASA", o["aqua_from_terra_share"])
+        for j, r in o["joins"].items():
+            print("  ", j, "share", r["england_share"], {n[:10]: v["share"] for n, v in r["regions"].items()}, "years", r["share_by_year"], "lean", r["lean_by_year"], "words", r["words_change_pct"], "harvest", r["harvest_1_July"], "passes", r["greenness_passes"], r["harvest_passes"])
+        print("   by date", o["joins"]["fitted"]["share_by_date"])
+    print("with MODIS", out["all"]["harvest_1_July_with_modis"], "closest", best, "switch", result["switch"])
+
+
+def test(reading):
     q, a = tables.squares(), tables.about()
     years, days = [int(v) for v in q["years"]], [int(v) for v in q["days"]]
-    s3 = on_modis_dates(days, years)
+    s3 = on_modis_dates(days, years, reading)
     names = [n for i, n in enumerate(a["counties"]) if q["arable"][q["county"] == i].sum() * 5.3665 >= LEAST_HECTARES]
     region = np.array([np.bincount(q["region"][q["county"] == a["counties"].index(n)]).argmax() for n in names])
     m, s = (np.stack([t["county", n] for n in names]) for t in (tables.areas(), s3))
     learn, held, usual = (np.array([y in w for y in years]) for w in (LEARN, HELD, range(FIRST_AQUA, 2024)))
-    out = {"learned_from": [LEARN[0], LEARN[-1]], "held_back": [HELD[0], HELD[-1]], "pass_mark": PASS, "counties": len(names), "joins": {}}
+    out = {"reading": READINGS[reading], "learned_from": [LEARN[0], LEARN[-1]], "held_back": [HELD[0], HELD[-1]], "pass_mark": PASS, "counties": len(names), "joins": {}}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         spread = np.nanstd(m[:, usual], axis=1)
         raw_gap = np.nanmean((s - m)[:, learn])
+        out["aqua_from_terra_share"] = nasa_against_nasa(m, spread, days, learn, held)
         out["sentinel3_minus_modis_before_joining"] = round(float(raw_gap), 3)
         dep = lambda v, mid: (v - np.nanmean(np.where(np.isfinite(m) & np.isfinite(s), v, np.nan)[:, learn], axis=1, keepdims=True))[:, mid]  # noqa: E731
         x, y = dep(s, held).ravel(), dep(m, held).ravel()
@@ -174,8 +207,7 @@ def test():
     out["fitted_beats_the_offset"] = out["joins"]["fitted"]["england_gap"] < out["joins"]["one_offset"]["england_gap"]
     out["switch"] = any(r["passes"] for r in out["joins"].values())
     assert set(REGIONS) == set(out["joins"]["fitted"]["regions"])
-    OUT.write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps(out, indent=1))
+    return out
 
 
 if __name__ == "__main__":
@@ -183,4 +215,4 @@ if __name__ == "__main__":
     ap.add_argument("what", choices=["table", "test"])
     ap.add_argument("--raw", type=Path)
     a = ap.parse_args()
-    table(a.raw.resolve()) if a.what == "table" else test()
+    table(a.raw.resolve()) if a.what == "table" else main()

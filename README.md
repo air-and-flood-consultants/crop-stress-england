@@ -44,6 +44,27 @@ forecasts have been right.
 - **2026 was a mixed result.** On 1 July it called the good rape harvest (forecast 10% above usual, actual 16% above). It missed the poor
   wheat harvest (forecast 1% above usual, actual 6% below).
 
+## From 2027: fewer pictures
+
+The tool reads two old NASA satellites. Terra
+[stopped on 1 December 2026](https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/). Aqua goes on alone, so there will be a new
+picture every 16 days, not every 8. NASA's plan was for Aqua to
+[stop in September 2027](https://ladsweb.modaps.eosdis.nasa.gov/learn/modis-to-viirs-transition/). That would cover next spring and summer, and not 2028.
+
+We left Terra out of the past years to see what you lose:
+
+- **How the fields look: on half of the days, nothing changes.** On the other half, the answer comes from a picture eight days older. The words
+  for a county then change in 50% of cases, for example from "about usual" to "browner than usual", and by two steps or more in 10%.
+  In June 2026, 69% of England's arable land was in its brownest tenth on Terra's picture of 10 to 25 June. Aqua's picture of 2 to 17 June
+  gave 48%.
+- **The harvest forecasts hold up.** With Aqua alone in the forecast year, and both satellites in the years before, the typical errors stay within
+  0.01 tonnes per hectare of those in the table above. All the forecasts stay in the tool.
+- **More gaps.** On an average day 92% of the arable land has a clear picture from Aqua, against 99% from the two together.
+
+Every answer now names its satellite. Where Terra took the picture, the tool also says what the answer would have been without it.
+
+SENTINEL3
+
 ## Use it
 
 Not a programmer? The [demo map](https://air-and-flood-consultants.github.io/crop-stress-england/) needs nothing installed. The rest is for
@@ -135,7 +156,8 @@ If you know of one, please open an issue and we will link to it.
 - **Seventeen harvests are few.** The eight regions share the same weather, so 136 regional harvests are not 136 separate tests.
 - **The ranges are a little too narrow.** The "likely range" should hold the harvest 8 times in 10. In the test it held 7 in 10 for wheat and
   nearly 8 in 10 for rape.
-- **The satellites are old.** NASA's Terra and Aqua are near the end of their lives. A move to their successors will need checking.
+- **There are fewer pictures from 2027, and later none.** One of the two satellites has stopped and the other is expected to. No successor has
+  passed our test. See [From 2027](#from-2027-fewer-pictures).
 - **Arable land is as mapped in 2021.** Fields that changed use before or since are missed.
 - It is updated when we rebuild it, not every day. It is not financial advice.
 
@@ -170,11 +192,26 @@ python scripts/build_data.py --raw <folder>
 python scripts/evaluate.py
 ```
 ```bash
+python scripts/aqua_alone.py fields
+```
+```bash
+python scripts/aqua_alone.py harvest
+```
+```bash
+python scripts/aqua_alone.py why
+```
+```bash
+python scripts/after_modis.py test
+```
+```bash
 python scripts/make_map.py
 ```
 ```bash
 pytest
 ```
+
+The Sentinel-3 test reads the small table `data/sentinel3_by_area.csv.gz`. To make that table again, run `python scripts/fetch_sentinel3.py mask --out <folder>/crops`,
+the same with `green` in place of `mask`, and then `python scripts/after_modis.py table --raw <folder>`.
 
 ## Licence
 

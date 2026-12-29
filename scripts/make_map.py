@@ -39,6 +39,28 @@ def opening(ndvi, days):
     return year, max(j for j in late if clear[year, j])
 
 
+def one_satellite():
+    """The section on the years from 2027, when Aqua is alone."""
+    r, s3 = (json.loads((ROOT / f"results/{f}.json").read_text()) for f in ("aqua_alone", "sentinel3"))
+    f, june = r["fields"], r["fields"]["england_brownest_tenth"]["2026"]
+    rows = [
+        [f"{crop[0].upper() + crop[1:]}, {when}", *(f"{h[k]['typical_error']:.2f}" for k in ("both", "as_2027")), f"{h['as_2027']['gain']:.0%}"]
+        for crop, dates in r["harvest"].items() for when, h in dates.items()
+    ]
+    near = s3["readings"][s3["closest"][0]]["joins"][s3["closest"][1]]
+    assert not s3["switch"]  # the words below say that no successor passed
+    return (
+        "<h2>From 2027: one satellite, fewer pictures</h2>"
+        "<p class=\"lede\">NASA's Terra satellite stopped on 1 December 2026. Aqua goes on alone, and NASA's plan was for it to stop in September 2027. We left Terra out of the years 2003 to 2026 to see what changes. "
+        f"On half of the days, nothing. On the other half the answer comes from a picture eight days older, and the words for a county change in {f['words_change_pct']:.0f}% of cases, by two steps or more in {f['words_change_by_two_or_more_pct']:.0f}%. "
+        f"In June 2026 the share of land in its brownest tenth was {june['153']:.0f}% on Aqua's picture of 2 to 17 June and {june['161']:.0f}% on Terra's of 10 to 25 June.</p>"
+        "<p class=\"lede\">The harvest forecasts hold up when only the newest year has fewer pictures. Typical error in tonnes per hectare, 2010 to 2026:</p>"
+        + table(["Forecast", "Both satellites", "As 2027 will be", "Smaller error than the average, as 2027 will be"], rows)
+        + f"<p class=\"lede\" style=\"margin-top:14px\">We also tried Europe's Sentinel-3 as a successor. It did not pass: at best its typical gap to the NASA pictures was {near['england_share']:.0%} of the usual year to year spread, and the mark was under {s3['readings']['all']['pass_mark']:.0%}. "
+        "So nothing has been switched. When Aqua stops, new pictures cannot yet be compared with the past ones.</p>"
+    )
+
+
 def main():
     s, a = tables.squares(), tables.about()
     m = json.loads((ROOT / "results/metrics.json").read_text())
@@ -120,6 +142,7 @@ yearBox.addEventListener('change',()=>{{y=+yearBox.value;redraw()}});dayBox.addE
             (f"{late['england_arable_in_brownest_tenth_pct']}%", f"of England's arable land was in its brownest tenth of years between {late['pictures'].replace(' to ', ' and ')}. Part of that is probably crops ripening early"),
             (f"{six['after_wet_winter']} of 6", f"brownest early summers came after a wet winter, and {six['after_dry_spring']} after a dry spring. So brown does not have to mean drought"),
             (f"{crops['wheat']['1 July']['boosted_trees']['gain']:.0%}", "smaller error in the wheat forecast on 1 July than from just using the average of earlier years"),
+            ("16 days", "between new pictures from 2027, not 8. NASA's Terra satellite stopped on 1 December 2026 and only Aqua is left"),
         ],
         data=data,
         map_js=js,
@@ -133,7 +156,8 @@ yearBox.addEventListener('change',()=>{{y=+yearBox.value;redraw()}});dayBox.addE
             f"<h2>How far out is {'an' if crop[0] in 'aeiou' else 'a'} {crop} forecast made on 1 July?</h2><p class=\"lede\">Typical error in tonnes per hectare over {m['tested_years']} harvests, each forecast from earlier years only. Shorter is better.</p>"
             + bars([(label, crops[crop]["1 July"][k]["typical_error"], b) for label, k, b in tries], top=0.75, fmt="{:.2f}")
             for crop in FORECAST
-        ),
+        )
+        + one_satellite(),
         footer="A first look from open data, not a crop inspection and not financial advice. Greenness is NASA's MODIS 16-day vegetation index. Arable land: &copy; ESA WorldCover project 2021, "
         "contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0. Yields: Department for Environment, Food and Rural Affairs. Weather: Met Office. "
         "Boundaries: Office for National Statistics. All three licensed under the Open Government Licence v3.0. Contains OS data &copy; Crown copyright and database right 2026. "

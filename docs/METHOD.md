@@ -153,6 +153,50 @@ A join passes only if both of these hold:
 If the fitted join does not beat the single offset on the greenness gap for England, the single offset is the one that counts. If none
 passes, nothing is switched. Three years is a thin test either way.
 
+### Result 1, Aqua alone
+
+**Browner than usual.** On half of the days of the season nothing changes, because Aqua's picture was the newest one anyway. On the other
+half the answer now comes from a picture eight days older. Over 11,168 answers for 50 counties on Terra's dates, from 2003 to 2026:
+
+| On the days when Terra had the newest picture | |
+|---|---|
+| "Browner than" moves by, on average | 16.5 points of 100 |
+| It moves by more than this in one answer in ten | 38.6 points |
+| The words change ("about usual" to "browner than usual", say) | 50% of answers |
+| The words change by two steps or more | 10% of answers |
+| Arable land in its brownest tenth moves by, on average | 7.8 points |
+| For all England that share moves by, on average (at most) | 5.9 points (58.5) |
+
+It moves both ways, so there is no lean towards brown or green (-0.3 points). It is mostly the eight days, not the satellite: Aqua's next picture, eight days
+on, is just as far from Terra's (16.3 points), and from one Aqua picture to the next the figure moves by 19.0 points. In June 2026 the share for England
+was 48% on Aqua's picture of 2 to 17 June, 69% on Terra's of 10 to 25 June and 76% on Aqua's of 18 June to 3 July.
+
+On an average day, 98.8% of the arable land had a clear picture from either satellite. With Aqua alone it is 92.4%.
+
+**Harvest.** Boosted trees with the settings of section 3, over the 17 harvests from 2010 to 2026. Typical error in tonnes per hectare:
+
+| | Wheat, 1 June | Wheat, 1 July | Rape, 1 May | Rape, 1 June | Rape, 1 July |
+|---|---|---|---|---|---|
+| Average of all earlier years | 0.62 | 0.62 | 0.41 | 0.41 | 0.41 |
+| Both satellites, as published | 0.53 | 0.51 | 0.32 | 0.32 | 0.29 |
+| As 2027 will be: Aqua alone in the forecast year | 0.53 | 0.52 | 0.32 | 0.32 | 0.29 |
+| Gain on the average, and 90% range | 15% (5% to 25%) | 17% (8% to 26%) | 21% (11% to 29%) | 21% (12% to 29%) | 28% (18% to 36%) |
+| Aqua alone in every year | 0.56 | 0.55 | 0.36 | 0.37 | 0.36 |
+| Gain on the average, and 90% range | 10% (-3% to 22%) | 13% (1% to 22%) | 12% (2% to 21%) | 8% (-3% to 19%) | 11% (0% to 22%) |
+
+With the history kept, losing Terra in the forecast year changes the error by 0.004 tonnes per hectare at most. Single forecasts do move, by 0.09 tonnes per
+hectare on average for wheat and 0.03 for rape. All five forecasts still meet the rule, also with the three other tree methods (gains
+of 6% to 28%), so all five stay in the tool.
+
+Throwing Terra out of the past as well would cost much more, and two forecasts for 1 June would then fail the rule. That is mainly because the harvests of 2000 to
+2002, before Aqua, teach nothing. We checked this after seeing the result: with both satellites kept but those three years left out, the
+errors are 0.59, 0.55, 0.36, 0.36 and 0.34. So the tool keeps Terra's past pictures.
+
+**Is Aqua itself still steady?** It has had no fuel to hold its orbit since [December 2021](https://science.nasa.gov/mission/aqua/), so it passes later in the day each
+year. Against the Terra pictures on either side, Aqua's greenness for whole regions was off by -0.015 to 0.008 a year up to 2021, and by -0.005 to 0.017
+from 2022 to 2026, with no steady slide. The usual year to year spread is 0.056. Terra drifted in those years too, so this cannot rule out a slip that
+both share.
+
 ## 5. What we would do next
 
 - Know the crop in each field, from the Crop Map of England, so that spring crops do not look like stress.

@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.26", "pandas>=2.1", "pyproj>=3.6"]
 
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
-build = ["requests>=2.31", "rasterio", "scikit-learn>=1.3", "xgboost>=2.0"]
+build = ["requests>=2.31", "rasterio", "h5py", "scipy", "scikit-learn>=1.3", "xgboost>=2.0"]
 test = ["pytest"]
 
 [project.scripts]

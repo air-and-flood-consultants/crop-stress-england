@@ -12,6 +12,7 @@ from crop_stress.model import CROPS, FORECAST, KNOWN_BY, PARTS, REGIONS, Line, b
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = json.loads((ROOT / "results/metrics.json").read_text())
+AQUA, SENTINEL = (json.loads((ROOT / f"results/{f}.json").read_text()) for f in ("aqua_alone", "sentinel3"))
 SHARE = pd.read_csv(ROOT / "data/brown_share.csv", index_col="year")
 
 
@@ -286,6 +287,43 @@ def test_method_numbers_come_from_the_results():
         cells = [f"{100 * METRICS['crops'][c][w]['other_tree_methods'][name]:.0f}%" for c in ("wheat", "oilseed rape") for w in ("1 May", "1 June", "1 July")]
         assert f"| {name} | {' | '.join(cells)} |" in text, cells
     assert f"{METRICS['squares']:,} squares" in text
+
+
+def test_the_words_on_aqua_alone_come_from_the_results():
+    f, h = AQUA["fields"], AQUA["harvest"]
+    readme, method = (" ".join((ROOT / p).read_text().split()) for p in ("README.md", "docs/METHOD.md"))
+    june, land = f["england_brownest_tenth"]["2026"], f["land_with_an_answer_pct"]
+    change = f"in {f['words_change_pct']:.0f}% of cases, by two steps or more in {f['words_change_by_two_or_more_pct']:.0f}%"
+    assert f["days_with_the_same_picture_pct"] == 50 and change in tool.FEWER
+    assert f"change in {f['words_change_pct']:.0f}% of cases" in readme and f"by two steps or more in {f['words_change_by_two_or_more_pct']:.0f}%" in readme
+    assert f"{june['161']:.0f}% of England's arable land was in its brownest tenth on Terra's picture" in readme and f"Aqua's picture of 2 to 17 June gave {june['153']:.0f}%" in readme
+    assert f"{land['aqua_alone']:.0f}% of the arable land has a clear picture from Aqua, against {land['both']:.0f}% from the two together" in readme
+    assert f"was {june['153']:.0f}% on Aqua's picture of 2 to 17 June, {june['161']:.0f}% on Terra's of 10 to 25 June and {june['169']:.0f}% on Aqua's" in method
+    b, e = f["browner_than_moves_points"], f["england_brownest_tenth"]
+    for said in (
+        f"Over {b['answers']:,} answers for {f['counties']} counties", f"on average | {b['average']} points of 100", f"one answer in ten | {b['one_in_ten_over']} points",
+        f"brownest tenth moves by, on average | {f['brownest_tenth_moves_points']['average']} points", f"(at most) | {e['moves_points_average']} points ({e['moves_points_most']})",
+        f"({f['average_move_up_points']} points)", f"just as far from Terra's ({f['browner_than_moves_points_same_answers_next_aqua']['on']['average']} points)",
+        f"the figure moves by {f['from_one_aqua_picture_to_the_next_points']['average']} points", f"{land['both']}% of the arable land", f"With Aqua alone it is {land['aqua_alone']}%",
+    ):
+        assert said in method, said
+    slip = {int(y): v for y, v in f["aqua_against_terra_by_year"].items() if int(y) >= 2003}
+    before, since = ([v for y, v in slip.items() if (y >= 2022) == late] for late in (False, True))
+    assert f"off by {min(before):.3f} to {max(before):.3f} a year up to 2021, and by {min(since):.3f} to {max(since):.3f} from 2022 to 2026" in method
+    runs = [(c, w) for c in FORECAST for w in FORECAST[c]]
+    for way, label in (("both", "Both satellites, as published"), ("as_2027", "As 2027 will be: Aqua alone in the forecast year"), ("aqua_every_year", "Aqua alone in every year")):
+        assert f"| {label} | {' | '.join(format(h[c][w][way]['typical_error'], '.2f') for c, w in runs)} |" in method, way
+        if way != "both":
+            cells = [f"{_pct(h[c][w][way]['gain'])} ({' to '.join(_pct(v).replace('-0%', '0%') for v in h[c][w][way]['gain_90pct'])})" for c, w in runs]
+            assert f"| Gain on the average, and 90% range | {' | '.join(cells)} |" in method, cells
+    assert "errors are " + ", ".join(f"{AQUA['why'][c][w]:.2f}" for c, w in runs[:-1]) + f" and {AQUA['why'][runs[-1][0]][runs[-1][1]]:.2f}" in method
+    # the published errors were found again, and with Aqua alone in the forecast year every forecast still earns its place
+    for c, w in runs:
+        r = h[c][w]
+        assert r["both"]["typical_error"] == METRICS["crops"][c][w]["boosted_trees"]["typical_error"]
+        assert abs(r["as_2027"]["typical_error"] - r["both"]["typical_error"]) <= 0.0045 and r["still_meets_the_rule"]
+    others = [v for c, w in runs for v in h[c][w]["as_2027"]["other_tree_methods"].values()]
+    assert f"(gains of {_pct(min(others))} to {_pct(max(others))})" in method
 
 
 def test_what_is_refused_is_refused_for_a_reason():
