@@ -14,7 +14,8 @@ server = MCPServer(
     "crop-stress-england",
     version=__version__,
     instructions="How green England's arable fields are against every other year since 2000, from open satellite pictures. The pictures "
-    "do not say why fields are brown: wet winters and dry springs have both done it. Say so. Always pass on how good a harvest forecast is in that region. Never guess a postcode.",
+    "do not say why fields are brown: wet winters and dry springs have both done it. Say so. One of the two satellites, Terra, stopped on 1 December 2026, so from 2027 there is a new "
+    "picture every 16 days, not every 8: pass on 'fewer_pictures', and 'without_terra' where an answer has it. Always pass on how good a harvest forecast is in that region, and 'from_2027_with_aqua_alone' where an answer has it: that is the record to expect from 2027. Never guess a postcode.",
 )
 
 

@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.26", "pandas>=2.1", "pyproj>=3.6"]
 
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
-build = ["requests>=2.31", "rasterio", "scikit-learn>=1.3", "xgboost>=2.0"]
+build = ["requests>=2.31", "rasterio", "h5py", "scipy", "scikit-learn>=1.3", "xgboost>=2.0"]
 test = ["pytest"]
 
 [project.scripts]
@@ -29,6 +29,7 @@ packages = ["src/crop_stress"]
 "data/greenness.npz" = "crop_stress/data/greenness.npz"
 "data/greenness_by_area.csv.gz" = "crop_stress/data/greenness_by_area.csv.gz"
 "data/outlook.csv.gz" = "crop_stress/data/outlook.csv.gz"
+"data/outlook_aqua.csv.gz" = "crop_stress/data/outlook_aqua.csv.gz"
 "data/postcodes.npz" = "crop_stress/data/postcodes.npz"
 "data/skill.csv" = "crop_stress/data/skill.csv"
 

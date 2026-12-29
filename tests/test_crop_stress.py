@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -7,10 +8,11 @@ import pandas as pd
 import pytest
 
 from crop_stress import cli, tables, tool
-from crop_stress.model import CROPS, FORECAST, KNOWN_BY, PARTS, REGIONS, Line, blocks, forecast, rank
+from crop_stress.model import CROPS, FORECAST, KNOWN_BY, PARTS, REGIONS, Line, blocks, forecast, is_terra, rank
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = json.loads((ROOT / "results/metrics.json").read_text())
+AQUA, SENTINEL = (json.loads((ROOT / f"results/{f}.json").read_text()) for f in ("aqua_alone", "sentinel3"))
 SHARE = pd.read_csv(ROOT / "data/brown_share.csv", index_col="year")
 
 
@@ -180,6 +182,107 @@ def test_mcp_server_answers():
         mcp_server.harvest_forecast("Kent", "spring barley")
 
 
+# after Terra
+
+
+@pytest.fixture
+def next_year(monkeypatch):
+    """The tables as they will look in 2027: one more year, a copy of 2026 with Aqua's pictures only."""
+    s, areas = tables.squares(), tables.areas()
+    aqua = ~is_terra(s["days"])
+    more = lambda v: np.concatenate([v, np.where(aqua.reshape(-1, *[1] * (v.ndim - 2)), v[-1], np.nan)[None]])  # noqa: E731
+    new = s | {"years": np.append(s["years"], 2027), "ndvi": more(s["ndvi"])}
+    new_areas = {k: more(v) for k, v in areas.items()}
+    monkeypatch.setattr(tables, "squares", lambda: new)
+    monkeypatch.setattr(tables, "areas", lambda: new_areas)
+    return new
+
+
+def test_terra_and_aqua_are_told_apart_by_date():
+    days = tables.squares()["days"]
+    assert [int(d) for d in days if is_terra(d)] == [49, 65, 81, 97, 113, 129, 145, 161, 177, 193, 209]
+    early = np.isfinite(tables.squares()["ndvi"][:2]).any(axis=(0, 2))  # Aqua was launched in 2002
+    assert not early[~is_terra(days)].any()
+
+
+def test_every_answer_says_there_are_fewer_pictures(capsys):
+    for args in (["fields", "Kent"], ["brownest"], ["harvest", "Kent"]):
+        assert cli.main(args) == 0
+        assert "stopped on 1 December 2026" in capsys.readouterr().out
+    with pytest.raises(tool.NotFound, match="every 16 days"):
+        tool.fields("Kent", "2027-06-15")
+
+
+def test_a_terra_answer_comes_with_the_one_aqua_would_have_given():
+    r, before = tool.fields("Lincolnshire", "2026-06-15"), tool.fields("Lincolnshire", "2026-06-05")
+    assert r["satellite"].startswith("Terra") and before["satellite"].startswith("Aqua") and "without_terra" not in before
+    assert r["without_terra"] == {k: before[k] for k in r["without_terra"]}
+    b = tool.brownest("2026-06-15")
+    assert b["without_terra"]["england_arable_in_brownest_tenth_pct"] == tool.brownest("2026-06-05")["england_arable_in_brownest_tenth_pct"]
+
+
+def test_next_year_works_with_aqua_alone(next_year, capsys):
+    for date in (None, "2027-05-05", "2027-06-15", "2027-06-24"):
+        r = tool.fields("Lincolnshire", date)
+        assert r["pictures"].endswith("2027") and r["satellite"].startswith("Aqua") and "without_terra" not in r and r["of_other_years"] >= 20
+        assert tool.brownest(date)["satellite"].startswith("Aqua")
+        assert cli.main(["fields", "Lincolnshire", *(["--date", date] if date else [])]) == 0
+    assert {s["satellite"] for s in tool.fields("Lincolnshire")["season"]} == {"Aqua"}
+
+
+def _same(k, saved):
+    """A record in an answer against the saved test: the table holds three decimals, so a rounded figure may differ by one in the last place."""
+    return (
+        abs(k["typical_error_t_per_ha"] - saved["typical_error"]) < 0.0061 and abs(k["error_of_just_using_the_average"] - saved["average_error"]) < 0.0061
+        and k["years_it_beat_the_average"] == f"{saved['years_better']} of {saved['years']}" and k["in_this_region"] == f"{saved['verdict']} just using the average of earlier years"
+    )
+
+
+@pytest.mark.parametrize("region", list(REGIONS))
+def test_a_harvest_answer_gives_the_regions_record_both_ways(region, capsys):
+    for crop, dates in FORECAST.items():
+        for when in dates:
+            r, h = tool.harvest(region, crop, when, 2026), AQUA["harvest"][crop][when]
+            assert _same(r["how_good_is_this"], h["regions"][region]["both"]) and _same(r["from_2027_with_aqua_alone"], h["regions"][region]["as_2027"]), (crop, when)
+            for k, way in ((r["how_good_is_this"], "both"), (r["from_2027_with_aqua_alone"], "as_2027")):
+                e = k["all_england"]
+                assert abs(e["typical_error_t_per_ha"] - h[way]["typical_error"]) < 0.0061 and e["years_it_beat_the_average"] == f"{h[way]['years_better']} of 17"
+            assert f"move by {h['as_2027']['forecast_moves_t_per_ha']:.2f} tonnes per hectare on average without Terra, and by {h['as_2027']['single_forecasts']['most']:.2f} at most" in r["fewer_pictures"]
+            assert "Across all England the typical error stays within 0.01" in r["fewer_pictures"] and abs(h["as_2027"]["typical_error"] - h["both"]["typical_error"]) < 0.01
+    assert cli.main(["harvest", region]) == 0
+    assert "Here with Aqua alone, as from 2027:" in capsys.readouterr().out
+
+
+def test_the_south_west_is_told_that_aqua_alone_is_no_better():
+    r = tool.harvest("South West", "wheat", "1 July", 2026)
+    assert r["how_good_is_this"]["in_this_region"].startswith("better than") and r["from_2027_with_aqua_alone"]["in_this_region"].startswith("no better than")
+    assert r["forecast_t_per_ha"] == 7.2 and r["without_terra"]["forecast_t_per_ha"] == 7.5
+
+
+def test_a_2027_forecast_comes_with_the_record_of_aqua_alone(monkeypatch, capsys):
+    d = tables.outlook()
+    new = pd.concat([d, d[d.year == 2026].assign(year=2027, actual=np.nan)], ignore_index=True)
+    monkeypatch.setattr(tables, "outlook", lambda: new)
+    now, then = tool.harvest("South West", "wheat", "1 July", 2027), tool.harvest("South West", "wheat", "1 July", 2026)
+    assert now["harvest"] == 2027 and now["actual_t_per_ha"] is None and "without_terra" not in now
+    assert now["how_good_is_this"] == then["from_2027_with_aqua_alone"] and now["until_2026_with_both_satellites"] == then["how_good_is_this"]
+    assert cli.main(["harvest", "South West"]) == 0
+    assert "Here with both satellites, as until 2026:" in capsys.readouterr().out
+
+
+def test_the_page_opens_next_year_on_aquas_last_green_picture(next_year):
+    pytest.importorskip("pyproj")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from make_map import opening
+
+    days = [int(d) for d in next_year["days"]]
+    assert opening(next_year["ndvi"], days) == (27, days.index(153))
+    assert opening(next_year["ndvi"][:27], days) == (26, days.index(161))
+    unfinished = next_year["ndvi"].copy()
+    unfinished[27, np.array(days) > 120] = np.nan
+    assert opening(unfinished, days) == (26, days.index(161))
+
+
 # the words match the results
 
 
@@ -224,6 +327,96 @@ def test_method_numbers_come_from_the_results():
         cells = [f"{100 * METRICS['crops'][c][w]['other_tree_methods'][name]:.0f}%" for c in ("wheat", "oilseed rape") for w in ("1 May", "1 June", "1 July")]
         assert f"| {name} | {' | '.join(cells)} |" in text, cells
     assert f"{METRICS['squares']:,} squares" in text
+
+
+def test_the_words_on_aqua_alone_come_from_the_results():
+    f, h = AQUA["fields"], AQUA["harvest"]
+    readme, method = (" ".join((ROOT / p).read_text().split()) for p in ("README.md", "docs/METHOD.md"))
+    june, land = f["england_brownest_tenth"]["2026"], f["land_with_an_answer_pct"]
+    change = f"in {f['words_change_pct']:.0f}% of cases, by two steps or more in {f['words_change_by_two_or_more_pct']:.0f}%"
+    assert f["days_with_the_same_picture_pct"] == 50 and change in tool.FEWER["county"]
+    for level, one, k in (("square", "a 5 km square", f["squares"]), ("region", "a region", f["regions"])):
+        two = f"{k['words_change_by_two_or_more_pct']}%"
+        assert f"the words for {one} change in {k['words_change_pct']:.0f}% of cases, by two steps or more in {two}" in tool.FEWER[level]
+        assert f"in {k['words_change_pct']}% of {k['answers']:,} answers for {'single 5 km squares' if level == 'square' else 'regions'}, by two steps or more in {two}" in method
+    assert f"it is {f['squares']['words_change_pct']:.0f}% and {f['squares']['words_change_by_two_or_more_pct']}%" in readme
+    assert tool.fields("IP14 4BA")["fewer_pictures"] == tool.FEWER["square"] and tool.fields("Kent")["fewer_pictures"] == tool.FEWER["county"] and tool.fields("South East")["fewer_pictures"] == tool.FEWER["region"]
+    assert f"change in {f['words_change_pct']:.0f}% of cases" in readme and f"by two steps or more in {f['words_change_by_two_or_more_pct']:.0f}%" in readme
+    assert f"{june['161']:.0f}% of England's arable land was in its brownest tenth on Terra's picture" in readme and f"Aqua's picture of 2 to 17 June gave {june['153']:.0f}%" in readme
+    assert f"{land['aqua_alone']:.0f}% of the arable land has a clear picture from Aqua, against {land['both']:.0f}% from the two together" in readme
+    assert f"was {june['153']:.0f}% on Aqua's picture of 2 to 17 June, {june['161']:.0f}% on Terra's of 10 to 25 June and {june['169']:.0f}% on Aqua's" in method
+    b, e = f["browner_than_moves_points"], f["england_brownest_tenth"]
+    for said in (
+        f"Over {b['answers']:,} answers for {f['counties']} counties", f"on average | {b['average']} points of 100", f"one answer in ten | {b['one_in_ten_over']} points",
+        f"brownest tenth moves by, on average | {f['brownest_tenth_moves_points']['average']} points", f"(at most) | {e['moves_points_average']} points ({e['moves_points_most']})",
+        f"({f['average_move_up_points']} points)", f"just as far from Terra's ({f['browner_than_moves_points_same_answers_next_aqua']['on']['average']} points)",
+        f"the figure moves by {f['from_one_aqua_picture_to_the_next_points']['average']} points", f"{land['both']}% of the arable land", f"With Aqua alone it is {land['aqua_alone']}%",
+    ):
+        assert said in method, said
+    slip = {int(y): v for y, v in f["aqua_against_terra_by_year"].items() if int(y) >= 2003}
+    before, since = ([v for y, v in slip.items() if (y >= 2022) == late] for late in (False, True))
+    assert f"off by {min(before):.3f} to {max(before):.3f} a year up to 2021, and by {min(since):.3f} to {max(since):.3f} from 2022 to 2026" in method
+    runs = [(c, w) for c in FORECAST for w in FORECAST[c]]
+    for way, label in (("both", "Both satellites, as published"), ("as_2027", "As 2027 will be: Aqua alone in the forecast year"), ("aqua_every_year", "Aqua alone in every year")):
+        assert f"| {label} | {' | '.join(format(h[c][w][way]['typical_error'], '.2f') for c, w in runs)} |" in method, way
+        if way != "both":
+            cells = [f"{_pct(h[c][w][way]['gain'])} ({' to '.join(_pct(v).replace('-0%', '0%') for v in h[c][w][way]['gain_90pct'])})" for c, w in runs]
+            assert f"| Gain on the average, and 90% range | {' | '.join(cells)} |" in method, cells
+    assert "errors are " + ", ".join(f"{AQUA['why'][c][w]:.2f}" for c, w in runs[:-1]) + f" and {AQUA['why'][runs[-1][0]][runs[-1][1]]:.2f}" in method
+    # the published errors were found again, and with Aqua alone in the forecast year every forecast still earns its place
+    for c, w in runs:
+        r = h[c][w]
+        assert r["both"]["typical_error"] == METRICS["crops"][c][w]["boosted_trees"]["typical_error"]
+        assert abs(r["as_2027"]["typical_error"] - r["both"]["typical_error"]) <= 0.0045 and r["still_meets_the_rule"]
+    # single forecasts and single regions move more than the average does
+    one = [h[c][w]["as_2027"] | h[c][w]["as_2027"]["single_forecasts"] for c, w in runs]
+    for label, key, form in (("On average", "forecast_moves_t_per_ha", "{:.2f}"), ("One in ten moves by more than", "one_in_ten_moves_over", "{:.2f}"), ("Largest move", "most", "{:.2f}"),
+                             ("Goes from above the average to below, or the other way", "other_side_of_the_average_pct", "{:.0f}%")):
+        assert f"| {label} | {' | '.join(form.format(v[key]) for v in one)} |" in method, label
+    wheat, rape = one[:2], one[2:]
+    assert {f"{v['forecast_moves_t_per_ha']:.2f}" for v in wheat} == {"0.09"} and {f"{v['forecast_moves_t_per_ha']:.2f}" for v in rape} == {"0.03"}
+    ten, side = (sorted(v[k] for v in wheat) for k in ("one_in_ten_moves_over", "other_side_of_the_average_pct"))
+    assert f"moves by about 0.09 tonnes per hectare, and one in ten by more than {ten[0]} to {ten[1]}. The largest move was {max(v['most'] for v in wheat)}" in readme
+    assert f"In {side[0]:.0f}% to {side[1]:.0f}% of cases a wheat forecast goes from above" in readme and "Oilseed rape moves by about 0.03" in readme
+    g = AQUA["regions"]
+    sw = h["wheat"]["1 July"]["regions"]["South West"]
+    many, most, seeds, better, unsure = g["error_moves_over_0.01"], g["error_moves_most"], g["with_other_seeds"], g["better_than_the_average"], g["verdict_hangs_on_the_seed"]
+    assert f"more than 0.01 in {many} of {g['pairs']} cases" in readme and f"by {most} at most" in readme and f"more than 0.01 in {many} of them, up or down, and by {most} at most" in method
+    assert f"in {seeds['error_moves_over_0.01']} of {seeds['cases']}, by {seeds['error_moves_most']} at most" in method
+    assert f"holds in {better['both']} of the {g['pairs']} cases with both satellites and in {better['as_2027']} with Aqua alone" in method
+    assert f"in {unsure['both']} of the {g['pairs']} cases with both satellites, and {unsure['as_2027']} with Aqua alone" in method
+    assert [(v["region"], v["crop"], v["known_by"]) for v in g["verdict_changes"]] == [("South West", "wheat", "1 July")]
+    assert f"goes from {sw['both']['typical_error']:.2f} to {sw['as_2027']['typical_error']:.2f}, against {sw['both']['average_error']:.2f} for the average" in readme
+    assert f"{sw['both']['typical_error']:.3f} with both and {sw['as_2027']['typical_error']:.3f} with Aqua alone, against {sw['both']['average_error']:.3f}, and closer than the average in {sw['both']['years_better']} and {sw['as_2027']['years_better']} of 17 years" in method
+    others = [v for c, w in runs for v in h[c][w]["as_2027"]["other_tree_methods"].values()]
+    assert f"(gains of {_pct(min(others))} to {_pct(max(others))})" in method
+
+
+def test_the_words_on_sentinel_3_come_from_the_results():
+    readme, method, page = (" ".join((ROOT / p).read_text().split()) for p in ("README.md", "docs/METHOD.md", "docs/index.html"))
+    r, label = SENTINEL["readings"], {"all": "As published", "clear": "Clear pixels only", "bands": "From the red and near infrared layers, clear pixels only"}
+    share = lambda k, j="one_offset": _pct(r[k]["joins"][j]["england_share"])  # noqa: E731
+    assert not SENTINEL["switch"] and all(not j["passes"] and not j["greenness_passes"] and not j["harvest_passes"] for o in r.values() for j in o["joins"].values())
+    assert SENTINEL["closest"] == ["bands", "one_offset"] and f"at best its typical gap to the NASA pictures was {share('bands')} of the usual" in page
+    nasa = _pct(r["bands"]["aqua_from_terra_share"])
+    assert f"out by {share('all', 'fitted')} to {share('all')} of the usual year to year spread, depending on how we joined it, where the mark was under {_pct(r['all']['pass_mark'])}" in readme
+    assert f"the gap fell to {share('bands')}" in readme and f"eight days before and after, is off by {nasa}. Part of that is the eight days" in readme and f"is off by {nasa}. This is not the same measure" in method
+    for k, o in r.items():
+        for j, said in (("one_offset", "one offset"), ("county_offsets", "county offsets"), ("fitted", "fitted")):
+            v = o["joins"][j]
+            regions = [x["share"] for x in v["regions"].values()]
+            assert len(regions) == 8
+            harvest = " | ".join(f"{v['harvest_1_July'][c]['typical_error']:.2f}" for c in ("wheat", "oilseed rape"))
+            row = f"| {label[k]} | {said} | {share(k, j)} | {_pct(min(regions))} to {_pct(max(regions))} | {harvest} |"
+            assert row in method, row
+    ours, nasas = r["bands"]["joins"]["one_offset"]["harvest_1_July"], r["bands"]["harvest_1_July_with_modis"]
+    spread = lambda v: " to ".join(f"{x:.2f}" for x in v["other_seeds"])  # noqa: E731
+    assert f"for wheat was {ours['wheat']['typical_error']:.2f}, against {nasas['wheat']['typical_error']:.2f} with MODIS, and for rape {ours['oilseed rape']['typical_error']:.2f} against {nasas['oilseed rape']['typical_error']:.2f}" in method
+    assert f"{spread(ours['wheat'])} against {spread(nasas['wheat'])}, and {spread(ours['oilseed rape'])} against {spread(nasas['oilseed rape'])}" in method
+    level = {y: f"{-v:.2f}" for y, v in r["bands"]["minus_modis_by_year"].items()}
+    assert level["2022"] == level["2023"] == "0.08" and level["2024"] == level["2025"] == level["2026"] == "0.04"
+    since = r["bands"]["each_year_since_2024_from_the_other_two"]
+    assert f"the gap is {_pct(since['england_share'])}, and {_pct(since['worst_region_share'])} in the worst region" in method
 
 
 def test_what_is_refused_is_refused_for_a_reason():

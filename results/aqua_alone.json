@@ -1,0 +1,2271 @@
+{
+ "fields": {
+  "counties": 50,
+  "years": [
+   2003,
+   2026
+  ],
+  "days_with_the_same_picture_pct": 50,
+  "from_one_aqua_picture_to_the_next_points": {
+   "answers": 9821,
+   "average": 19.0,
+   "middle": 13.6,
+   "one_in_ten_over": 43.5
+  },
+  "browner_than_moves_points": {
+   "answers": 11168,
+   "average": 16.5,
+   "middle": 12.0,
+   "one_in_ten_over": 38.6
+  },
+  "browner_than_moves_points_same_answers_next_aqua": {
+   "back": {
+    "answers": 9821,
+    "average": 16.7,
+    "middle": 12.1,
+    "one_in_ten_over": 39.3
+   },
+   "on": {
+    "answers": 9821,
+    "average": 16.3,
+    "middle": 11.7,
+    "one_in_ten_over": 38.0
+   }
+  },
+  "brownest_tenth_moves_points": {
+   "answers": 11168,
+   "average": 7.8,
+   "middle": 1.4,
+   "one_in_ten_over": 25.0
+  },
+  "brownest_tenth_moves_over_20_points_pct": 12.9,
+  "average_move_up_points": -0.3,
+  "words_change_pct": 50.3,
+  "words_change_by_two_or_more_pct": 10.1,
+  "squares": {
+   "answers": 667850,
+   "words_change_pct": 54.3,
+   "words_change_by_two_or_more_pct": 12.5
+  },
+  "regions": {
+   "answers": 2078,
+   "words_change_pct": 47.4,
+   "words_change_by_two_or_more_pct": 8.5
+  },
+  "by_date": {
+   "65": {
+    "browner_than": 8.4,
+    "words_change_pct": 29.6
+   },
+   "81": {
+    "browner_than": 11.9,
+    "words_change_pct": 39.0
+   },
+   "97": {
+    "browner_than": 12.9,
+    "words_change_pct": 43.1
+   },
+   "113": {
+    "browner_than": 16.2,
+    "words_change_pct": 50.3
+   },
+   "129": {
+    "browner_than": 19.0,
+    "words_change_pct": 55.0
+   },
+   "145": {
+    "browner_than": 22.2,
+    "words_change_pct": 58.6
+   },
+   "161": {
+    "browner_than": 18.9,
+    "words_change_pct": 57.2
+   },
+   "177": {
+    "browner_than": 20.2,
+    "words_change_pct": 58.3
+   },
+   "193": {
+    "browner_than": 19.3,
+    "words_change_pct": 59.3
+   },
+   "209": {
+    "browner_than": 15.7,
+    "words_change_pct": 52.1
+   }
+  },
+  "england_brownest_tenth": {
+   "moves_points_average": 5.9,
+   "moves_points_most": 58.5,
+   "2026": {
+    "137": 10.9,
+    "145": 32.8,
+    "153": 47.6,
+    "161": 69.2,
+    "169": 76.0,
+    "177": 85.0
+   }
+  },
+  "land_with_an_answer_pct": {
+   "both": 98.8,
+   "aqua_alone": 92.4
+  },
+  "aqua_against_terra_by_year": {
+   "2002": -0.0121,
+   "2003": -0.0149,
+   "2004": 0.0055,
+   "2005": -0.0047,
+   "2006": -0.0066,
+   "2007": -0.004,
+   "2008": 0.0077,
+   "2009": 0.0063,
+   "2010": 0.0039,
+   "2011": -0.0018,
+   "2012": 0.0061,
+   "2013": -0.0132,
+   "2014": 0.0042,
+   "2015": 0.0023,
+   "2016": 0.0052,
+   "2017": 0.0042,
+   "2018": 0.0029,
+   "2019": 0.0029,
+   "2020": -0.013,
+   "2021": 0.0052,
+   "2022": 0.0166,
+   "2023": 0.0048,
+   "2024": -0.0049,
+   "2025": 0.0108,
+   "2026": 0.0005
+  },
+  "year_to_year_spread_of_regions": 0.0557
+ },
+ "harvest": {
+  "wheat": {
+   "1 June": {
+    "regions": {
+     "North East": {
+      "both": {
+       "typical_error": 0.64,
+       "average_error": 0.693,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "no better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.631,
+        0.672,
+        0.636,
+        0.652,
+        0.637
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.637,
+       "average_error": 0.693,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.613,
+        0.65,
+        0.623,
+        0.64,
+        0.626
+       ]
+      }
+     },
+     "North West": {
+      "both": {
+       "typical_error": 0.398,
+       "average_error": 0.46,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.417,
+        0.407,
+        0.427,
+        0.393,
+        0.411
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.38,
+       "average_error": 0.46,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.401,
+        0.391,
+        0.416,
+        0.382,
+        0.398
+       ]
+      }
+     },
+     "Yorkshire and The Humber": {
+      "both": {
+       "typical_error": 0.502,
+       "average_error": 0.606,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.505,
+        0.504,
+        0.518,
+        0.504,
+        0.528
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.522,
+       "average_error": 0.606,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.488,
+        0.517,
+        0.511,
+        0.517,
+        0.511
+       ]
+      }
+     },
+     "East Midlands": {
+      "both": {
+       "typical_error": 0.578,
+       "average_error": 0.678,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.577,
+        0.559,
+        0.59,
+        0.563,
+        0.569
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.557,
+       "average_error": 0.678,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.571,
+        0.564,
+        0.574,
+        0.559,
+        0.579
+       ]
+      }
+     },
+     "West Midlands": {
+      "both": {
+       "typical_error": 0.591,
+       "average_error": 0.706,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.604,
+        0.579,
+        0.627,
+        0.598,
+        0.587
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.601,
+       "average_error": 0.706,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.591,
+        0.585,
+        0.629,
+        0.599,
+        0.582
+       ]
+      }
+     },
+     "East of England": {
+      "both": {
+       "typical_error": 0.567,
+       "average_error": 0.59,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "no better than",
+        "no better than",
+        "better than",
+        "no better than"
+       ],
+       "typical_error_other_seeds": [
+        0.575,
+        0.563,
+        0.568,
+        0.56,
+        0.562
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.566,
+       "average_error": 0.59,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "no better than",
+        "no better than",
+        "no better than",
+        "no better than"
+       ],
+       "typical_error_other_seeds": [
+        0.592,
+        0.57,
+        0.578,
+        0.572,
+        0.578
+       ]
+      }
+     },
+     "South East": {
+      "both": {
+       "typical_error": 0.433,
+       "average_error": 0.634,
+       "years_better": 15,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.438,
+        0.45,
+        0.469,
+        0.484,
+        0.444
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.451,
+       "average_error": 0.634,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.433,
+        0.463,
+        0.463,
+        0.466,
+        0.439
+       ]
+      }
+     },
+     "South West": {
+      "both": {
+       "typical_error": 0.543,
+       "average_error": 0.62,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.547,
+        0.557,
+        0.567,
+        0.573,
+        0.545
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.53,
+       "average_error": 0.62,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.532,
+        0.543,
+        0.556,
+        0.56,
+        0.542
+       ]
+      }
+     }
+    },
+    "both": {
+     "typical_error": 0.532,
+     "gain": 0.147,
+     "gain_90pct": [
+      0.04,
+      0.252
+     ],
+     "years_better": 11,
+     "typical_error_other_seeds": [
+      0.535,
+      0.55
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.531,
+     "gain": 0.149,
+     "gain_90pct": [
+      0.047,
+      0.249
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      -0.017,
+      0.014
+     ],
+     "forecast_moves_t_per_ha": 0.088,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.087,
+      "scikit-learn gradient boosting as it comes": 0.093,
+      "random forest": 0.097
+     },
+     "single_forecasts": {
+      "forecasts": 136,
+      "one_in_ten_moves_over": 0.24,
+      "most": 0.53,
+      "other_side_of_the_average_pct": 11.0
+     },
+     "typical_error_other_seeds": [
+      0.528,
+      0.544
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.563,
+     "gain": 0.097,
+     "gain_90pct": [
+      -0.031,
+      0.219
+     ],
+     "years_better": 9,
+     "error_change_90pct": [
+      -0.009,
+      0.076
+     ],
+     "forecast_moves_t_per_ha": 0.172,
+     "typical_error_other_seeds": [
+      0.561,
+      0.584
+     ]
+    },
+    "still_meets_the_rule": true
+   },
+   "1 July": {
+    "regions": {
+     "North East": {
+      "both": {
+       "typical_error": 0.575,
+       "average_error": 0.693,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.579,
+        0.587,
+        0.586,
+        0.581,
+        0.599
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.577,
+       "average_error": 0.693,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.57,
+        0.589,
+        0.59,
+        0.571,
+        0.592
+       ]
+      }
+     },
+     "North West": {
+      "both": {
+       "typical_error": 0.423,
+       "average_error": 0.46,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "no better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.419,
+        0.416,
+        0.42,
+        0.441,
+        0.417
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.434,
+       "average_error": 0.46,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.417,
+        0.411,
+        0.425,
+        0.435,
+        0.423
+       ]
+      }
+     },
+     "Yorkshire and The Humber": {
+      "both": {
+       "typical_error": 0.433,
+       "average_error": 0.606,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.433,
+        0.424,
+        0.429,
+        0.407,
+        0.442
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.421,
+       "average_error": 0.606,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.416,
+        0.425,
+        0.426,
+        0.413,
+        0.421
+       ]
+      }
+     },
+     "East Midlands": {
+      "both": {
+       "typical_error": 0.54,
+       "average_error": 0.678,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.548,
+        0.559,
+        0.549,
+        0.508,
+        0.537
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.536,
+       "average_error": 0.678,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.526,
+        0.518,
+        0.528,
+        0.503,
+        0.502
+       ]
+      }
+     },
+     "West Midlands": {
+      "both": {
+       "typical_error": 0.581,
+       "average_error": 0.706,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.581,
+        0.574,
+        0.58,
+        0.562,
+        0.585
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.588,
+       "average_error": 0.706,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.564,
+        0.57,
+        0.6,
+        0.56,
+        0.584
+       ]
+      }
+     },
+     "East of England": {
+      "both": {
+       "typical_error": 0.484,
+       "average_error": 0.59,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.469,
+        0.454,
+        0.465,
+        0.444,
+        0.432
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.499,
+       "average_error": 0.59,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.472,
+        0.473,
+        0.491,
+        0.453,
+        0.46
+       ]
+      }
+     },
+     "South East": {
+      "both": {
+       "typical_error": 0.502,
+       "average_error": 0.634,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.505,
+        0.494,
+        0.498,
+        0.497,
+        0.481
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.477,
+       "average_error": 0.634,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.499,
+        0.471,
+        0.47,
+        0.472,
+        0.465
+       ]
+      }
+     },
+     "South West": {
+      "both": {
+       "typical_error": 0.56,
+       "average_error": 0.62,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.575,
+        0.567,
+        0.569,
+        0.557,
+        0.555
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.594,
+       "average_error": 0.62,
+       "years_better": 9,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "better than",
+        "better than",
+        "no better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.59,
+        0.58,
+        0.577,
+        0.592,
+        0.573
+       ]
+      }
+     }
+    },
+    "both": {
+     "typical_error": 0.512,
+     "gain": 0.178,
+     "gain_90pct": [
+      0.098,
+      0.254
+     ],
+     "years_better": 13,
+     "typical_error_other_seeds": [
+      0.5,
+      0.514
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.516,
+     "gain": 0.173,
+     "gain_90pct": [
+      0.085,
+      0.259
+     ],
+     "years_better": 12,
+     "error_change_90pct": [
+      -0.019,
+      0.025
+     ],
+     "forecast_moves_t_per_ha": 0.091,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.121,
+      "scikit-learn gradient boosting as it comes": 0.063,
+      "random forest": 0.16
+     },
+     "single_forecasts": {
+      "forecasts": 136,
+      "one_in_ten_moves_over": 0.22,
+      "most": 0.59,
+      "other_side_of_the_average_pct": 8.1
+     },
+     "typical_error_other_seeds": [
+      0.5,
+      0.513
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.545,
+     "gain": 0.126,
+     "gain_90pct": [
+      0.013,
+      0.223
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      -0.001,
+      0.07
+     ],
+     "forecast_moves_t_per_ha": 0.15,
+     "typical_error_other_seeds": [
+      0.544,
+      0.559
+     ]
+    },
+    "still_meets_the_rule": true
+   }
+  },
+  "oilseed rape": {
+   "1 May": {
+    "regions": {
+     "North East": {
+      "both": {
+       "typical_error": 0.398,
+       "average_error": 0.536,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.386,
+        0.39,
+        0.385,
+        0.387,
+        0.376
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.39,
+       "average_error": 0.536,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.385,
+        0.387,
+        0.384,
+        0.381,
+        0.375
+       ]
+      }
+     },
+     "North West": {
+      "both": {
+       "typical_error": 0.423,
+       "average_error": 0.462,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.419,
+        0.418,
+        0.418,
+        0.415,
+        0.423
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.421,
+       "average_error": 0.462,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.415,
+        0.413,
+        0.415,
+        0.407,
+        0.409
+       ]
+      }
+     },
+     "Yorkshire and The Humber": {
+      "both": {
+       "typical_error": 0.278,
+       "average_error": 0.436,
+       "years_better": 15,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.288,
+        0.287,
+        0.29,
+        0.3,
+        0.283
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.289,
+       "average_error": 0.436,
+       "years_better": 15,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.293,
+        0.282,
+        0.3,
+        0.297,
+        0.287
+       ]
+      }
+     },
+     "East Midlands": {
+      "both": {
+       "typical_error": 0.31,
+       "average_error": 0.435,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.316,
+        0.317,
+        0.315,
+        0.323,
+        0.318
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.315,
+       "average_error": 0.435,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.329,
+        0.324,
+        0.323,
+        0.331,
+        0.332
+       ]
+      }
+     },
+     "West Midlands": {
+      "both": {
+       "typical_error": 0.259,
+       "average_error": 0.39,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.253,
+        0.26,
+        0.256,
+        0.254,
+        0.249
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.253,
+       "average_error": 0.39,
+       "years_better": 15,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.257,
+        0.258,
+        0.258,
+        0.243,
+        0.245
+       ]
+      }
+     },
+     "East of England": {
+      "both": {
+       "typical_error": 0.321,
+       "average_error": 0.322,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "no better than",
+        "no better than",
+        "no better than",
+        "no better than"
+       ],
+       "typical_error_other_seeds": [
+        0.332,
+        0.326,
+        0.316,
+        0.314,
+        0.316
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.313,
+       "average_error": 0.322,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "no better than",
+        "better than",
+        "no better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.322,
+        0.326,
+        0.305,
+        0.309,
+        0.306
+       ]
+      }
+     },
+     "South East": {
+      "both": {
+       "typical_error": 0.275,
+       "average_error": 0.329,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.29,
+        0.282,
+        0.277,
+        0.291,
+        0.274
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.277,
+       "average_error": 0.329,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.296,
+        0.286,
+        0.287,
+        0.294,
+        0.277
+       ]
+      }
+     },
+     "South West": {
+      "both": {
+       "typical_error": 0.314,
+       "average_error": 0.339,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.302,
+        0.311,
+        0.304,
+        0.285,
+        0.297
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.318,
+       "average_error": 0.339,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.302,
+        0.314,
+        0.312,
+        0.29,
+        0.302
+       ]
+      }
+     }
+    },
+    "both": {
+     "typical_error": 0.322,
+     "gain": 0.206,
+     "gain_90pct": [
+      0.116,
+      0.285
+     ],
+     "years_better": 13,
+     "typical_error_other_seeds": [
+      0.317,
+      0.324
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.322,
+     "gain": 0.207,
+     "gain_90pct": [
+      0.111,
+      0.288
+     ],
+     "years_better": 13,
+     "error_change_90pct": [
+      -0.006,
+      0.006
+     ],
+     "forecast_moves_t_per_ha": 0.027,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.196,
+      "scikit-learn gradient boosting as it comes": 0.167,
+      "random forest": 0.173
+     },
+     "single_forecasts": {
+      "forecasts": 136,
+      "one_in_ten_moves_over": 0.06,
+      "most": 0.19,
+      "other_side_of_the_average_pct": 7.4
+     },
+     "typical_error_other_seeds": [
+      0.317,
+      0.325
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.356,
+     "gain": 0.122,
+     "gain_90pct": [
+      0.018,
+      0.21
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      0.017,
+      0.053
+     ],
+     "forecast_moves_t_per_ha": 0.106,
+     "typical_error_other_seeds": [
+      0.346,
+      0.356
+     ]
+    },
+    "still_meets_the_rule": true
+   },
+   "1 June": {
+    "regions": {
+     "North East": {
+      "both": {
+       "typical_error": 0.415,
+       "average_error": 0.536,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.417,
+        0.428,
+        0.427,
+        0.43,
+        0.425
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.402,
+       "average_error": 0.536,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.408,
+        0.418,
+        0.417,
+        0.416,
+        0.415
+       ]
+      }
+     },
+     "North West": {
+      "both": {
+       "typical_error": 0.42,
+       "average_error": 0.462,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.421,
+        0.433,
+        0.416,
+        0.434,
+        0.423
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.413,
+       "average_error": 0.462,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.415,
+        0.421,
+        0.417,
+        0.429,
+        0.416
+       ]
+      }
+     },
+     "Yorkshire and The Humber": {
+      "both": {
+       "typical_error": 0.271,
+       "average_error": 0.436,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.279,
+        0.29,
+        0.289,
+        0.294,
+        0.293
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.273,
+       "average_error": 0.436,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.272,
+        0.289,
+        0.283,
+        0.288,
+        0.279
+       ]
+      }
+     },
+     "East Midlands": {
+      "both": {
+       "typical_error": 0.324,
+       "average_error": 0.435,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.322,
+        0.327,
+        0.32,
+        0.329,
+        0.314
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.327,
+       "average_error": 0.435,
+       "years_better": 13,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.333,
+        0.338,
+        0.326,
+        0.335,
+        0.323
+       ]
+      }
+     },
+     "West Midlands": {
+      "both": {
+       "typical_error": 0.262,
+       "average_error": 0.39,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.275,
+        0.268,
+        0.266,
+        0.269,
+        0.25
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.26,
+       "average_error": 0.39,
+       "years_better": 15,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.278,
+        0.268,
+        0.266,
+        0.272,
+        0.25
+       ]
+      }
+     },
+     "East of England": {
+      "both": {
+       "typical_error": 0.312,
+       "average_error": 0.322,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "no better than",
+        "no better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.311,
+        0.307,
+        0.313,
+        0.298,
+        0.295
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.313,
+       "average_error": 0.322,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "no better than",
+       "verdict_other_seeds": [
+        "no better than",
+        "better than",
+        "no better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.308,
+        0.301,
+        0.31,
+        0.297,
+        0.287
+       ]
+      }
+     },
+     "South East": {
+      "both": {
+       "typical_error": 0.272,
+       "average_error": 0.329,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.275,
+        0.274,
+        0.264,
+        0.273,
+        0.272
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.273,
+       "average_error": 0.329,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.279,
+        0.282,
+        0.268,
+        0.27,
+        0.273
+       ]
+      }
+     },
+     "South West": {
+      "both": {
+       "typical_error": 0.311,
+       "average_error": 0.339,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.297,
+        0.309,
+        0.3,
+        0.289,
+        0.301
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.308,
+       "average_error": 0.339,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.294,
+        0.309,
+        0.301,
+        0.288,
+        0.293
+       ]
+      }
+     }
+    },
+    "both": {
+     "typical_error": 0.323,
+     "gain": 0.203,
+     "gain_90pct": [
+      0.116,
+      0.284
+     ],
+     "years_better": 12,
+     "typical_error_other_seeds": [
+      0.322,
+      0.329
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.321,
+     "gain": 0.209,
+     "gain_90pct": [
+      0.116,
+      0.293
+     ],
+     "years_better": 14,
+     "error_change_90pct": [
+      -0.009,
+      0.004
+     ],
+     "forecast_moves_t_per_ha": 0.026,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.209,
+      "scikit-learn gradient boosting as it comes": 0.154,
+      "random forest": 0.198
+     },
+     "single_forecasts": {
+      "forecasts": 136,
+      "one_in_ten_moves_over": 0.07,
+      "most": 0.17,
+      "other_side_of_the_average_pct": 2.9
+     },
+     "typical_error_other_seeds": [
+      0.317,
+      0.328
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.372,
+     "gain": 0.084,
+     "gain_90pct": [
+      -0.028,
+      0.187
+     ],
+     "years_better": 11,
+     "error_change_90pct": [
+      0.018,
+      0.082
+     ],
+     "forecast_moves_t_per_ha": 0.123,
+     "typical_error_other_seeds": [
+      0.362,
+      0.378
+     ]
+    },
+    "still_meets_the_rule": true
+   },
+   "1 July": {
+    "regions": {
+     "North East": {
+      "both": {
+       "typical_error": 0.339,
+       "average_error": 0.536,
+       "years_better": 16,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.346,
+        0.347,
+        0.352,
+        0.344,
+        0.341
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.353,
+       "average_error": 0.536,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.354,
+        0.349,
+        0.355,
+        0.361,
+        0.347
+       ]
+      }
+     },
+     "North West": {
+      "both": {
+       "typical_error": 0.408,
+       "average_error": 0.462,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.421,
+        0.407,
+        0.4,
+        0.405,
+        0.411
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.391,
+       "average_error": 0.462,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.405,
+        0.404,
+        0.387,
+        0.39,
+        0.392
+       ]
+      }
+     },
+     "Yorkshire and The Humber": {
+      "both": {
+       "typical_error": 0.285,
+       "average_error": 0.436,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.275,
+        0.283,
+        0.278,
+        0.285,
+        0.269
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.287,
+       "average_error": 0.436,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.28,
+        0.288,
+        0.285,
+        0.285,
+        0.264
+       ]
+      }
+     },
+     "East Midlands": {
+      "both": {
+       "typical_error": 0.294,
+       "average_error": 0.435,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.309,
+        0.305,
+        0.314,
+        0.337,
+        0.304
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.294,
+       "average_error": 0.435,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.311,
+        0.301,
+        0.321,
+        0.339,
+        0.31
+       ]
+      }
+     },
+     "West Midlands": {
+      "both": {
+       "typical_error": 0.226,
+       "average_error": 0.39,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.223,
+        0.231,
+        0.224,
+        0.239,
+        0.231
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.215,
+       "average_error": 0.39,
+       "years_better": 14,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.211,
+        0.219,
+        0.199,
+        0.214,
+        0.202
+       ]
+      }
+     },
+     "East of England": {
+      "both": {
+       "typical_error": 0.289,
+       "average_error": 0.322,
+       "years_better": 12,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.274,
+        0.278,
+        0.271,
+        0.292,
+        0.286
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.283,
+       "average_error": 0.322,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.271,
+        0.274,
+        0.263,
+        0.283,
+        0.28
+       ]
+      }
+     },
+     "South East": {
+      "both": {
+       "typical_error": 0.252,
+       "average_error": 0.329,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.249,
+        0.249,
+        0.247,
+        0.241,
+        0.282
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.262,
+       "average_error": 0.329,
+       "years_better": 10,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.265,
+        0.262,
+        0.252,
+        0.257,
+        0.295
+       ]
+      }
+     },
+     "South West": {
+      "both": {
+       "typical_error": 0.255,
+       "average_error": 0.339,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.24,
+        0.249,
+        0.231,
+        0.23,
+        0.269
+       ]
+      },
+      "as_2027": {
+       "typical_error": 0.264,
+       "average_error": 0.339,
+       "years_better": 11,
+       "years": 17,
+       "verdict": "better than",
+       "verdict_other_seeds": [
+        "better than",
+        "better than",
+        "better than",
+        "better than",
+        "better than"
+       ],
+       "typical_error_other_seeds": [
+        0.24,
+        0.248,
+        0.229,
+        0.232,
+        0.266
+       ]
+      }
+     }
+    },
+    "both": {
+     "typical_error": 0.294,
+     "gain": 0.277,
+     "gain_90pct": [
+      0.189,
+      0.356
+     ],
+     "years_better": 14,
+     "typical_error_other_seeds": [
+      0.29,
+      0.299
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.294,
+     "gain": 0.277,
+     "gain_90pct": [
+      0.183,
+      0.36
+     ],
+     "years_better": 13,
+     "error_change_90pct": [
+      -0.008,
+      0.009
+     ],
+     "forecast_moves_t_per_ha": 0.031,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.237,
+      "scikit-learn gradient boosting as it comes": 0.284,
+      "random forest": 0.24
+     },
+     "single_forecasts": {
+      "forecasts": 136,
+      "one_in_ten_moves_over": 0.08,
+      "most": 0.14,
+      "other_side_of_the_average_pct": 5.1
+     },
+     "typical_error_other_seeds": [
+      0.286,
+      0.295
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.36,
+     "gain": 0.113,
+     "gain_90pct": [
+      0.004,
+      0.217
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      0.03,
+      0.107
+     ],
+     "forecast_moves_t_per_ha": 0.149,
+     "typical_error_other_seeds": [
+      0.352,
+      0.365
+     ]
+    },
+    "still_meets_the_rule": true
+   }
+  }
+ },
+ "regions": {
+  "pairs": 40,
+  "error_moves_over_0.01": 15,
+  "error_moves_most": 0.034,
+  "with_other_seeds": {
+   "cases": 240,
+   "error_moves_over_0.01": 83,
+   "error_moves_most": 0.041
+  },
+  "verdict_changes": [
+   {
+    "crop": "wheat",
+    "known_by": "1 July",
+    "region": "South West",
+    "both": "better than",
+    "as_2027": "no better than"
+   }
+  ],
+  "verdict_hangs_on_the_seed": {
+   "both": 4,
+   "as_2027": 3
+  },
+  "better_than_the_average": {
+   "both": 37,
+   "as_2027": 36
+  }
+ },
+ "why": {
+  "wheat": {
+   "1 June": 0.592,
+   "1 July": 0.546
+  },
+  "oilseed rape": {
+   "1 May": 0.357,
+   "1 June": 0.36,
+   "1 July": 0.342
+  }
+ }
+}

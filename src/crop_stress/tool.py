@@ -8,7 +8,7 @@ import re
 import numpy as np
 
 from . import tables
-from .model import CROPS, FORECAST, POOR, REGIONS, rank
+from .model import CROPS, FORECAST, POOR, REGIONS, TERRA_LAST_YEAR, is_terra, rank
 
 NOTE = (
     "Greenness is a satellite measure of how much green leaf the arable fields carry, compared with the same dates in every other year since "
@@ -21,6 +21,15 @@ HARVEST = (
     "A statistical forecast for a whole region from field greenness, rain and warmth. Across England it beat the average of earlier years in most of the test years, not all: it missed the "
     "poor wheat harvest of 2026. It says nothing about one farm, and it is not financial advice."
 )
+STOPPED = (
+    "Fewer pictures from 2027: NASA's Terra satellite stopped on 1 December 2026. Its partner Aqua goes on alone, with a new picture every 16 days, not every 8. "
+    "NASA's plan was for Aqua to stop in September 2027."
+)
+FEWER = {
+    level: STOPPED + " We left Terra out of 2003 to 2026 to see what that does. On half of the days nothing changes, because Aqua's picture was the newest anyway. On the other half the "
+    f"answer comes from a picture eight days older, and the words for {one} change in {some} of cases, by two steps or more in {two}."
+    for level, one, some, two in (("square", "a 5 km square", "54%", "12.5%"), ("county", "a county", "50%", "10%"), ("region", "a region", "47%", "8.5%"))
+}
 ALSO = {"herefordshire": "Herefordshire, County of", "bristol": "Bristol, City of", "hull": "Kingston upon Hull, City of", "kingston upon hull": "Kingston upon Hull, City of", "durham": "County Durham",
         "humber": "Yorkshire and The Humber", "bournemouth": "Bournemouth, Christchurch and Poole", "poole": "Bournemouth, Christchurch and Poole", "eastern england": "East of England", "southend": "Southend-on-Sea", "telford": "Telford and Wrekin"}
 FURTHEST = 15_000  # how far from a place we look for farmland, in metres
@@ -63,6 +72,23 @@ def _reading(v, i, j):
     return {"greenness": round(float(now), 2), "usual": round(float(np.median(others)), 2), "browner_than_years": n, "of_other_years": len(others), "reading": _words(n, len(others))}
 
 
+def _verdict(ours, usual):
+    """Whether the forecast was better than the average of earlier years: only if its typical error is at least 5% smaller."""
+    ours, usual = np.mean(ours), np.mean(usual)
+    return "better than" if ours < 0.95 * usual else "no better than" if ours < 1.05 * usual else "worse than"
+
+
+def _satellite(year, day):
+    return f"{'Terra' if is_terra(day) else 'Aqua'}, {'which stopped on 1 December 2026' if is_terra(day) else 'the only one of the two still working' if year <= TERRA_LAST_YEAR else 'the only one of the two left'}"
+
+
+def _without_terra(v, year, i, j, days):
+    """What the tool would have said about a Terra picture's date from Aqua alone: the picture that started eight days before."""
+    k = np.flatnonzero(np.asarray(days) == days[j] - 8)
+    r = _reading(v, i, int(k[0])) if len(k) else None
+    return {"pictures": _window(year, days[k[0]]), **r} if r else None
+
+
 def _when(date):
     """Row of the year and the dates to try, best first."""
     s = tables.squares()
@@ -74,7 +100,8 @@ def _when(date):
     except ValueError:
         raise NotFound(f"{date} is not a date. Write it like {years[-1]}-06-15.") from None
     if d.year not in years:
-        raise NotFound(f"The pictures cover {years[0]} to {years[-1]}, so there is nothing for {d.year}.")
+        later = " NASA's Terra satellite stopped on 1 December 2026, so from 2027 there will be a new picture every 16 days, not every 8." if d.year > years[-1] else ""
+        raise NotFound(f"The pictures cover {years[0]} to {years[-1]}, so there is nothing for {d.year}.{later}")
     n = d.timetuple().tm_yday
     hold = [j for j in range(len(days) - 1, -1, -1) if days[j] <= n <= days[j] + 15]
     if not hold:
@@ -167,7 +194,10 @@ def fields(where, date=None) -> dict:
     r = _reading(v, i, j)
     if r is None:
         raise NotFound("Too few clear pictures from other years to compare that date. Try a week or two earlier or later.")
-    out |= {"pictures": _window(year, days[j]), **r}
+    out |= {"pictures": _window(year, days[j]), "satellite": _satellite(year, days[j]), **r}
+    if is_terra(days[j]) and (alone := _without_terra(v, year, i, j, days)):
+        out["without_terra"] = alone
+    out["fewer_pictures"] = FEWER[level]
     if level != "square":
         b = rank(s["ndvi"][:, j][:, inside])[i]
         k = np.isfinite(b)
@@ -175,7 +205,7 @@ def fields(where, date=None) -> dict:
             land = s["arable"][inside]
             out["arable_in_brownest_tenth_pct"] = int(round(100 * land[k & (b >= 0.9)].sum() / land[k].sum()))
     season = [(j2, _reading(v, i, j2)) for j2 in range(len(days))]
-    out["season"] = [{"pictures": _window(year, days[j2]), **q} for j2, q in season if q]
+    out["season"] = [{"pictures": _window(year, days[j2]), "satellite": "Terra" if is_terra(days[j2]) else "Aqua", **q} for j2, q in season if q]
     out["note"] = NOTE + (f" {RIPE}" if days[j] >= RIPENING else "")
     return out
 
@@ -202,13 +232,42 @@ def brownest(date=None, top=10) -> dict:
         if r:
             rows.append({"county": name, "arable_in_brownest_tenth_pct": int(round(100 * land[k & (b >= 0.9)].sum() / land[k].sum())), **r})
     rows.sort(key=lambda r: (-r["arable_in_brownest_tenth_pct"], -r["browner_than_years"] / r["of_other_years"], r["county"]))
+    year, days, extra = int(s["years"][i]), s["days"], {}
+    before = np.flatnonzero(days == days[j] - 8)
+    if is_terra(days[j]) and len(before) and seen(int(before[0])) >= 0.5:
+        b2 = rank(s["ndvi"][:, int(before[0])])[i]
+        k = np.isfinite(b2)
+        extra["without_terra"] = {"pictures": _window(year, days[before[0]]), "england_arable_in_brownest_tenth_pct": int(round(100 * land[k & (b2 >= 0.9)].sum() / land[k].sum()))}
     return {
-        "pictures": _window(int(s["years"][i]), s["days"][j]),
+        "pictures": _window(year, days[j]),
+        "satellite": _satellite(year, days[j]),
         "england_arable_in_brownest_tenth_pct": int(round(100 * land[ok & (b >= 0.9)].sum() / land[ok].sum())),
         "average_of_all_years_pct": 10,
+        **extra,
+        "fewer_pictures": FEWER["county"],
         "first": rows[: int(top)],
         "note": NOTE + (f" {RIPE}" if s["days"][j] >= RIPENING else ""),
     }
+
+
+def _forecasts(crop, known_by):
+    """Every published forecast of a crop on a date, with the one Aqua alone would have given in ``alone``. After 2026 they are the same."""
+    d, a = tables.outlook(), tables.outlook_aqua()
+    keys = ["crop", "region", "year", "known_by"]
+    d = d[(d.crop == crop) & (d.known_by == known_by)].merge(a.rename(columns={"forecast": "alone"}), on=keys, how="left")
+    d["alone"] = d.alone.where(d.year <= TERRA_LAST_YEAR, d.forecast)
+    return d
+
+
+def _record(every, region, column):
+    """How far out past forecasts were in a region and across England: with both satellites (``forecast``, to 2026) or with Aqua alone in the forecast year (``alone``)."""
+    d = every[np.isfinite(every.actual) & np.isfinite(every[column])]
+    if column == "forecast":
+        d = d[d.year <= TERRA_LAST_YEAR]
+    d = d.assign(ours=(d[column] - d.actual).abs(), usual=(d.normal - d.actual).abs())
+    here, by_year = d[d.region == region], d.groupby("year")[["ours", "usual"]].mean()
+    out = lambda k, n: {"typical_error_t_per_ha": round(float(k.ours.mean()), 2), "error_of_just_using_the_average": round(float(k.usual.mean()), 2), "years_it_beat_the_average": f"{int((n.ours < n.usual).sum())} of {len(n)}"}  # noqa: E731
+    return {"in_this_region": f"{_verdict(here.ours, here.usual)} just using the average of earlier years", **out(here, here), "all_england": out(d, by_year)}
 
 
 def harvest(region, crop, known_by="1 July", year=None) -> dict:
@@ -232,27 +291,28 @@ def harvest(region, crop, known_by="1 July", year=None) -> dict:
         name = a["regions"][int(np.bincount(s["region"][inside]).argmax())]
     if name not in REGIONS:
         raise NotFound(f"There is no harvest forecast for {name}. Official yields cover {', '.join(REGIONS)}.")
-    d = tables.outlook()
-    d = d[(d.crop == c) & (d.region == name) & (d.known_by == when)].set_index("year")
+    every = _forecasts(c, when)
+    d = every[every.region == name].set_index("year")
     y = int(d.index.max()) if year is None else int(year)
     if y not in d.index:
         raise NotFound(f"Forecasts cover {d.index.min()} to {d.index.max()}.")
-    r, k = d.loc[y], tables.skill().loc[(c, when)]
-    past = d[np.isfinite(d.actual)]
-    ours, usual = (past.forecast - past.actual).abs(), (past.normal - past.actual).abs()
-    better = "better than" if ours.mean() < 0.95 * usual.mean() else "no better than" if ours.mean() < 1.05 * usual.mean() else "worse than"
+    r = d.loc[y]
+    # the record that belongs to a forecast is the one made with the same satellites
+    made_with, other = ("forecast", "alone") if y <= TERRA_LAST_YEAR else ("alone", "forecast")
+    move = (every.alone - every.forecast).abs()[every.year <= TERRA_LAST_YEAR].dropna()
+    fewer = (
+        f"{STOPPED} Across all England the typical error stays within 0.01 tonnes per hectare with Aqua alone in the forecast year, but it differs more by region, so this answer gives the record of {name} both ways. "
+        f"Single forecasts of {c} on {when} move by {move.mean():.2f} tonnes per hectare on average without Terra, and by {move.max():.2f} at most."
+    )
     out = {
         "region": name, **caveats, "crop": c, "harvest": y, "known_by": f"{when} {y}",
         "forecast_t_per_ha": round(float(r.forecast), 1), "likely_range_t_per_ha": [round(float(r.low), 1), round(float(r.high), 1)],
         "average_of_earlier_years_t_per_ha": round(float(r.normal), 1), "forecast_against_average_pct": int(round(100 * (r.forecast / r.normal - 1))),
         "chance_of_poor_harvest_pct": int(round(100 * r.chance_poor)), "poor_means": f"at least {POOR:.0%} below the average of earlier years",
         "actual_t_per_ha": round(float(r.actual), 1) if np.isfinite(r.actual) else None,
-        "how_good_is_this": {
-            "in_this_region": f"{better} just using the average of earlier years",
-            "typical_error_t_per_ha": round(float(ours.mean()), 2), "error_of_just_using_the_average": round(float(usual.mean()), 2),
-            "years_it_beat_the_average": f"{int((ours < usual).sum())} of {len(past)}",
-            "all_england": {"typical_error_t_per_ha": round(float(k.typical_error), 2), "error_of_just_using_the_average": round(float(k.average_error), 2), "years_it_beat_the_average": f"{int(k.years_better)} of {int(k.years)}"},
-        },
-        "note": HARVEST,
+        "how_good_is_this": _record(every, name, made_with),
+        "from_2027_with_aqua_alone" if other == "alone" else "until_2026_with_both_satellites": _record(every, name, other),
     }
-    return out
+    if y <= TERRA_LAST_YEAR and np.isfinite(r.alone):
+        out["without_terra"] = {"forecast_t_per_ha": round(float(r.alone), 1), "forecast_against_average_pct": int(round(100 * (r.alone / r.normal - 1)))}
+    return out | {"fewer_pictures": fewer, "note": HARVEST}

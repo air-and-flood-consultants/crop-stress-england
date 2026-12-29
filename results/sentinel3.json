@@ -1,0 +1,1194 @@
+{
+ "readings": {
+  "all": {
+   "reading": "the greenness layer as published",
+   "learned_from": [
+    2019,
+    2023
+   ],
+   "held_back": [
+    2024,
+    2026
+   ],
+   "pass_mark": 0.25,
+   "counties": 50,
+   "joins": {
+    "one_offset": {
+     "label": "one offset per region and date",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0813,
+       "spread": 0.0602,
+       "share": 1.35
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0807,
+       "spread": 0.0551,
+       "share": 1.46
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0796,
+       "spread": 0.0639,
+       "share": 1.24
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0852,
+       "spread": 0.0479,
+       "share": 1.78
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0746,
+       "spread": 0.0518,
+       "share": 1.44
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0726,
+       "spread": 0.0448,
+       "share": 1.62
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0768,
+       "spread": 0.0518,
+       "share": 1.48
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0911,
+       "spread": 0.0595,
+       "share": 1.53
+      }
+     },
+     "england_gap": 0.0803,
+     "england_share": 1.46,
+     "lean_by_year": {
+      "2024": 0.0723,
+      "2025": 0.0787,
+      "2026": 0.0865
+     },
+     "share_by_year": {
+      "2024": 1.36,
+      "2025": 1.45,
+      "2026": 1.58
+     },
+     "share_by_date": {
+      "49": 1.04,
+      "57": 1.3,
+      "65": 1.21,
+      "73": 1.15,
+      "81": 0.85,
+      "89": 0.91,
+      "97": 0.9,
+      "105": 0.64,
+      "113": 1.36,
+      "121": 2.1,
+      "129": 2.06,
+      "137": 2.22,
+      "145": 2.32,
+      "153": 2.36,
+      "161": 3.14,
+      "169": 3.19,
+      "177": 2.18,
+      "185": 2.0,
+      "193": 0.95,
+      "201": 1.39,
+      "209": 1.04
+     },
+     "words_change_pct": 77.4,
+     "browner_than_moves_points": 37.8,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.876,
+       "other_seeds": [
+        0.825,
+        0.873
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.449,
+       "other_seeds": [
+        0.433,
+        0.473
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    },
+    "county_offsets": {
+     "label": "one offset per county and date",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0811,
+       "spread": 0.0602,
+       "share": 1.35
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0805,
+       "spread": 0.0551,
+       "share": 1.46
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0796,
+       "spread": 0.0639,
+       "share": 1.25
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0854,
+       "spread": 0.0479,
+       "share": 1.78
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0743,
+       "spread": 0.0518,
+       "share": 1.43
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0727,
+       "spread": 0.0448,
+       "share": 1.62
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.077,
+       "spread": 0.0518,
+       "share": 1.49
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0911,
+       "spread": 0.0595,
+       "share": 1.53
+      }
+     },
+     "england_gap": 0.0802,
+     "england_share": 1.46,
+     "lean_by_year": {
+      "2024": 0.0722,
+      "2025": 0.0786,
+      "2026": 0.0864
+     },
+     "share_by_year": {
+      "2024": 1.36,
+      "2025": 1.45,
+      "2026": 1.58
+     },
+     "share_by_date": {
+      "49": 1.04,
+      "57": 1.3,
+      "65": 1.21,
+      "73": 1.14,
+      "81": 0.85,
+      "89": 0.92,
+      "97": 0.9,
+      "105": 0.64,
+      "113": 1.35,
+      "121": 2.1,
+      "129": 2.06,
+      "137": 2.22,
+      "145": 2.32,
+      "153": 2.37,
+      "161": 3.14,
+      "169": 3.18,
+      "177": 2.18,
+      "185": 2.0,
+      "193": 0.94,
+      "201": 1.4,
+      "209": 1.04
+     },
+     "words_change_pct": 77.6,
+     "browner_than_moves_points": 37.6,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.876,
+       "other_seeds": [
+        0.825,
+        0.873
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.449,
+       "other_seeds": [
+        0.433,
+        0.473
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    },
+    "fitted": {
+     "label": "county offsets and a slope per region",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0636,
+       "spread": 0.0602,
+       "share": 1.06,
+       "slope": 0.71
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0556,
+       "spread": 0.0551,
+       "share": 1.01,
+       "slope": 0.57
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0667,
+       "spread": 0.0639,
+       "share": 1.04,
+       "slope": 0.78
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0502,
+       "spread": 0.0479,
+       "share": 1.05,
+       "slope": 0.5
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0495,
+       "spread": 0.0518,
+       "share": 0.96,
+       "slope": 0.54
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0424,
+       "spread": 0.0448,
+       "share": 0.95,
+       "slope": 0.49
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0548,
+       "spread": 0.0518,
+       "share": 1.06,
+       "slope": 0.58
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0686,
+       "spread": 0.0595,
+       "share": 1.15,
+       "slope": 0.69
+      }
+     },
+     "england_gap": 0.0571,
+     "england_share": 1.04,
+     "lean_by_year": {
+      "2024": 0.0471,
+      "2025": 0.0612,
+      "2026": 0.055
+     },
+     "share_by_year": {
+      "2024": 0.92,
+      "2025": 1.13,
+      "2026": 1.08
+     },
+     "share_by_date": {
+      "49": 0.73,
+      "57": 0.8,
+      "65": 0.75,
+      "73": 0.74,
+      "81": 0.51,
+      "89": 0.5,
+      "97": 0.56,
+      "105": 0.27,
+      "113": 0.72,
+      "121": 1.33,
+      "129": 1.3,
+      "137": 1.64,
+      "145": 1.76,
+      "153": 1.65,
+      "161": 2.42,
+      "169": 2.63,
+      "177": 2.11,
+      "185": 1.87,
+      "193": 0.85,
+      "201": 1.24,
+      "209": 0.88
+     },
+     "words_change_pct": 72.6,
+     "browner_than_moves_points": 29.7,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.892,
+       "other_seeds": [
+        0.844,
+        0.881
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.4,
+       "other_seeds": [
+        0.377,
+        0.423
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    }
+   },
+   "aqua_from_terra_share": 0.41,
+   "sentinel3_minus_modis_before_joining": -0.139,
+   "minus_modis_by_year": {
+    "2019": -0.193,
+    "2020": -0.154,
+    "2021": -0.136,
+    "2022": -0.102,
+    "2023": -0.106,
+    "2024": -0.067,
+    "2025": -0.062,
+    "2026": -0.053
+   },
+   "learned_from_2022_and_2023_only": {
+    "join": "one_offset",
+    "england_share": 0.92
+   },
+   "each_year_since_2024_from_the_other_two": {
+    "join": "one_offset",
+    "england_share": 0.62,
+    "worst_region_share": 0.75
+   },
+   "correlation_of_departures": 0.82,
+   "compared": 2899,
+   "harvest_1_July_with_modis": {
+    "wheat": {
+     "typical_error": 0.591,
+     "other_seeds": [
+      0.524,
+      0.568
+     ]
+    },
+    "oilseed rape": {
+     "typical_error": 0.312,
+     "other_seeds": [
+      0.307,
+      0.339
+     ]
+    },
+    "harvests": 24
+   },
+   "fitted_beats_the_offset": true,
+   "switch": false
+  },
+  "clear": {
+   "reading": "the greenness layer, only pixels its own flags call clear",
+   "learned_from": [
+    2019,
+    2023
+   ],
+   "held_back": [
+    2024,
+    2026
+   ],
+   "pass_mark": 0.25,
+   "counties": 50,
+   "joins": {
+    "one_offset": {
+     "label": "one offset per region and date",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0799,
+       "spread": 0.0602,
+       "share": 1.33
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0798,
+       "spread": 0.0551,
+       "share": 1.45
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0798,
+       "spread": 0.0639,
+       "share": 1.25
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0834,
+       "spread": 0.0479,
+       "share": 1.74
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.074,
+       "spread": 0.0518,
+       "share": 1.43
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0728,
+       "spread": 0.0448,
+       "share": 1.63
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0729,
+       "spread": 0.0518,
+       "share": 1.41
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0851,
+       "spread": 0.0595,
+       "share": 1.43
+      }
+     },
+     "england_gap": 0.0783,
+     "england_share": 1.43,
+     "lean_by_year": {
+      "2024": 0.0789,
+      "2025": 0.0782,
+      "2026": 0.0772
+     },
+     "share_by_year": {
+      "2024": 1.44,
+      "2025": 1.44,
+      "2026": 1.41
+     },
+     "share_by_date": {
+      "49": 1.41,
+      "57": 1.19,
+      "65": 1.21,
+      "73": 1.17,
+      "81": 0.88,
+      "89": 0.98,
+      "97": 0.97,
+      "105": 0.78,
+      "113": 1.36,
+      "121": 1.81,
+      "129": 1.98,
+      "137": 2.39,
+      "145": 2.59,
+      "153": 2.18,
+      "161": 2.63,
+      "169": 2.89,
+      "177": 1.94,
+      "185": 1.77,
+      "193": 0.7,
+      "201": 1.25,
+      "209": 0.92
+     },
+     "words_change_pct": 79.7,
+     "browner_than_moves_points": 38.4,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.875,
+       "other_seeds": [
+        0.8,
+        0.868
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.445,
+       "other_seeds": [
+        0.434,
+        0.474
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    },
+    "county_offsets": {
+     "label": "one offset per county and date",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0796,
+       "spread": 0.0602,
+       "share": 1.32
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0795,
+       "spread": 0.0551,
+       "share": 1.44
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0799,
+       "spread": 0.0639,
+       "share": 1.25
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0836,
+       "spread": 0.0479,
+       "share": 1.74
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0738,
+       "spread": 0.0518,
+       "share": 1.42
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0729,
+       "spread": 0.0448,
+       "share": 1.63
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0728,
+       "spread": 0.0518,
+       "share": 1.41
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0852,
+       "spread": 0.0595,
+       "share": 1.43
+      }
+     },
+     "england_gap": 0.0782,
+     "england_share": 1.43,
+     "lean_by_year": {
+      "2024": 0.0789,
+      "2025": 0.078,
+      "2026": 0.077
+     },
+     "share_by_year": {
+      "2024": 1.44,
+      "2025": 1.43,
+      "2026": 1.41
+     },
+     "share_by_date": {
+      "49": 1.41,
+      "57": 1.2,
+      "65": 1.2,
+      "73": 1.16,
+      "81": 0.88,
+      "89": 0.98,
+      "97": 0.97,
+      "105": 0.78,
+      "113": 1.35,
+      "121": 1.82,
+      "129": 1.97,
+      "137": 2.39,
+      "145": 2.59,
+      "153": 2.16,
+      "161": 2.58,
+      "169": 2.88,
+      "177": 1.94,
+      "185": 1.77,
+      "193": 0.7,
+      "201": 1.27,
+      "209": 0.92
+     },
+     "words_change_pct": 79.5,
+     "browner_than_moves_points": 38.2,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.875,
+       "other_seeds": [
+        0.8,
+        0.868
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.445,
+       "other_seeds": [
+        0.434,
+        0.474
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    },
+    "fitted": {
+     "label": "county offsets and a slope per region",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0654,
+       "spread": 0.0602,
+       "share": 1.09,
+       "slope": 0.76
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0579,
+       "spread": 0.0551,
+       "share": 1.05,
+       "slope": 0.64
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0671,
+       "spread": 0.0639,
+       "share": 1.05,
+       "slope": 0.79
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.05,
+       "spread": 0.0479,
+       "share": 1.04,
+       "slope": 0.53
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0513,
+       "spread": 0.0518,
+       "share": 0.99,
+       "slope": 0.6
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.044,
+       "spread": 0.0448,
+       "share": 0.98,
+       "slope": 0.55
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0555,
+       "spread": 0.0518,
+       "share": 1.07,
+       "slope": 0.67
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0671,
+       "spread": 0.0595,
+       "share": 1.13,
+       "slope": 0.74
+      }
+     },
+     "england_gap": 0.058,
+     "england_share": 1.06,
+     "lean_by_year": {
+      "2024": 0.055,
+      "2025": 0.0628,
+      "2026": 0.0529
+     },
+     "share_by_year": {
+      "2024": 1.02,
+      "2025": 1.15,
+      "2026": 1.01
+     },
+     "share_by_date": {
+      "49": 0.93,
+      "57": 0.77,
+      "65": 0.81,
+      "73": 0.79,
+      "81": 0.57,
+      "89": 0.59,
+      "97": 0.63,
+      "105": 0.37,
+      "113": 0.8,
+      "121": 1.24,
+      "129": 1.34,
+      "137": 1.83,
+      "145": 2.02,
+      "153": 1.59,
+      "161": 2.14,
+      "169": 2.49,
+      "177": 1.94,
+      "185": 1.72,
+      "193": 0.68,
+      "201": 1.19,
+      "209": 0.81
+     },
+     "words_change_pct": 74.5,
+     "browner_than_moves_points": 30.6,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.868,
+       "other_seeds": [
+        0.829,
+        0.881
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.418,
+       "other_seeds": [
+        0.398,
+        0.449
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    }
+   },
+   "aqua_from_terra_share": 0.41,
+   "sentinel3_minus_modis_before_joining": -0.119,
+   "minus_modis_by_year": {
+    "2019": -0.17,
+    "2020": -0.139,
+    "2021": -0.121,
+    "2022": -0.082,
+    "2023": -0.079,
+    "2024": -0.04,
+    "2025": -0.041,
+    "2026": -0.042
+   },
+   "learned_from_2022_and_2023_only": {
+    "join": "one_offset",
+    "england_share": 0.77
+   },
+   "each_year_since_2024_from_the_other_two": {
+    "join": "one_offset",
+    "england_share": 0.44,
+    "worst_region_share": 0.52
+   },
+   "correlation_of_departures": 0.89,
+   "compared": 2842,
+   "harvest_1_July_with_modis": {
+    "wheat": {
+     "typical_error": 0.591,
+     "other_seeds": [
+      0.524,
+      0.568
+     ]
+    },
+    "oilseed rape": {
+     "typical_error": 0.312,
+     "other_seeds": [
+      0.307,
+      0.339
+     ]
+    },
+    "harvests": 24
+   },
+   "fitted_beats_the_offset": true,
+   "switch": false
+  },
+  "bands": {
+   "reading": "greenness worked out from the red and near infrared layers, only clear pixels",
+   "learned_from": [
+    2019,
+    2023
+   ],
+   "held_back": [
+    2024,
+    2026
+   ],
+   "pass_mark": 0.25,
+   "counties": 50,
+   "joins": {
+    "one_offset": {
+     "label": "one offset per region and date",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.034,
+       "spread": 0.0602,
+       "share": 0.57
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0328,
+       "spread": 0.0551,
+       "share": 0.6
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0314,
+       "spread": 0.0639,
+       "share": 0.49
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0278,
+       "spread": 0.0479,
+       "share": 0.58
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.032,
+       "spread": 0.0518,
+       "share": 0.62
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0284,
+       "spread": 0.0448,
+       "share": 0.63
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0271,
+       "spread": 0.0518,
+       "share": 0.52
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0352,
+       "spread": 0.0595,
+       "share": 0.59
+      }
+     },
+     "england_gap": 0.0318,
+     "england_share": 0.58,
+     "lean_by_year": {
+      "2024": 0.0279,
+      "2025": 0.0242,
+      "2026": 0.0258
+     },
+     "share_by_year": {
+      "2024": 0.6,
+      "2025": 0.56,
+      "2026": 0.57
+     },
+     "share_by_date": {
+      "49": 0.38,
+      "57": 0.33,
+      "65": 0.38,
+      "73": 0.42,
+      "81": 0.25,
+      "89": 0.23,
+      "97": 0.33,
+      "105": 0.2,
+      "113": 0.53,
+      "121": 0.71,
+      "129": 0.64,
+      "137": 1.06,
+      "145": 1.31,
+      "153": 1.01,
+      "161": 1.39,
+      "169": 1.74,
+      "177": 1.08,
+      "185": 1.06,
+      "193": 0.26,
+      "201": 0.6,
+      "209": 0.36
+     },
+     "words_change_pct": 45.5,
+     "browner_than_moves_points": 14.9,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.802,
+       "other_seeds": [
+        0.72,
+        0.775
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.347,
+       "other_seeds": [
+        0.315,
+        0.346
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    },
+    "county_offsets": {
+     "label": "one offset per county and date",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0341,
+       "spread": 0.0602,
+       "share": 0.57
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0331,
+       "spread": 0.0551,
+       "share": 0.6
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0327,
+       "spread": 0.0639,
+       "share": 0.51
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0279,
+       "spread": 0.0479,
+       "share": 0.58
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0325,
+       "spread": 0.0518,
+       "share": 0.63
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0283,
+       "spread": 0.0448,
+       "share": 0.63
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0278,
+       "spread": 0.0518,
+       "share": 0.54
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.036,
+       "spread": 0.0595,
+       "share": 0.61
+      }
+     },
+     "england_gap": 0.0322,
+     "england_share": 0.59,
+     "lean_by_year": {
+      "2024": 0.0279,
+      "2025": 0.0241,
+      "2026": 0.0257
+     },
+     "share_by_year": {
+      "2024": 0.62,
+      "2025": 0.56,
+      "2026": 0.58
+     },
+     "share_by_date": {
+      "49": 0.38,
+      "57": 0.35,
+      "65": 0.39,
+      "73": 0.42,
+      "81": 0.26,
+      "89": 0.25,
+      "97": 0.33,
+      "105": 0.19,
+      "113": 0.55,
+      "121": 0.72,
+      "129": 0.65,
+      "137": 1.06,
+      "145": 1.32,
+      "153": 1.03,
+      "161": 1.43,
+      "169": 1.75,
+      "177": 1.1,
+      "185": 1.06,
+      "193": 0.27,
+      "201": 0.6,
+      "209": 0.37
+     },
+     "words_change_pct": 46.2,
+     "browner_than_moves_points": 15.2,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.802,
+       "other_seeds": [
+        0.72,
+        0.775
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.347,
+       "other_seeds": [
+        0.315,
+        0.346
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    },
+    "fitted": {
+     "label": "county offsets and a slope per region",
+     "regions": {
+      "East Midlands": {
+       "counties": 7,
+       "gap": 0.0338,
+       "spread": 0.0602,
+       "share": 0.56,
+       "slope": 0.88
+      },
+      "East of England": {
+       "counties": 8,
+       "gap": 0.0328,
+       "spread": 0.0551,
+       "share": 0.59,
+       "slope": 0.84
+      },
+      "North East": {
+       "counties": 4,
+       "gap": 0.0318,
+       "spread": 0.0639,
+       "share": 0.5,
+       "slope": 0.91
+      },
+      "North West": {
+       "counties": 2,
+       "gap": 0.0265,
+       "spread": 0.0479,
+       "share": 0.55,
+       "slope": 0.73
+      },
+      "South East": {
+       "counties": 8,
+       "gap": 0.0325,
+       "spread": 0.0518,
+       "share": 0.63,
+       "slope": 0.8
+      },
+      "South West": {
+       "counties": 6,
+       "gap": 0.0266,
+       "spread": 0.0448,
+       "share": 0.59,
+       "slope": 0.77
+      },
+      "West Midlands": {
+       "counties": 6,
+       "gap": 0.0275,
+       "spread": 0.0518,
+       "share": 0.53,
+       "slope": 0.85
+      },
+      "Yorkshire and The Humber": {
+       "counties": 9,
+       "gap": 0.0352,
+       "spread": 0.0595,
+       "share": 0.59,
+       "slope": 0.9
+      }
+     },
+     "england_gap": 0.0316,
+     "england_share": 0.58,
+     "lean_by_year": {
+      "2024": 0.0246,
+      "2025": 0.0254,
+      "2026": 0.0224
+     },
+     "share_by_year": {
+      "2024": 0.56,
+      "2025": 0.57,
+      "2026": 0.6
+     },
+     "share_by_date": {
+      "49": 0.39,
+      "57": 0.37,
+      "65": 0.38,
+      "73": 0.36,
+      "81": 0.26,
+      "89": 0.23,
+      "97": 0.36,
+      "105": 0.18,
+      "113": 0.43,
+      "121": 0.64,
+      "129": 0.58,
+      "137": 1.01,
+      "145": 1.26,
+      "153": 0.95,
+      "161": 1.4,
+      "169": 1.68,
+      "177": 1.22,
+      "185": 1.14,
+      "193": 0.33,
+      "201": 0.65,
+      "209": 0.37
+     },
+     "words_change_pct": 46.2,
+     "browner_than_moves_points": 14.2,
+     "regions_under_the_mark": 0,
+     "greenness_passes": false,
+     "harvest_1_July": {
+      "wheat": {
+       "typical_error": 0.772,
+       "other_seeds": [
+        0.715,
+        0.747
+       ]
+      },
+      "oilseed rape": {
+       "typical_error": 0.344,
+       "other_seeds": [
+        0.32,
+        0.347
+       ]
+      }
+     },
+     "harvest_passes": false,
+     "passes": false
+    }
+   },
+   "aqua_from_terra_share": 0.41,
+   "sentinel3_minus_modis_before_joining": -0.069,
+   "minus_modis_by_year": {
+    "2019": -0.041,
+    "2020": -0.068,
+    "2021": -0.076,
+    "2022": -0.082,
+    "2023": -0.079,
+    "2024": -0.04,
+    "2025": -0.041,
+    "2026": -0.042
+   },
+   "learned_from_2022_and_2023_only": {
+    "join": "one_offset",
+    "england_share": 0.76
+   },
+   "each_year_since_2024_from_the_other_two": {
+    "join": "one_offset",
+    "england_share": 0.44,
+    "worst_region_share": 0.52
+   },
+   "correlation_of_departures": 0.89,
+   "compared": 2842,
+   "harvest_1_July_with_modis": {
+    "wheat": {
+     "typical_error": 0.591,
+     "other_seeds": [
+      0.524,
+      0.568
+     ]
+    },
+    "oilseed rape": {
+     "typical_error": 0.312,
+     "other_seeds": [
+      0.307,
+      0.339
+     ]
+    },
+    "harvests": 24
+   },
+   "fitted_beats_the_offset": true,
+   "switch": false
+  }
+ },
+ "closest": [
+  "bands",
+  "one_offset"
+ ],
+ "switch": false
+}

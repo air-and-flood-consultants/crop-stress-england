@@ -51,7 +51,13 @@ def outlook() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=1)
-def skill() -> pd.DataFrame:
+def outlook_aqua() -> pd.DataFrame:
+    """The same forecasts as Aqua alone would have given them: Terra left out of the forecast year and kept in the years before."""
+    return pd.read_csv(folder() / "outlook_aqua.csv.gz")
+
+
+@lru_cache(maxsize=1)
+def skill()-> pd.DataFrame:
     return pd.read_csv(folder() / "skill.csv").set_index(["crop", "known_by"])
 
 
