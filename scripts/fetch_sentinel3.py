@@ -108,7 +108,7 @@ def green(out, years):
 
     def read(href, key, name):
         """One layer over England, in its own units, with NaN where it has no value; the status map comes as it is."""
-        with h5py.File(io.BufferedReader(Web(f"{href}?{key}"), 1 << 21)) as h:
+        with h5py.File(io.BufferedReader(Web(f"{href}?{key}"), 1 << 16)) as h:  # a bigger buffer reads far more than is needed
             la, lo, v = h["latitude"][:], h["longitude"][:], h[next(n for n in h if n.upper() == name)]
             which = "half" if round((75 - la[0]) / STEP * 2) % 2 else "whole"
             lat, lon = grid(which)

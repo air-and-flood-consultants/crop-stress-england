@@ -159,7 +159,7 @@ yearBox.addEventListener('change',()=>{{y=+yearBox.value;redraw()}});dayBox.addE
         )
         + one_satellite(),
         footer="A first look from open data, not a crop inspection and not financial advice. Greenness is NASA's MODIS 16-day vegetation index. Arable land: &copy; ESA WorldCover project 2021, "
-        "contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0. Yields: Department for Environment, Food and Rural Affairs. Weather: Met Office. "
+        "contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0. The test of Sentinel-3 contains modified Copernicus Sentinel data [2026]. Yields: Department for Environment, Food and Rural Affairs. Weather: Met Office. "
         "Boundaries: Office for National Statistics. All three licensed under the Open Government Licence v3.0. Contains OS data &copy; Crown copyright and database right 2026. "
         "Built by Air &amp; Flood Consultants. Code: Apache 2.0.",
         centre=(52.7, -1.3),

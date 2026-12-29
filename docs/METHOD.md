@@ -197,8 +197,44 @@ year. Against the Terra pictures on either side, Aqua's greenness for whole regi
 from 2022 to 2026, with no steady slide. The usual year to year spread is 0.056. Terra drifted in those years too, so this cannot rule out a slip that
 both share.
 
+### Result 2, Sentinel-3
+
+No join passed, so nothing is switched. The gap is given as a share of the usual year to year spread, for 2024 to 2026 and 50 counties. The mark was under 25% in
+all eight regions. The harvest columns give the typical error of the 24 forecasts of each crop for those years, made on 1 July.
+
+| Sentinel-3 greenness | Join | Gap, England | Best and worst region | Wheat | Rape |
+|---|---|---|---|---|---|
+| As published | one offset | 146% | 124% to 178% | 0.88 | 0.45 |
+| As published | county offsets | 146% | 125% to 178% | 0.88 | 0.45 |
+| As published | fitted | 104% | 95% to 115% | 0.89 | 0.40 |
+| Clear pixels only | one offset | 143% | 125% to 174% | 0.88 | 0.45 |
+| Clear pixels only | county offsets | 143% | 125% to 174% | 0.88 | 0.45 |
+| Clear pixels only | fitted | 106% | 98% to 113% | 0.87 | 0.42 |
+| From the red and near infrared layers, clear pixels only | one offset | 58% | 49% to 63% | 0.80 | 0.35 |
+| From the red and near infrared layers, clear pixels only | county offsets | 59% | 51% to 63% | 0.80 | 0.35 |
+| From the red and near infrared layers, clear pixels only | fitted | 58% | 50% to 63% | 0.77 | 0.34 |
+| *The NASA satellites themselves* | | | | *0.59* | *0.31* |
+
+**What was added after seeing the first result.** The rules named the greenness layer as published, which is the first three rows. Its result
+was poor, and two faults of the input showed. We had not screened it for cloud, as the MODIS pictures are. And its level jumped in 2021. A
+[study of 2024](https://www.mdpi.com/2072-4292/16/20/3822) explains the jump: until May 2021 the layer was worked out by mistake from light
+at the top of the atmosphere, not at the ground, and later changes moved it again. The old pictures have not been made again in the archive we read. So we
+added the other two readings. The pass marks and the held-back years stayed the same. For whole regions the county offsets are the same as the
+single one, so their harvest figures are too.
+
+**The mark was hard.** By the same measure NASA's two satellites do not pass either: Aqua's greenness guessed from the Terra pictures on either side, with one offset
+for each county and date, is off by 41%. Part of that is the eight days between them. A fairer mark for a next test would be set from that figure. Sentinel-3 fails on the
+harvest as well: from its own layers with one offset, the error for wheat was 0.80, against 0.59 with MODIS, and for rape 0.35 against 0.31. With other random
+seeds those ranges are 0.72 to 0.78 against 0.52 to 0.57, and 0.32 to 0.35 against 0.31 to 0.34, so the loss is clear for wheat and small for rape. The fitted join gains nothing over the
+single offset on those layers.
+
+**Where to go from here.** Worked out from its own layers, Sentinel-3 lies 0.08 below MODIS in 2022 and 2023, and 0.04 below in each of 2024, 2025 and 2026. So the
+level moved once more, just where our held-back years begin. If each of the last three years is joined with one offset from the other two, the gap is
+44%, and 52% in the worst region. We looked at this after the test, on the same three years, so it is a lead and not a result. The test of it is 2027,
+while Aqua still flies: learn from 2024 to 2026, hold back 2027. Three years, all in all, is a thin test for any of the above.
+
 ## 5. What we would do next
 
 - Know the crop in each field, from the Crop Map of England, so that spring crops do not look like stress.
-- Move to the newer VIIRS satellites and check that the numbers line up.
+- Test Sentinel-3 again on the 2027 season, joined on 2024 to 2026, and NASA's newer VIIRS satellites if their pictures can be had without an account.
 - Use soil moisture, not only rain.

@@ -115,7 +115,7 @@ def main():
         print("==", READINGS[k], "| before joining", o["sentinel3_minus_modis_before_joining"], "| correlation", o["correlation_of_departures"], "| compared", o["compared"], "| NASA against NASA", o["aqua_from_terra_share"])
         for j, r in o["joins"].items():
             print("  ", j, "share", r["england_share"], {n[:10]: v["share"] for n, v in r["regions"].items()}, "years", r["share_by_year"], "lean", r["lean_by_year"], "words", r["words_change_pct"], "harvest", r["harvest_1_July"], "passes", r["greenness_passes"], r["harvest_passes"])
-        print("   by date", o["joins"]["fitted"]["share_by_date"])
+        print("   minus MODIS by year", o["minus_modis_by_year"], "| learned from 2022 and 2023 only", o["learned_from_2022_and_2023_only"], "| since 2024", o["each_year_since_2024_from_the_other_two"])
     print("with MODIS", out["all"]["harvest_1_July_with_modis"], "closest", best, "switch", result["switch"])
 
 
@@ -134,6 +134,14 @@ def test(reading):
         raw_gap = np.nanmean((s - m)[:, learn])
         out["aqua_from_terra_share"] = nasa_against_nasa(m, spread, days, learn, held)
         out["sentinel3_minus_modis_before_joining"] = round(float(raw_gap), 3)
+        # two looks added after the result: is there a step between the years, and what would learning from 2022 and 2023 alone have given?
+        out["minus_modis_by_year"] = {str(v): round(float(np.nanmean((s - m)[:, years.index(v)])), 3) for v in (*LEARN, *HELD)}
+        late, _ = join(m, s, region, np.array([y in (2022, 2023) for y in years]), "one_offset")
+        out["learned_from_2022_and_2023_only"] = {"join": "one_offset", "england_share": round(float(np.nanmean(np.abs((late - m)[:, held])) / np.nanmean(spread)), 2)}
+        # and if only the years since 2024 are used, each one joined by the other two?
+        gaps = [np.abs(join(m, s, region, np.array([y in HELD and y != v for y in years]), "one_offset")[0] - m)[:, years.index(v)] for v in HELD]
+        out["each_year_since_2024_from_the_other_two"] = {"join": "one_offset", "england_share": round(float(np.nanmean(np.stack(gaps)) / np.nanmean(spread)), 2),
+                                                          "worst_region_share": round(max(float(np.nanmean(np.stack(gaps)[:, region == r]) / np.nanmean(spread[region == r])) for r in np.unique(region)), 2)}
         dep = lambda v, mid: (v - np.nanmean(np.where(np.isfinite(m) & np.isfinite(s), v, np.nan)[:, learn], axis=1, keepdims=True))[:, mid]  # noqa: E731
         x, y = dep(s, held).ravel(), dep(m, held).ravel()
         k = np.isfinite(x) & np.isfinite(y)

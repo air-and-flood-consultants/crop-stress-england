@@ -326,6 +326,33 @@ def test_the_words_on_aqua_alone_come_from_the_results():
     assert f"(gains of {_pct(min(others))} to {_pct(max(others))})" in method
 
 
+def test_the_words_on_sentinel_3_come_from_the_results():
+    readme, method, page = (" ".join((ROOT / p).read_text().split()) for p in ("README.md", "docs/METHOD.md", "docs/index.html"))
+    r, label = SENTINEL["readings"], {"all": "As published", "clear": "Clear pixels only", "bands": "From the red and near infrared layers, clear pixels only"}
+    share = lambda k, j="one_offset": _pct(r[k]["joins"][j]["england_share"])  # noqa: E731
+    assert not SENTINEL["switch"] and all(not j["passes"] and not j["greenness_passes"] and not j["harvest_passes"] for o in r.values() for j in o["joins"].values())
+    assert SENTINEL["closest"] == ["bands", "one_offset"] and f"at best its typical gap to the NASA pictures was {share('bands')} of the usual" in page
+    nasa = _pct(r["bands"]["aqua_from_terra_share"])
+    assert f"out by {share('all')} of the usual year to year spread, where the mark was under {_pct(r['all']['pass_mark'])}" in readme
+    assert f"the gap fell to {share('bands')}" in readme and f"are {nasa} apart by the same measure" in readme and f"is off by {nasa}" in method
+    for k, o in r.items():
+        for j, said in (("one_offset", "one offset"), ("county_offsets", "county offsets"), ("fitted", "fitted")):
+            v = o["joins"][j]
+            regions = [x["share"] for x in v["regions"].values()]
+            assert len(regions) == 8
+            harvest = " | ".join(f"{v['harvest_1_July'][c]['typical_error']:.2f}" for c in ("wheat", "oilseed rape"))
+            row = f"| {label[k]} | {said} | {share(k, j)} | {_pct(min(regions))} to {_pct(max(regions))} | {harvest} |"
+            assert row in method, row
+    ours, nasas = r["bands"]["joins"]["one_offset"]["harvest_1_July"], r["bands"]["harvest_1_July_with_modis"]
+    spread = lambda v: " to ".join(f"{x:.2f}" for x in v["other_seeds"])  # noqa: E731
+    assert f"for wheat was {ours['wheat']['typical_error']:.2f}, against {nasas['wheat']['typical_error']:.2f} with MODIS, and for rape {ours['oilseed rape']['typical_error']:.2f} against {nasas['oilseed rape']['typical_error']:.2f}" in method
+    assert f"{spread(ours['wheat'])} against {spread(nasas['wheat'])}, and {spread(ours['oilseed rape'])} against {spread(nasas['oilseed rape'])}" in method
+    level = {y: f"{-v:.2f}" for y, v in r["bands"]["minus_modis_by_year"].items()}
+    assert level["2022"] == level["2023"] == "0.08" and level["2024"] == level["2025"] == level["2026"] == "0.04"
+    since = r["bands"]["each_year_since_2024_from_the_other_two"]
+    assert f"the gap is {_pct(since['england_share'])}, and {_pct(since['worst_region_share'])} in the worst region" in method
+
+
 def test_what_is_refused_is_refused_for_a_reason():
     for crop in CROPS:
         for when in ("1 May", "1 June", "1 July"):
