@@ -25,6 +25,12 @@ FORECAST = {"wheat": ("1 June", "1 July"), "oilseed rape": ("1 May", "1 June", "
 """The crops and dates where the forecast beat the average of earlier years whichever tree method was used. The tool refuses the others."""
 POOR = 0.10  # a poor harvest is at least this far below the average of the years before
 PENALTIES = np.logspace(0, 4, 17)
+TERRA_LAST_YEAR = 2026  # NASA's Terra stopped collecting on 1 December 2026; Aqua goes on alone until it stops too
+
+
+def is_terra(day):
+    """Whether the 16-day picture that starts on this day of the year is Terra's. Its pictures start on days 1, 17, 33 ..., Aqua's on days 9, 25, 41 ..."""
+    return day % 16 == 1
 
 
 def blocks(green, days, known_by, use):

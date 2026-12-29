@@ -50,11 +50,19 @@ def main(argv=None) -> int:
         print(f"Greenness {r['greenness']:.2f}, usually {r['usual']:.2f} (0 is bare ground, about 0.9 is a full green crop).")
         if "arable_in_brownest_tenth_pct" in r:
             print(f"{r['arable_in_brownest_tenth_pct']}% of its arable land is in its brownest tenth of years. Averaged over all years it is about 10%.")
-        print(f"  {'Pictures':<34}{'Greenness':>10}{'Usual':>7}  Browner than")
+        print(f"Satellite: {r['satellite']}.")
+        if "without_terra" in r:
+            w = r["without_terra"]
+            print(f"Without Terra the answer would have come from {w['pictures']}: {w['reading']}, browner than {w['browner_than_years']} of {w['of_other_years']} other years.")
+        print(f"  {'Pictures':<34}{'Satellite':<10}{'Greenness':>10}{'Usual':>7}  Browner than")
         for s in r["season"]:
-            print(f"  {s['pictures']:<34}{s['greenness']:>10.2f}{s['usual']:>7.2f}  {s['browner_than_years']} of {s['of_other_years']} other years")
+            print(f"  {s['pictures']:<34}{s['satellite']:<10}{s['greenness']:>10.2f}{s['usual']:>7.2f}  {s['browner_than_years']} of {s['of_other_years']} other years")
     elif a.cmd == "brownest":
         print(f"{r['pictures']}: {r['england_arable_in_brownest_tenth_pct']}% of England's arable land was in its brownest tenth of years. Averaged over all years it is about 10%.")
+        print(f"Satellite: {r['satellite']}.")
+        if "without_terra" in r:
+            w = r["without_terra"]
+            print(f"Without Terra the answer would have come from {w['pictures']}: {w['england_arable_in_brownest_tenth_pct']}%.")
         print(f"  {'County or council':<36}{'In brownest tenth':>18}  Browner than")
         for s in r["first"]:
             print(f"  {s['county']:<36}{s['arable_in_brownest_tenth_pct']:>17}%  {s['browner_than_years']} of {s['of_other_years']} other years")
@@ -69,6 +77,7 @@ def main(argv=None) -> int:
         e = k["all_england"]
         print(f"How good is this here: {k['in_this_region']}. Typical error {k['typical_error_t_per_ha']} against {k['error_of_just_using_the_average']}, closer in {k['years_it_beat_the_average']} years.")
         print(f"Across all England: typical error {e['typical_error_t_per_ha']} against {e['error_of_just_using_the_average']}, closer in {e['years_it_beat_the_average']} years.")
+    print(r["fewer_pictures"])
     print(r["note"])
     return 0
 

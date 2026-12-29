@@ -1,0 +1,434 @@
+{
+ "fields": {
+  "counties": 50,
+  "years": [
+   2003,
+   2026
+  ],
+  "days_with_the_same_picture_pct": 50,
+  "from_one_aqua_picture_to_the_next_points": {
+   "answers": 9821,
+   "average": 19.0,
+   "middle": 13.6,
+   "one_in_ten_over": 43.5
+  },
+  "browner_than_moves_points": {
+   "answers": 11168,
+   "average": 16.5,
+   "middle": 12.0,
+   "one_in_ten_over": 38.6
+  },
+  "browner_than_moves_points_same_answers_next_aqua": {
+   "back": {
+    "answers": 9821,
+    "average": 16.7,
+    "middle": 12.1,
+    "one_in_ten_over": 39.3
+   },
+   "on": {
+    "answers": 9821,
+    "average": 16.3,
+    "middle": 11.7,
+    "one_in_ten_over": 38.0
+   }
+  },
+  "brownest_tenth_moves_points": {
+   "answers": 11168,
+   "average": 7.8,
+   "middle": 1.4,
+   "one_in_ten_over": 25.0
+  },
+  "brownest_tenth_moves_over_20_points_pct": 12.9,
+  "average_move_up_points": -0.3,
+  "words_change_pct": 50.3,
+  "words_change_by_two_or_more_pct": 10.1,
+  "by_date": {
+   "65": {
+    "browner_than": 8.4,
+    "words_change_pct": 29.6
+   },
+   "81": {
+    "browner_than": 11.9,
+    "words_change_pct": 39.0
+   },
+   "97": {
+    "browner_than": 12.9,
+    "words_change_pct": 43.1
+   },
+   "113": {
+    "browner_than": 16.2,
+    "words_change_pct": 50.3
+   },
+   "129": {
+    "browner_than": 19.0,
+    "words_change_pct": 55.0
+   },
+   "145": {
+    "browner_than": 22.2,
+    "words_change_pct": 58.6
+   },
+   "161": {
+    "browner_than": 18.9,
+    "words_change_pct": 57.2
+   },
+   "177": {
+    "browner_than": 20.2,
+    "words_change_pct": 58.3
+   },
+   "193": {
+    "browner_than": 19.3,
+    "words_change_pct": 59.3
+   },
+   "209": {
+    "browner_than": 15.7,
+    "words_change_pct": 52.1
+   }
+  },
+  "england_brownest_tenth": {
+   "moves_points_average": 5.9,
+   "moves_points_most": 58.5,
+   "2026": {
+    "137": 10.9,
+    "145": 32.8,
+    "153": 47.6,
+    "161": 69.2,
+    "169": 76.0,
+    "177": 85.0
+   }
+  },
+  "land_with_an_answer_pct": {
+   "both": 98.8,
+   "aqua_alone": 92.4
+  },
+  "aqua_against_terra_by_year": {
+   "2002": -0.0121,
+   "2003": -0.0149,
+   "2004": 0.0055,
+   "2005": -0.0047,
+   "2006": -0.0066,
+   "2007": -0.004,
+   "2008": 0.0077,
+   "2009": 0.0063,
+   "2010": 0.0039,
+   "2011": -0.0018,
+   "2012": 0.0061,
+   "2013": -0.0132,
+   "2014": 0.0042,
+   "2015": 0.0023,
+   "2016": 0.0052,
+   "2017": 0.0042,
+   "2018": 0.0029,
+   "2019": 0.0029,
+   "2020": -0.013,
+   "2021": 0.0052,
+   "2022": 0.0166,
+   "2023": 0.0048,
+   "2024": -0.0049,
+   "2025": 0.0108,
+   "2026": 0.0005
+  },
+  "year_to_year_spread_of_regions": 0.0557
+ },
+ "harvest": {
+  "wheat": {
+   "1 June": {
+    "both": {
+     "typical_error": 0.532,
+     "gain": 0.147,
+     "gain_90pct": [
+      0.04,
+      0.252
+     ],
+     "years_better": 11,
+     "typical_error_other_seeds": [
+      0.535,
+      0.55
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.531,
+     "gain": 0.149,
+     "gain_90pct": [
+      0.047,
+      0.249
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      -0.017,
+      0.014
+     ],
+     "forecast_moves_t_per_ha": 0.088,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.087,
+      "scikit-learn gradient boosting as it comes": 0.093,
+      "random forest": 0.097
+     },
+     "typical_error_other_seeds": [
+      0.528,
+      0.544
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.563,
+     "gain": 0.097,
+     "gain_90pct": [
+      -0.031,
+      0.219
+     ],
+     "years_better": 9,
+     "error_change_90pct": [
+      -0.009,
+      0.076
+     ],
+     "forecast_moves_t_per_ha": 0.172,
+     "typical_error_other_seeds": [
+      0.561,
+      0.584
+     ]
+    },
+    "still_meets_the_rule": true
+   },
+   "1 July": {
+    "both": {
+     "typical_error": 0.512,
+     "gain": 0.178,
+     "gain_90pct": [
+      0.098,
+      0.254
+     ],
+     "years_better": 13,
+     "typical_error_other_seeds": [
+      0.5,
+      0.514
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.516,
+     "gain": 0.173,
+     "gain_90pct": [
+      0.085,
+      0.259
+     ],
+     "years_better": 12,
+     "error_change_90pct": [
+      -0.019,
+      0.025
+     ],
+     "forecast_moves_t_per_ha": 0.091,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.121,
+      "scikit-learn gradient boosting as it comes": 0.063,
+      "random forest": 0.16
+     },
+     "typical_error_other_seeds": [
+      0.5,
+      0.513
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.545,
+     "gain": 0.126,
+     "gain_90pct": [
+      0.013,
+      0.223
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      -0.001,
+      0.07
+     ],
+     "forecast_moves_t_per_ha": 0.15,
+     "typical_error_other_seeds": [
+      0.544,
+      0.559
+     ]
+    },
+    "still_meets_the_rule": true
+   }
+  },
+  "oilseed rape": {
+   "1 May": {
+    "both": {
+     "typical_error": 0.322,
+     "gain": 0.206,
+     "gain_90pct": [
+      0.116,
+      0.285
+     ],
+     "years_better": 13,
+     "typical_error_other_seeds": [
+      0.317,
+      0.324
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.322,
+     "gain": 0.207,
+     "gain_90pct": [
+      0.111,
+      0.288
+     ],
+     "years_better": 13,
+     "error_change_90pct": [
+      -0.006,
+      0.006
+     ],
+     "forecast_moves_t_per_ha": 0.027,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.196,
+      "scikit-learn gradient boosting as it comes": 0.167,
+      "random forest": 0.173
+     },
+     "typical_error_other_seeds": [
+      0.317,
+      0.325
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.356,
+     "gain": 0.122,
+     "gain_90pct": [
+      0.018,
+      0.21
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      0.017,
+      0.053
+     ],
+     "forecast_moves_t_per_ha": 0.106,
+     "typical_error_other_seeds": [
+      0.346,
+      0.356
+     ]
+    },
+    "still_meets_the_rule": true
+   },
+   "1 June": {
+    "both": {
+     "typical_error": 0.323,
+     "gain": 0.203,
+     "gain_90pct": [
+      0.116,
+      0.284
+     ],
+     "years_better": 12,
+     "typical_error_other_seeds": [
+      0.322,
+      0.329
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.321,
+     "gain": 0.209,
+     "gain_90pct": [
+      0.116,
+      0.293
+     ],
+     "years_better": 14,
+     "error_change_90pct": [
+      -0.009,
+      0.004
+     ],
+     "forecast_moves_t_per_ha": 0.026,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.209,
+      "scikit-learn gradient boosting as it comes": 0.154,
+      "random forest": 0.198
+     },
+     "typical_error_other_seeds": [
+      0.317,
+      0.328
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.372,
+     "gain": 0.084,
+     "gain_90pct": [
+      -0.028,
+      0.187
+     ],
+     "years_better": 11,
+     "error_change_90pct": [
+      0.018,
+      0.082
+     ],
+     "forecast_moves_t_per_ha": 0.123,
+     "typical_error_other_seeds": [
+      0.362,
+      0.378
+     ]
+    },
+    "still_meets_the_rule": true
+   },
+   "1 July": {
+    "both": {
+     "typical_error": 0.294,
+     "gain": 0.277,
+     "gain_90pct": [
+      0.189,
+      0.356
+     ],
+     "years_better": 14,
+     "typical_error_other_seeds": [
+      0.29,
+      0.299
+     ]
+    },
+    "as_2027": {
+     "typical_error": 0.294,
+     "gain": 0.277,
+     "gain_90pct": [
+      0.183,
+      0.36
+     ],
+     "years_better": 13,
+     "error_change_90pct": [
+      -0.008,
+      0.009
+     ],
+     "forecast_moves_t_per_ha": 0.031,
+     "other_tree_methods": {
+      "XGBoost as it comes": 0.237,
+      "scikit-learn gradient boosting as it comes": 0.284,
+      "random forest": 0.24
+     },
+     "typical_error_other_seeds": [
+      0.286,
+      0.295
+     ]
+    },
+    "aqua_every_year": {
+     "typical_error": 0.36,
+     "gain": 0.113,
+     "gain_90pct": [
+      0.004,
+      0.217
+     ],
+     "years_better": 10,
+     "error_change_90pct": [
+      0.03,
+      0.107
+     ],
+     "forecast_moves_t_per_ha": 0.149,
+     "typical_error_other_seeds": [
+      0.352,
+      0.365
+     ]
+    },
+    "still_meets_the_rule": true
+   }
+  }
+ },
+ "why": {
+  "wheat": {
+   "1 June": 0.592,
+   "1 July": 0.546
+  },
+  "oilseed rape": {
+   "1 May": 0.357,
+   "1 June": 0.36,
+   "1 July": 0.342
+  }
+ }
+}

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from crop_stress import tables, tool  # noqa: E402
-from crop_stress.model import FORECAST, REGIONS  # noqa: E402
+from crop_stress.model import FORECAST, REGIONS, TERRA_LAST_YEAR  # noqa: E402
 from page import bars, legend, render, table  # noqa: E402
 
 RAMP = ["#018571", "#80cdc1", "#e3e3e0", "#dfc27d", "#a6611a"]  # green to brown, told apart by colour-blind readers too
@@ -28,6 +28,15 @@ REPO = "https://github.com/air-and-flood-consultants/crop-stress-england"
 
 def pack(a):
     return base64.b64encode(gzip.compress(a.tobytes(), 9, mtime=0)).decode()
+
+
+def opening(ndvi, days):
+    """The year and date the page opens on: the newest year that has got as far as the last green picture, so a half-finished spring does not
+    open on an empty map. From 2027 that picture is Aqua's, a week before the one Terra would have taken."""
+    late = [j for j, d in enumerate(days) if tool.LAST_GREEN - 8 <= d <= tool.LAST_GREEN]
+    clear = np.isfinite(ndvi).mean(axis=2) > 0.5
+    year = max(i for i in range(len(ndvi)) if clear[i, late].any())
+    return year, max(j for j in late if clear[year, j])
 
 
 def main():
@@ -46,11 +55,9 @@ def main():
         "years": years, "days": days, "v": pack(v), "corners": pack(np.stack(corner, axis=1).astype("<i4")), "counties": a["counties"],
         "county": s["county"].tolist(), "ha": [int(round(x * 5.3665, -1)) for x in s["arable"]],
     }
-    # open on the newest year that has got as far as the last green picture, so a half-finished spring does not open on an empty map
-    first = days.index(tool.LAST_GREEN)
-    newest = max(i for i in range(len(years)) if np.isfinite(s["ndvi"][i, first]).mean() > 0.5)
+    newest, first = opening(s["ndvi"], days)
     js = f"""
-const C={json.dumps(RAMP)},WORDS={json.dumps(WORDS)},NY=DATA.years.length,ND=DATA.days.length,MON='January February March April May June July August'.split(' ');
+const C={json.dumps(RAMP)},WORDS={json.dumps(WORDS)},NY=DATA.years.length,ND=DATA.days.length,NS=DATA.county.length,MON='January February March April May June July August'.split(' ');
 const unpack=async t=>{{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}};
 const win=(y,d)=>{{const a=new Date(Date.UTC(y,0,d)),b=new Date(Date.UTC(y,0,d+15)),p=x=>x.getUTCDate()+' '+MON[x.getUTCMonth()];return p(a)+' to '+p(b)+' '+y}};
 const yearBox=document.getElementById('year'),dayBox=document.getElementById('day'),say=document.getElementById('when'),panel=document.getElementById('panel');
@@ -75,7 +82,9 @@ ${{[0,.25,.5,.75,1].map(g=>`<line x1="${{l}}" x2="${{W-12}}" y1="${{Y(g)}}" y2="
 ${{now.map(q=>`<circle cx="${{X(q[0])}}" cy="${{Y(q[1])}}" r="${{q[0]===d?6:4}}" fill="#a6611a" stroke="#fff" stroke-width="2"><title>${{win(DATA.years[y],DATA.days[q[0]])}}: ${{q[1].toFixed(2)}}</title></circle>`).join('')}}
 ${{[1,5,9,13,17].map(i=>`<text x="${{X(i)}}" y="${{H-6}}" text-anchor="middle" font-size="12" fill="#5c5c5c">${{win(DATA.years[y],DATA.days[i]).split(' to ')[0]}}</text>`).join('')}}</svg>
 <div class="legend"><span><i style="background:#a6611a"></i>${{DATA.years[y]}}</span><span><i style="background:#6b7177"></i>middle of the other years</span><span><i style="background:#d9dde1"></i>greenest to brownest of the other years</span></div>`}};
-const redraw=()=>{{say.textContent=win(DATA.years[y],DATA.days[d]);shapes.forEach((p,s)=>p.setStyle(look(s)));draw()}};
+const taken=()=>{{const t=DATA.days[d]%16===1,g=DATA.years[y]>{TERRA_LAST_YEAR};let any=false;for(let s=0;s<NS&&!any;s++)any=at(s,d,y)>0;
+return any?(t?', by Terra (stopped)':', by Aqua'):t&&g?': no picture, because Terra has stopped. Move the slider one step.':': no clear picture'}};
+const redraw=()=>{{say.textContent=win(DATA.years[y],DATA.days[d])+taken();shapes.forEach((p,s)=>p.setStyle(look(s)));draw()}};
 yearBox.addEventListener('change',()=>{{y=+yearBox.value;redraw()}});dayBox.addEventListener('input',()=>{{d=+dayBox.value;redraw()}});redraw();
 }})();
 """

@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -7,7 +8,7 @@ import pandas as pd
 import pytest
 
 from crop_stress import cli, tables, tool
-from crop_stress.model import CROPS, FORECAST, KNOWN_BY, PARTS, REGIONS, Line, blocks, forecast, rank
+from crop_stress.model import CROPS, FORECAST, KNOWN_BY, PARTS, REGIONS, Line, blocks, forecast, is_terra, rank
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = json.loads((ROOT / "results/metrics.json").read_text())
@@ -178,6 +179,67 @@ def test_mcp_server_answers():
     assert mcp_server.field_greenness("Kent")["place"] == "Kent"
     with pytest.raises(Exception, match="barley"):
         mcp_server.harvest_forecast("Kent", "spring barley")
+
+
+# after Terra
+
+
+@pytest.fixture
+def next_year(monkeypatch):
+    """The tables as they will look in 2027: one more year, a copy of 2026 with Aqua's pictures only."""
+    s, areas = tables.squares(), tables.areas()
+    aqua = ~is_terra(s["days"])
+    more = lambda v: np.concatenate([v, np.where(aqua.reshape(-1, *[1] * (v.ndim - 2)), v[-1], np.nan)[None]])  # noqa: E731
+    new = s | {"years": np.append(s["years"], 2027), "ndvi": more(s["ndvi"])}
+    new_areas = {k: more(v) for k, v in areas.items()}
+    monkeypatch.setattr(tables, "squares", lambda: new)
+    monkeypatch.setattr(tables, "areas", lambda: new_areas)
+    return new
+
+
+def test_terra_and_aqua_are_told_apart_by_date():
+    days = tables.squares()["days"]
+    assert [int(d) for d in days if is_terra(d)] == [49, 65, 81, 97, 113, 129, 145, 161, 177, 193, 209]
+    early = np.isfinite(tables.squares()["ndvi"][:2]).any(axis=(0, 2))  # Aqua was launched in 2002
+    assert not early[~is_terra(days)].any()
+
+
+def test_every_answer_says_there_are_fewer_pictures(capsys):
+    for args in (["fields", "Kent"], ["brownest"], ["harvest", "Kent"]):
+        assert cli.main(args) == 0
+        assert "stopped on 1 December 2026" in capsys.readouterr().out
+    with pytest.raises(tool.NotFound, match="every 16 days"):
+        tool.fields("Kent", "2027-06-15")
+
+
+def test_a_terra_answer_comes_with_the_one_aqua_would_have_given():
+    r, before = tool.fields("Lincolnshire", "2026-06-15"), tool.fields("Lincolnshire", "2026-06-05")
+    assert r["satellite"].startswith("Terra") and before["satellite"].startswith("Aqua") and "without_terra" not in before
+    assert r["without_terra"] == {k: before[k] for k in r["without_terra"]}
+    b = tool.brownest("2026-06-15")
+    assert b["without_terra"]["england_arable_in_brownest_tenth_pct"] == tool.brownest("2026-06-05")["england_arable_in_brownest_tenth_pct"]
+
+
+def test_next_year_works_with_aqua_alone(next_year, capsys):
+    for date in (None, "2027-05-05", "2027-06-15", "2027-06-24"):
+        r = tool.fields("Lincolnshire", date)
+        assert r["pictures"].endswith("2027") and r["satellite"].startswith("Aqua") and "without_terra" not in r and r["of_other_years"] >= 20
+        assert tool.brownest(date)["satellite"].startswith("Aqua")
+        assert cli.main(["fields", "Lincolnshire", *(["--date", date] if date else [])]) == 0
+    assert {s["satellite"] for s in tool.fields("Lincolnshire")["season"]} == {"Aqua"}
+
+
+def test_the_page_opens_next_year_on_aquas_last_green_picture(next_year):
+    pytest.importorskip("pyproj")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from make_map import opening
+
+    days = [int(d) for d in next_year["days"]]
+    assert opening(next_year["ndvi"], days) == (27, days.index(153))
+    assert opening(next_year["ndvi"][:27], days) == (26, days.index(161))
+    unfinished = next_year["ndvi"].copy()
+    unfinished[27, np.array(days) > 120] = np.nan
+    assert opening(unfinished, days) == (26, days.index(161))
 
 
 # the words match the results
