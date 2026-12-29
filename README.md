@@ -64,7 +64,7 @@ We left Terra out of the past years to see what you lose:
 Every answer about the fields now names its satellite, and so does the map. Where Terra took the picture, the tool also says what the answer would have been without it.
 
 **Can another satellite take over? Not yet.** We tested Europe's Sentinel-3 against the NASA pictures of 2024 to 2026, with pass marks written down first.
-It failed both. Its greenness layer as published was out by 146% of the usual year to year spread, where the mark was under 25%. The makers of that
+It failed both. Its greenness layer as published was out by 104% to 146% of the usual year to year spread, depending on how we joined it, where the mark was under 25%. The makers of that
 layer [changed how it is worked out](https://www.mdpi.com/2072-4292/16/20/3822) over the years. Worked out our own way from its red and near
 infrared pictures, the gap fell to 58%. We tried that only after seeing the first result, and it still fails. The mark was a hard one: NASA's own two satellites
 are 41% apart by the same measure. But the harvest forecasts got worse too. So nothing has been switched. If Aqua stops and no successor passes, the comparison

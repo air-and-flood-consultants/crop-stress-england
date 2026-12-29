@@ -333,7 +333,7 @@ def test_the_words_on_sentinel_3_come_from_the_results():
     assert not SENTINEL["switch"] and all(not j["passes"] and not j["greenness_passes"] and not j["harvest_passes"] for o in r.values() for j in o["joins"].values())
     assert SENTINEL["closest"] == ["bands", "one_offset"] and f"at best its typical gap to the NASA pictures was {share('bands')} of the usual" in page
     nasa = _pct(r["bands"]["aqua_from_terra_share"])
-    assert f"out by {share('all')} of the usual year to year spread, where the mark was under {_pct(r['all']['pass_mark'])}" in readme
+    assert f"out by {share('all', 'fitted')} to {share('all')} of the usual year to year spread, depending on how we joined it, where the mark was under {_pct(r['all']['pass_mark'])}" in readme
     assert f"the gap fell to {share('bands')}" in readme and f"are {nasa} apart by the same measure" in readme and f"is off by {nasa}" in method
     for k, o in r.items():
         for j, said in (("one_offset", "one offset"), ("county_offsets", "county offsets"), ("fitted", "fitted")):

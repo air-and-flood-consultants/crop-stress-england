@@ -219,7 +219,8 @@ all eight regions. The harvest columns give the typical error of the 24 forecast
 was poor, and two faults of the input showed. We had not screened it for cloud, as the MODIS pictures are. And its level jumped in 2021. A
 [study of 2024](https://www.mdpi.com/2072-4292/16/20/3822) explains the jump: until May 2021 the layer was worked out by mistake from light
 at the top of the atmosphere, not at the ground, and later changes moved it again. The old pictures have not been made again in the archive we read. So we
-added the other two readings. The pass marks and the held-back years stayed the same. For whole regions the county offsets are the same as the
+added the other two readings. The pass marks and the held-back years stayed the same. The files of 2019 lie half a pixel off the later ones,
+so they have their own map of arable pixels. For whole regions the county offsets are the same as the
 single one, so their harvest figures are too.
 
 **The mark was hard.** By the same measure NASA's two satellites do not pass either: Aqua's greenness guessed from the Terra pictures on either side, with one offset

@@ -4,7 +4,8 @@
     python scripts/fetch_sentinel3.py green --out <folder>/crops
 
 The greenness is the European SYN V10 product: 1 km, one picture for every ten days or so, from Sentinel-3A and Sentinel-3B. It is used only for the
-test in scripts/after_modis.py. No account is needed. Only the part of each file that holds England is read, about 350 MB in all.
+test in scripts/after_modis.py. No account is needed. Only the part of each file that holds England is read: greenness, red, near infrared and
+the status flags. It takes about four minutes a year.
 """
 
 from __future__ import annotations
